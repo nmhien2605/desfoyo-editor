@@ -18796,7 +18796,7 @@ function qm({ onReady: e, reconcilerRef: t }) {
 				height: S.height,
 				background: Um(p.background),
 				backgroundAlpha: 0,
-				antialias: C < 2,
+				antialias: !0,
 				resolution: C,
 				autoDensity: !0
 			}), i) {
@@ -22410,7 +22410,8 @@ async function X_(e, t, n, r = 1) {
 	let i = e.renderer.extract.canvas({
 		target: t,
 		frame: new x(0, 0, n.width, n.height),
-		resolution: r
+		resolution: r,
+		antialias: !0
 	});
 	return e.render(), i;
 }
