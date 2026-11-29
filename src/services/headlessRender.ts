@@ -12,38 +12,71 @@ import { exportPng, exportSvg } from './exportService';
 //
 // Builds the same Application + SceneReconciler pair CanvasHost.tsx mounts
 // for the interactive editor, minus everything interaction-only (drag,
-// pan/zoom, marquee, the grid overlay) — this is a one-shot static render,
-// nothing here needs to respond to input. Callers must have already
-// registered/loaded any fonts the page's text nodes use (registerFont/
-// loadFont from '../text/fontService', one loadFont(family, node.font) per
-// weight/style in use) — mount() below is synchronous and won't wait for a
-// font that isn't ready yet.
+// pan/zoom, marquee, the grid overlay) — a static render, nothing here needs
+// to respond to input. Callers must have already registered/loaded any fonts
+// the page's text nodes use (registerFont/loadFont from '../text/fontService',
+// one loadFont(family, node.font) per weight/style in use) — mount() below is
+// synchronous and won't wait for a font that isn't ready yet.
 // Application resolution stays at 1 — exportPng/exportSvg take `scale` as an
 // explicit, separate parameter (see exportService.ts), so the app's own
 // backing-store resolution shouldn't also scale the result.
-async function withRenderedPage<T>(page: Page, doc: Document, render: (app: Application, pageContainer: Container, reconciler: SceneReconciler) => Promise<T>): Promise<T> {
-  const app = new Application();
-  await app.init({
-    width: page.size.width,
-    height: page.size.height,
-    background: backgroundColor(page.background),
-    backgroundAlpha: backgroundAlpha(page.background),
-    antialias: true,
+//
+// ONE Application (one WebGL context) is shared by every call. A new one per
+// call leaked contexts on iOS WebKit (it counts a destroyed context until GC):
+// past ~16 it evicted a live editor canvas's context, which never came back
+// (tool3-5). Calls are serialised so they never share the stage at once.
+let shared: Promise<Application> | null = null;
+let queue: Promise<unknown> = Promise.resolve();
+
+function sharedApp(): Promise<Application> {
+  if (shared) return shared;
+  const created = (async () => {
+    const app = new Application();
+    // Transparent-capable at init; the real alpha is set per page (see backgroundAlpha).
+    // autoStart off: nothing animates, extract renders the target itself.
+    await app.init({ width: 1, height: 1, backgroundAlpha: 0, antialias: true, autoStart: false });
+    (app.canvas as HTMLCanvasElement).addEventListener('webglcontextlost', () => {
+      if (shared !== created) return;
+      shared = null; // next call builds a fresh one
+      // Queued, so any render still using it finishes (or fails) first.
+      queue = queue.then(() => {
+        releaseFilterBindGroup(app);
+        app.destroy({ removeView: true }); // not destroy(true), see below
+      }).catch(() => undefined);
+    });
+    return app;
+  })();
+  shared = created;
+  created.catch(() => {
+    if (shared === created) shared = null;
   });
-  const pageContainer = new Container();
-  app.stage.addChild(pageContainer);
-  const reconciler = new SceneReconciler(pageContainer);
-  reconciler.mount(page, doc);
-  try {
-    return await render(app, pageContainer, reconciler);
-  } finally {
-    reconciler.destroy();
-    releaseFilterBindGroup(app);
-    // Not destroy(true): `true` sets releaseGlobalResources, which destroys Pixi's
-    // module-wide Batch pool — including batches still used by the live editor's
-    // renderer — so its next render throws null.geometry / null.clear.
-    app.destroy({ removeView: true });
-  }
+  return created;
+}
+
+function withRenderedPage<T>(page: Page, doc: Document, render: (app: Application, pageContainer: Container, reconciler: SceneReconciler) => Promise<T>): Promise<T> {
+  const run = async () => {
+    const app = await sharedApp();
+    app.renderer.resize(page.size.width, page.size.height);
+    app.renderer.background.color = backgroundColor(page.background);
+    app.renderer.background.alpha = backgroundAlpha(page.background);
+    const pageContainer = new Container();
+    app.stage.addChild(pageContainer);
+    const reconciler = new SceneReconciler(pageContainer);
+    reconciler.mount(page, doc);
+    try {
+      return await render(app, pageContainer, reconciler);
+    } finally {
+      reconciler.destroy();
+      app.stage.removeChild(pageContainer);
+      pageContainer.destroy();
+      // Never app.destroy(true) here or anywhere: `true` sets releaseGlobalResources, which destroys
+      // Pixi's module-wide Batch pool — including batches still used by the live editor's renderer —
+      // so its next render throws null.geometry / null.clear.
+    }
+  };
+  const result = queue.then(run, run);
+  queue = result.catch(() => undefined);
+  return result;
 }
 
 // FilterSystem keeps one BindGroup subscribed to the last filter pass's input

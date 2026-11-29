@@ -36,5 +36,8 @@ The v2 editor on a phone stays within a sane memory budget (no tab kill on iPhon
 | 6 | mcrash-6 | lib | code | Opus | QA follow-ups: BindGroup warning (gradient release), handles above warp points + touch hit area, slider cancel | done |
 | 7 | mcrash-7 | web | ui | Opus | mobile toolbar covered by side tabs, hint overlap, 3D preview cost, multi-side designs in 3D | done |
 | 8 | mcrash-8 | both | qa | Opus | re-test after the follow-ups (found headless filter bindgroup warning, fixed in lib) | done |
+| 9 | tool3-6 | both | code | Opus | blank side after text editing on iOS: one shared headless Application (no context per render), CanvasHost rebuilds after an unrestored context loss, web debounces the text-modal preview (0.2.6) | done |
+
+Note (tool3-6): every headless render used to create a WebGL context; iOS WebKit counts destroyed contexts until GC and, past ~16, evicted a live editor canvas's context without ever restoring it (only the DOM overlays stayed). See `.ai/screens/tool3-5-report.md` in the web repo.
 
 Local testing: lead builds the lib, copies `dist/` into `desfoyo-web/node_modules/@desfoyo/editor/dist`, clears `.next/cache`, restarts the dev server. Pushing the lib and bumping the web's `yarn.lock` needs the user's OK.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MutableRefObject } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { Application, Container, Graphics } from 'pixi.js';
 import { SceneReconciler } from '../render/SceneReconciler';
 import { attachDrag, setLockedInteraction } from '../render/interactions/drag';
@@ -41,6 +41,8 @@ export function CanvasHost({ onReady, reconcilerRef }: CanvasHostProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const store = useEditorStoreApi();
   const staged = useEditorStore((s) => s.stage != null);
+  // Bumped to rebuild the Pixi app on a fresh canvas after a context loss that is never restored.
+  const [generation, setGeneration] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -59,6 +61,7 @@ export function CanvasHost({ onReady, reconcilerRef }: CanvasHostProps) {
     let unsubscribeRender: (() => void)[] = [];
     let resizeObserver: ResizeObserver | null = null;
     let stageLayers: ReturnType<typeof createStageLayers> | null = null;
+    let lostTimer = 0;
 
     (async () => {
       const state = store.getState();
@@ -121,14 +124,33 @@ export function CanvasHost({ onReady, reconcilerRef }: CanvasHostProps) {
       // The ticker is stopped, so after a context loss (iOS background, GPU
       // pressure) nothing redraws until the next edit. Pixi re-creates GPU
       // resources on restore (its own listener runs first); we just draw.
+      // iOS WebKit may evict a context (too many on the page) and never restore
+      // it: then rebuild the whole app from the store (zoom/selection live there).
       const canvas = app.canvas as HTMLCanvasElement;
-      const onVisible = () => {
-        if (document.visibilityState === 'visible') requestRender();
+      let lost = false;
+      const rebuild = () => setGeneration((g) => g + 1);
+      const onLost = (e: Event) => {
+        e.preventDefault(); // lets the browser restore it
+        lost = true;
+        clearTimeout(lostTimer);
+        lostTimer = window.setTimeout(rebuild, 1000);
       };
-      canvas.addEventListener('webglcontextrestored', requestRender);
+      const onRestored = () => {
+        lost = false;
+        clearTimeout(lostTimer);
+        requestRender();
+      };
+      const onVisible = () => {
+        if (document.visibilityState !== 'visible') return;
+        if (lost) rebuild();
+        else requestRender();
+      };
+      canvas.addEventListener('webglcontextlost', onLost);
+      canvas.addEventListener('webglcontextrestored', onRestored);
       document.addEventListener('visibilitychange', onVisible);
       unsubscribeRender.push(
-        () => canvas.removeEventListener('webglcontextrestored', requestRender),
+        () => canvas.removeEventListener('webglcontextlost', onLost),
+        () => canvas.removeEventListener('webglcontextrestored', onRestored),
         () => document.removeEventListener('visibilitychange', onVisible),
       );
       app.stage.addChild(world);
@@ -267,13 +289,14 @@ export function CanvasHost({ onReady, reconcilerRef }: CanvasHostProps) {
       resizeObserver?.disconnect();
       stageLayers?.destroy();
       cancelAnimationFrame(frame);
+      clearTimeout(lostTimer);
       for (const off of unsubscribeRender) off();
       reconciler?.destroy();
       if (reconcilerRef) reconcilerRef.current = null;
       if (app.renderer) app.destroy({ removeView: true });
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- mounts the Pixi app exactly once
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mounts the Pixi app once per generation (context-loss rebuild)
+  }, [generation]);
 
   // Stage mode: fills the Editor's box and the canvas follows it (ResizeObserver above).
   return <div ref={hostRef} className={staged ? 'absolute inset-0 overflow-hidden' : 'relative inline-block'} />;
