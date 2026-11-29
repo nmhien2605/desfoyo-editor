@@ -2,17 +2,17 @@ import e, { Component as t, createContext as n, createElement as r, forwardRef a
 import { Application as u, BlurFilter as d, Color as f, Container as p, DEG_TO_RAD as m, FillGradient as h, Filter as g, GlProgram as _, GpuProgram as v, Graphics as y, Matrix as b, Rectangle as x, Sprite as S, Texture as C, TexturePool as w, defaultFilterVert as ee, deprecation as T } from "pixi.js";
 import { Fragment as E, jsx as D, jsxs as O } from "react/jsx-runtime";
 //#region \0rolldown/runtime.js
-var te = Object.create, ne = Object.defineProperty, re = Object.getOwnPropertyDescriptor, ie = Object.getOwnPropertyNames, ae = Object.getPrototypeOf, k = Object.prototype.hasOwnProperty, oe = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), e = null), t.exports), se = (e, t, n, r) => {
+var te = Object.create, ne = Object.defineProperty, re = Object.getOwnPropertyDescriptor, ie = Object.getOwnPropertyNames, ae = Object.getPrototypeOf, k = Object.prototype.hasOwnProperty, A = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), e = null), t.exports), oe = (e, t, n, r) => {
 	if (t && typeof t == "object" || typeof t == "function") for (var i = ie(t), a = 0, o = i.length, s; a < o; a++) s = i[a], !k.call(e, s) && s !== n && ne(e, s, {
 		get: ((e) => t[e]).bind(null, s),
 		enumerable: !(r = re(t, s)) || r.enumerable
 	});
 	return e;
-}, ce = (e, t, n) => (n = e == null ? {} : te(ae(e)), se(t || !e || !e.__esModule ? ne(n, "default", {
+}, se = (e, t, n) => (n = e == null ? {} : te(ae(e)), oe(t || !e || !e.__esModule ? ne(n, "default", {
 	value: e,
 	enumerable: !0
-}) : n, e)), le;
-function A(e, t, n) {
+}) : n, e)), ce;
+function j(e, t, n) {
 	function r(n, r) {
 		if (n._zod || Object.defineProperty(n, "_zod", {
 			value: {
@@ -41,30 +41,30 @@ function A(e, t, n) {
 	}
 	return Object.defineProperty(o, "init", { value: r }), Object.defineProperty(o, Symbol.hasInstance, { value: (t) => n?.Parent && t instanceof n.Parent ? !0 : t?._zod?.traits?.has(e) }), Object.defineProperty(o, "name", { value: e }), o;
 }
-var ue = class extends Error {
+var le = class extends Error {
 	constructor() {
 		super("Encountered Promise during synchronous parse. Use .parseAsync() instead.");
 	}
-}, de = class extends Error {
+}, ue = class extends Error {
 	constructor(e) {
 		super(`Encountered unidirectional transform during encode: ${e}`), this.name = "ZodEncodeError";
 	}
 };
-(le = globalThis).__zod_globalConfig ?? (le.__zod_globalConfig = {});
-var fe = globalThis.__zod_globalConfig;
-function j(e) {
-	return e && Object.assign(fe, e), fe;
+(ce = globalThis).__zod_globalConfig ?? (ce.__zod_globalConfig = {});
+var de = globalThis.__zod_globalConfig;
+function M(e) {
+	return e && Object.assign(de, e), de;
 }
 //#endregion
 //#region node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/util.js
-function pe(e) {
+function fe(e) {
 	let t = Object.values(e).filter((e) => typeof e == "number");
 	return Object.entries(e).filter(([e, n]) => t.indexOf(+e) === -1).map(([e, t]) => t);
 }
-function me(e, t) {
+function pe(e, t) {
 	return typeof t == "bigint" ? t.toString() : t;
 }
-function he(e) {
+function me(e) {
 	return { get value() {
 		{
 			let t = e();
@@ -73,23 +73,23 @@ function he(e) {
 		throw Error("cached value already set");
 	} };
 }
-function ge(e) {
+function he(e) {
 	return e == null;
 }
-function _e(e) {
+function ge(e) {
 	let t = +!!e.startsWith("^"), n = e.endsWith("$") ? e.length - 1 : e.length;
 	return e.slice(t, n);
 }
-function M(e, t) {
+function N(e, t) {
 	let n = e / t, r = Math.round(n), i = 2 ** -52 * Math.max(Math.abs(n), 1);
 	return Math.abs(n - r) < i ? 0 : n - r;
 }
-var N = /* @__PURE__*/ Symbol("evaluating");
-function P(e, t, n) {
+var P = /* @__PURE__*/ Symbol("evaluating");
+function F(e, t, n) {
 	let r;
 	Object.defineProperty(e, t, {
 		get() {
-			if (r !== N) return r === void 0 && (r = N, r = n()), r;
+			if (r !== P) return r === void 0 && (r = P, r = n()), r;
 		},
 		set(n) {
 			Object.defineProperty(e, t, { value: n });
@@ -97,7 +97,7 @@ function P(e, t, n) {
 		configurable: !0
 	});
 }
-function ve(e, t, n) {
+function _e(e, t, n) {
 	Object.defineProperty(e, t, {
 		value: n,
 		writable: !0,
@@ -105,7 +105,7 @@ function ve(e, t, n) {
 		configurable: !0
 	});
 }
-function ye(...e) {
+function ve(...e) {
 	let t = {};
 	for (let n of e) {
 		let e = Object.getOwnPropertyDescriptors(n);
@@ -113,47 +113,47 @@ function ye(...e) {
 	}
 	return Object.defineProperties({}, t);
 }
-function be(e) {
+function ye(e) {
 	return JSON.stringify(e);
 }
-function xe(e) {
+function be(e) {
 	return e.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_-]+/g, "-").replace(/^-+|-+$/g, "");
 }
-var Se = "captureStackTrace" in Error ? Error.captureStackTrace : (...e) => {};
-function Ce(e) {
+var xe = "captureStackTrace" in Error ? Error.captureStackTrace : (...e) => {};
+function Se(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-var we = /* @__PURE__*/ he(() => {
-	if (fe.jitless || typeof navigator < "u" && navigator?.userAgent?.includes("Cloudflare")) return !1;
+var Ce = /* @__PURE__*/ me(() => {
+	if (de.jitless || typeof navigator < "u" && navigator?.userAgent?.includes("Cloudflare")) return !1;
 	try {
 		return Function(""), !0;
 	} catch {
 		return !1;
 	}
 });
-function Te(e) {
-	if (Ce(e) === !1) return !1;
+function we(e) {
+	if (Se(e) === !1) return !1;
 	let t = e.constructor;
 	if (t === void 0 || typeof t != "function") return !0;
 	let n = t.prototype;
-	return !(Ce(n) === !1 || Object.prototype.hasOwnProperty.call(n, "isPrototypeOf") === !1);
+	return !(Se(n) === !1 || Object.prototype.hasOwnProperty.call(n, "isPrototypeOf") === !1);
 }
-function Ee(e) {
-	return Te(e) ? { ...e } : Array.isArray(e) ? [...e] : e instanceof Map ? new Map(e) : e instanceof Set ? new Set(e) : e;
+function Te(e) {
+	return we(e) ? { ...e } : Array.isArray(e) ? [...e] : e instanceof Map ? new Map(e) : e instanceof Set ? new Set(e) : e;
 }
-var De = /* @__PURE__*/ new Set([
+var Ee = /* @__PURE__*/ new Set([
 	"string",
 	"number",
 	"symbol"
 ]);
-function Oe(e) {
+function De(e) {
 	return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function ke(e, t, n) {
+function Oe(e, t, n) {
 	let r = new e._zod.constr(t ?? e._zod.def);
 	return (!t || n?.parent) && (r._zod.parent = e), r;
 }
-function F(e) {
+function I(e) {
 	let t = e;
 	if (!t) return {};
 	if (typeof t == "string") return { error: () => t };
@@ -166,80 +166,80 @@ function F(e) {
 		error: () => t.error
 	} : t;
 }
-function Ae(e) {
+function ke(e) {
 	return Object.keys(e).filter((t) => e[t]._zod.optin === "optional" && e[t]._zod.optout === "optional");
 }
-var je = {
+var Ae = {
 	safeint: [-(2 ** 53 - 1), 2 ** 53 - 1],
 	int32: [-2147483648, 2147483647],
 	uint32: [0, 4294967295],
 	float32: [-34028234663852886e22, 34028234663852886e22],
 	float64: [-Number.MAX_VALUE, Number.MAX_VALUE]
 };
-function Me(e, t) {
+function je(e, t) {
 	let n = e._zod.def, r = n.checks;
 	if (r && r.length > 0) throw Error(".pick() cannot be used on object schemas containing refinements");
-	return ke(e, ye(e._zod.def, {
+	return Oe(e, ve(e._zod.def, {
 		get shape() {
 			let e = {};
 			for (let r in t) {
 				if (!(r in n.shape)) throw Error(`Unrecognized key: "${r}"`);
 				t[r] && (e[r] = n.shape[r]);
 			}
-			return ve(this, "shape", e), e;
+			return _e(this, "shape", e), e;
 		},
 		checks: []
 	}));
 }
-function Ne(e, t) {
+function Me(e, t) {
 	let n = e._zod.def, r = n.checks;
 	if (r && r.length > 0) throw Error(".omit() cannot be used on object schemas containing refinements");
-	return ke(e, ye(e._zod.def, {
+	return Oe(e, ve(e._zod.def, {
 		get shape() {
 			let r = { ...e._zod.def.shape };
 			for (let e in t) {
 				if (!(e in n.shape)) throw Error(`Unrecognized key: "${e}"`);
 				t[e] && delete r[e];
 			}
-			return ve(this, "shape", r), r;
+			return _e(this, "shape", r), r;
 		},
 		checks: []
 	}));
 }
-function Pe(e, t) {
-	if (!Te(t)) throw Error("Invalid input to extend: expected a plain object");
+function Ne(e, t) {
+	if (!we(t)) throw Error("Invalid input to extend: expected a plain object");
 	let n = e._zod.def.checks;
 	if (n && n.length > 0) {
 		let n = e._zod.def.shape;
 		for (let e in t) if (Object.getOwnPropertyDescriptor(n, e) !== void 0) throw Error("Cannot overwrite keys on object schemas containing refinements. Use `.safeExtend()` instead.");
 	}
-	return ke(e, ye(e._zod.def, { get shape() {
+	return Oe(e, ve(e._zod.def, { get shape() {
 		let n = {
 			...e._zod.def.shape,
 			...t
 		};
-		return ve(this, "shape", n), n;
+		return _e(this, "shape", n), n;
 	} }));
 }
-function I(e, t) {
-	if (!Te(t)) throw Error("Invalid input to safeExtend: expected a plain object");
-	return ke(e, ye(e._zod.def, { get shape() {
+function L(e, t) {
+	if (!we(t)) throw Error("Invalid input to safeExtend: expected a plain object");
+	return Oe(e, ve(e._zod.def, { get shape() {
 		let n = {
 			...e._zod.def.shape,
 			...t
 		};
-		return ve(this, "shape", n), n;
+		return _e(this, "shape", n), n;
 	} }));
 }
-function Fe(e, t) {
+function Pe(e, t) {
 	if (e._zod.def.checks?.length) throw Error(".merge() cannot be used on object schemas containing refinements. Use .safeExtend() instead.");
-	return ke(e, ye(e._zod.def, {
+	return Oe(e, ve(e._zod.def, {
 		get shape() {
 			let n = {
 				...e._zod.def.shape,
 				...t._zod.def.shape
 			};
-			return ve(this, "shape", n), n;
+			return _e(this, "shape", n), n;
 		},
 		get catchall() {
 			return t._zod.def.catchall;
@@ -247,10 +247,10 @@ function Fe(e, t) {
 		checks: t._zod.def.checks ?? []
 	}));
 }
-function Ie(e, t, n) {
+function Fe(e, t, n) {
 	let r = t._zod.def.checks;
 	if (r && r.length > 0) throw Error(".partial() cannot be used on object schemas containing refinements");
-	return ke(t, ye(t._zod.def, {
+	return Oe(t, ve(t._zod.def, {
 		get shape() {
 			let r = t._zod.def.shape, i = { ...r };
 			if (n) for (let t in n) {
@@ -264,13 +264,13 @@ function Ie(e, t, n) {
 				type: "optional",
 				innerType: r[t]
 			}) : r[t];
-			return ve(this, "shape", i), i;
+			return _e(this, "shape", i), i;
 		},
 		checks: []
 	}));
 }
-function Le(e, t, n) {
-	return ke(t, ye(t._zod.def, { get shape() {
+function Ie(e, t, n) {
+	return Oe(t, ve(t._zod.def, { get shape() {
 		let r = t._zod.def.shape, i = { ...r };
 		if (n) for (let t in n) {
 			if (!(t in i)) throw Error(`Unrecognized key: "${t}"`);
@@ -283,36 +283,36 @@ function Le(e, t, n) {
 			type: "nonoptional",
 			innerType: r[t]
 		});
-		return ve(this, "shape", i), i;
+		return _e(this, "shape", i), i;
 	} }));
 }
-function Re(e, t = 0) {
+function Le(e, t = 0) {
 	if (e.aborted === !0) return !0;
 	for (let n = t; n < e.issues.length; n++) if (e.issues[n]?.continue !== !0) return !0;
 	return !1;
 }
-function ze(e, t = 0) {
+function Re(e, t = 0) {
 	if (e.aborted === !0) return !0;
 	for (let n = t; n < e.issues.length; n++) if (e.issues[n]?.continue === !1) return !0;
 	return !1;
 }
-function Be(e, t) {
+function ze(e, t) {
 	return t.map((t) => {
 		var n;
 		return (n = t).path ?? (n.path = []), t.path.unshift(e), t;
 	});
 }
-function Ve(e) {
+function Be(e) {
 	return typeof e == "string" ? e : e?.message;
 }
-function He(e, t, n) {
-	let r = e.message ? e.message : Ve(e.inst?._zod.def?.error?.(e)) ?? Ve(t?.error?.(e)) ?? Ve(n.customError?.(e)) ?? Ve(n.localeError?.(e)) ?? "Invalid input", { inst: i, continue: a, input: o, ...s } = e;
+function Ve(e, t, n) {
+	let r = e.message ? e.message : Be(e.inst?._zod.def?.error?.(e)) ?? Be(t?.error?.(e)) ?? Be(n.customError?.(e)) ?? Be(n.localeError?.(e)) ?? "Invalid input", { inst: i, continue: a, input: o, ...s } = e;
 	return s.path ??= [], s.message = r, t?.reportInput && (s.input = o), s;
 }
-function Ue(e) {
+function He(e) {
 	return Array.isArray(e) ? "array" : typeof e == "string" ? "string" : "unknown";
 }
-function We(...e) {
+function Ue(...e) {
 	let [t, n, r] = e;
 	return typeof t == "string" ? {
 		message: t,
@@ -323,19 +323,19 @@ function We(...e) {
 }
 //#endregion
 //#region node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/errors.js
-var Ge = (e, t) => {
+var We = (e, t) => {
 	e.name = "$ZodError", Object.defineProperty(e, "_zod", {
 		value: e._zod,
 		enumerable: !1
 	}), Object.defineProperty(e, "issues", {
 		value: t,
 		enumerable: !1
-	}), e.message = JSON.stringify(t, me, 2), Object.defineProperty(e, "toString", {
+	}), e.message = JSON.stringify(t, pe, 2), Object.defineProperty(e, "toString", {
 		value: () => e.message,
 		enumerable: !1
 	});
-}, Ke = A("$ZodError", Ge), qe = A("$ZodError", Ge, { Parent: Error });
-function L(e, t = (e) => e.message) {
+}, Ge = j("$ZodError", We), Ke = j("$ZodError", We, { Parent: Error });
+function R(e, t = (e) => e.message) {
 	let n = {}, r = [];
 	for (let i of e.issues) i.path.length > 0 ? (n[i.path[0]] = n[i.path[0]] || [], n[i.path[0]].push(t(i))) : r.push(t(i));
 	return {
@@ -343,7 +343,7 @@ function L(e, t = (e) => e.message) {
 		fieldErrors: n
 	};
 }
-function Je(e, t = (e) => e.message) {
+function qe(e, t = (e) => e.message) {
 	let n = { _errors: [] }, r = (e, i = []) => {
 		for (let a of e.issues) if (a.code === "invalid_union" && a.errors.length) a.errors.map((e) => r({ issues: e }, [...i, ...a.path]));
 		else if (a.code === "invalid_key") r({ issues: a.issues }, [...i, ...a.path]);
@@ -364,7 +364,7 @@ function Je(e, t = (e) => e.message) {
 }
 //#endregion
 //#region node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/parse.js
-var R = (e) => (t, n, r, i) => {
+var z = (e) => (t, n, r, i) => {
 	let a = r ? {
 		...r,
 		async: !1
@@ -372,13 +372,13 @@ var R = (e) => (t, n, r, i) => {
 		value: n,
 		issues: []
 	}, a);
-	if (o instanceof Promise) throw new ue();
+	if (o instanceof Promise) throw new le();
 	if (o.issues.length) {
-		let t = new ((i?.Err) ?? e)(o.issues.map((e) => He(e, a, j())));
-		throw Se(t, i?.callee), t;
+		let t = new ((i?.Err) ?? e)(o.issues.map((e) => Ve(e, a, M())));
+		throw xe(t, i?.callee), t;
 	}
 	return o.value;
-}, Ye = (e) => async (t, n, r, i) => {
+}, Je = (e) => async (t, n, r, i) => {
 	let a = r ? {
 		...r,
 		async: !0
@@ -387,11 +387,11 @@ var R = (e) => (t, n, r, i) => {
 		issues: []
 	}, a);
 	if (o instanceof Promise && (o = await o), o.issues.length) {
-		let t = new ((i?.Err) ?? e)(o.issues.map((e) => He(e, a, j())));
-		throw Se(t, i?.callee), t;
+		let t = new ((i?.Err) ?? e)(o.issues.map((e) => Ve(e, a, M())));
+		throw xe(t, i?.callee), t;
 	}
 	return o.value;
-}, Xe = (e) => (t, n, r) => {
+}, Ye = (e) => (t, n, r) => {
 	let i = r ? {
 		...r,
 		async: !1
@@ -399,15 +399,15 @@ var R = (e) => (t, n, r, i) => {
 		value: n,
 		issues: []
 	}, i);
-	if (a instanceof Promise) throw new ue();
+	if (a instanceof Promise) throw new le();
 	return a.issues.length ? {
 		success: !1,
-		error: new (e ?? Ke)(a.issues.map((e) => He(e, i, j())))
+		error: new (e ?? Ge)(a.issues.map((e) => Ve(e, i, M())))
 	} : {
 		success: !0,
 		data: a.value
 	};
-}, Ze = /* @__PURE__*/ Xe(qe), Qe = (e) => async (t, n, r) => {
+}, Xe = /* @__PURE__*/ Ye(Ke), Ze = (e) => async (t, n, r) => {
 	let i = r ? {
 		...r,
 		async: !0
@@ -417,66 +417,66 @@ var R = (e) => (t, n, r, i) => {
 	}, i);
 	return a instanceof Promise && (a = await a), a.issues.length ? {
 		success: !1,
-		error: new e(a.issues.map((e) => He(e, i, j())))
+		error: new e(a.issues.map((e) => Ve(e, i, M())))
 	} : {
 		success: !0,
 		data: a.value
 	};
-}, $e = /* @__PURE__*/ Qe(qe), et = (e) => (t, n, r) => {
+}, Qe = /* @__PURE__*/ Ze(Ke), $e = (e) => (t, n, r) => {
 	let i = r ? {
 		...r,
 		direction: "backward"
 	} : { direction: "backward" };
-	return R(e)(t, n, i);
-}, tt = (e) => (t, n, r) => R(e)(t, n, r), nt = (e) => async (t, n, r) => {
+	return z(e)(t, n, i);
+}, et = (e) => (t, n, r) => z(e)(t, n, r), tt = (e) => async (t, n, r) => {
+	let i = r ? {
+		...r,
+		direction: "backward"
+	} : { direction: "backward" };
+	return Je(e)(t, n, i);
+}, nt = (e) => async (t, n, r) => Je(e)(t, n, r), rt = (e) => (t, n, r) => {
 	let i = r ? {
 		...r,
 		direction: "backward"
 	} : { direction: "backward" };
 	return Ye(e)(t, n, i);
-}, rt = (e) => async (t, n, r) => Ye(e)(t, n, r), it = (e) => (t, n, r) => {
+}, it = (e) => (t, n, r) => Ye(e)(t, n, r), at = (e) => async (t, n, r) => {
 	let i = r ? {
 		...r,
 		direction: "backward"
 	} : { direction: "backward" };
-	return Xe(e)(t, n, i);
-}, at = (e) => (t, n, r) => Xe(e)(t, n, r), ot = (e) => async (t, n, r) => {
-	let i = r ? {
-		...r,
-		direction: "backward"
-	} : { direction: "backward" };
-	return Qe(e)(t, n, i);
-}, st = (e) => async (t, n, r) => Qe(e)(t, n, r), ct = /^[cC][0-9a-z]{6,}$/, lt = /^[0-9a-z]+$/, ut = /^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$/, dt = /^[0-9a-vA-V]{20}$/, ft = /^[A-Za-z0-9]{27}$/, pt = /^[a-zA-Z0-9_-]{21}$/, mt = /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/, ht = /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/, gt = (e) => e ? RegExp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${e}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`) : /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/, _t = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/, vt = "^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$";
-function yt() {
-	return new RegExp(vt, "u");
+	return Ze(e)(t, n, i);
+}, ot = (e) => async (t, n, r) => Ze(e)(t, n, r), st = /^[cC][0-9a-z]{6,}$/, ct = /^[0-9a-z]+$/, lt = /^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$/, ut = /^[0-9a-vA-V]{20}$/, dt = /^[A-Za-z0-9]{27}$/, ft = /^[a-zA-Z0-9_-]{21}$/, pt = /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/, mt = /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/, ht = (e) => e ? RegExp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${e}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`) : /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/, gt = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/, _t = "^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$";
+function vt() {
+	return new RegExp(_t, "u");
 }
-var bt = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/, xt = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$/, St = /^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/([0-9]|[1-2][0-9]|3[0-2])$/, Ct = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|::|([0-9a-fA-F]{1,4})?::([0-9a-fA-F]{1,4}:?){0,6})\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/, wt = /^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$/, Tt = /^[A-Za-z0-9_-]*$/, Et = /^https?$/, Dt = /^\+[1-9]\d{6,14}$/, Ot = "(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))", kt = /*@__PURE__*/ RegExp(`^${Ot}$`);
-function At(e) {
+var yt = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/, bt = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$/, xt = /^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/([0-9]|[1-2][0-9]|3[0-2])$/, St = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|::|([0-9a-fA-F]{1,4})?::([0-9a-fA-F]{1,4}:?){0,6})\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/, Ct = /^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$/, wt = /^[A-Za-z0-9_-]*$/, Tt = /^https?$/, Et = /^\+[1-9]\d{6,14}$/, Dt = "(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))", Ot = /*@__PURE__*/ RegExp(`^${Dt}$`);
+function kt(e) {
 	let t = "(?:[01]\\d|2[0-3]):[0-5]\\d";
 	return typeof e.precision == "number" ? e.precision === -1 ? `${t}` : e.precision === 0 ? `${t}:[0-5]\\d` : `${t}:[0-5]\\d\\.\\d{${e.precision}}` : `${t}(?::[0-5]\\d(?:\\.\\d+)?)?`;
 }
-function jt(e) {
-	return RegExp(`^${At(e)}$`);
+function At(e) {
+	return RegExp(`^${kt(e)}$`);
 }
-function Mt(e) {
-	let t = At({ precision: e.precision }), n = ["Z"];
+function jt(e) {
+	let t = kt({ precision: e.precision }), n = ["Z"];
 	e.local && n.push(""), e.offset && n.push("([+-](?:[01]\\d|2[0-3]):[0-5]\\d)");
 	let r = `${t}(?:${n.join("|")})`;
-	return RegExp(`^${Ot}T(?:${r})$`);
+	return RegExp(`^${Dt}T(?:${r})$`);
 }
-var Nt = (e) => {
+var Mt = (e) => {
 	let t = e ? `[\\s\\S]{${e?.minimum ?? 0},${e?.maximum ?? ""}}` : "[\\s\\S]*";
 	return RegExp(`^${t}$`);
-}, Pt = /^-?\d+$/, Ft = /^-?\d+(?:\.\d+)?$/, It = /^(?:true|false)$/i, Lt = /^[^A-Z]*$/, Rt = /^[^a-z]*$/, zt = /*@__PURE__*/ A("$ZodCheck", (e, t) => {
+}, Nt = /^-?\d+$/, Pt = /^-?\d+(?:\.\d+)?$/, Ft = /^(?:true|false)$/i, It = /^[^A-Z]*$/, Lt = /^[^a-z]*$/, Rt = /*@__PURE__*/ j("$ZodCheck", (e, t) => {
 	var n;
 	e._zod ??= {}, e._zod.def = t, (n = e._zod).onattach ?? (n.onattach = []);
-}), Bt = {
+}), zt = {
 	number: "number",
 	bigint: "bigint",
 	object: "date"
-}, Vt = /*@__PURE__*/ A("$ZodCheckLessThan", (e, t) => {
-	zt.init(e, t);
-	let n = Bt[typeof t.value];
+}, Bt = /*@__PURE__*/ j("$ZodCheckLessThan", (e, t) => {
+	Rt.init(e, t);
+	let n = zt[typeof t.value];
 	e._zod.onattach.push((e) => {
 		let n = e._zod.bag, r = (t.inclusive ? n.maximum : n.exclusiveMaximum) ?? Infinity;
 		t.value < r && (t.inclusive ? n.maximum = t.value : n.exclusiveMaximum = t.value);
@@ -491,9 +491,9 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), Ht = /*@__PURE__*/ A("$ZodCheckGreaterThan", (e, t) => {
-	zt.init(e, t);
-	let n = Bt[typeof t.value];
+}), Vt = /*@__PURE__*/ j("$ZodCheckGreaterThan", (e, t) => {
+	Rt.init(e, t);
+	let n = zt[typeof t.value];
 	e._zod.onattach.push((e) => {
 		let n = e._zod.bag, r = (t.inclusive ? n.minimum : n.exclusiveMinimum) ?? -Infinity;
 		t.value > r && (t.inclusive ? n.minimum = t.value : n.exclusiveMinimum = t.value);
@@ -508,13 +508,13 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), Ut = /*@__PURE__*/ A("$ZodCheckMultipleOf", (e, t) => {
-	zt.init(e, t), e._zod.onattach.push((e) => {
+}), Ht = /*@__PURE__*/ j("$ZodCheckMultipleOf", (e, t) => {
+	Rt.init(e, t), e._zod.onattach.push((e) => {
 		var n;
 		(n = e._zod.bag).multipleOf ?? (n.multipleOf = t.value);
 	}), e._zod.check = (n) => {
 		if (typeof n.value != typeof t.value) throw Error("Cannot mix number and bigint in multiple_of check.");
-		(typeof n.value == "bigint" ? n.value % t.value === BigInt(0) : M(n.value, t.value) === 0) || n.issues.push({
+		(typeof n.value == "bigint" ? n.value % t.value === BigInt(0) : N(n.value, t.value) === 0) || n.issues.push({
 			origin: typeof n.value,
 			code: "not_multiple_of",
 			divisor: t.value,
@@ -523,12 +523,12 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), Wt = /*@__PURE__*/ A("$ZodCheckNumberFormat", (e, t) => {
-	zt.init(e, t), t.format = t.format || "float64";
-	let n = t.format?.includes("int"), r = n ? "int" : "number", [i, a] = je[t.format];
+}), Ut = /*@__PURE__*/ j("$ZodCheckNumberFormat", (e, t) => {
+	Rt.init(e, t), t.format = t.format || "float64";
+	let n = t.format?.includes("int"), r = n ? "int" : "number", [i, a] = Ae[t.format];
 	e._zod.onattach.push((e) => {
 		let r = e._zod.bag;
-		r.format = t.format, r.minimum = i, r.maximum = a, n && (r.pattern = Pt);
+		r.format = t.format, r.minimum = i, r.maximum = a, n && (r.pattern = Nt);
 	}), e._zod.check = (o) => {
 		let s = o.value;
 		if (n) {
@@ -584,18 +584,18 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), Gt = /*@__PURE__*/ A("$ZodCheckMaxLength", (e, t) => {
+}), Wt = /*@__PURE__*/ j("$ZodCheckMaxLength", (e, t) => {
 	var n;
-	zt.init(e, t), (n = e._zod.def).when ?? (n.when = (e) => {
+	Rt.init(e, t), (n = e._zod.def).when ?? (n.when = (e) => {
 		let t = e.value;
-		return !ge(t) && t.length !== void 0;
+		return !he(t) && t.length !== void 0;
 	}), e._zod.onattach.push((e) => {
 		let n = e._zod.bag.maximum ?? Infinity;
 		t.maximum < n && (e._zod.bag.maximum = t.maximum);
 	}), e._zod.check = (n) => {
 		let r = n.value;
 		if (r.length <= t.maximum) return;
-		let i = Ue(r);
+		let i = He(r);
 		n.issues.push({
 			origin: i,
 			code: "too_big",
@@ -606,18 +606,18 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), Kt = /*@__PURE__*/ A("$ZodCheckMinLength", (e, t) => {
+}), Gt = /*@__PURE__*/ j("$ZodCheckMinLength", (e, t) => {
 	var n;
-	zt.init(e, t), (n = e._zod.def).when ?? (n.when = (e) => {
+	Rt.init(e, t), (n = e._zod.def).when ?? (n.when = (e) => {
 		let t = e.value;
-		return !ge(t) && t.length !== void 0;
+		return !he(t) && t.length !== void 0;
 	}), e._zod.onattach.push((e) => {
 		let n = e._zod.bag.minimum ?? -Infinity;
 		t.minimum > n && (e._zod.bag.minimum = t.minimum);
 	}), e._zod.check = (n) => {
 		let r = n.value;
 		if (r.length >= t.minimum) return;
-		let i = Ue(r);
+		let i = He(r);
 		n.issues.push({
 			origin: i,
 			code: "too_small",
@@ -628,18 +628,18 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), qt = /*@__PURE__*/ A("$ZodCheckLengthEquals", (e, t) => {
+}), Kt = /*@__PURE__*/ j("$ZodCheckLengthEquals", (e, t) => {
 	var n;
-	zt.init(e, t), (n = e._zod.def).when ?? (n.when = (e) => {
+	Rt.init(e, t), (n = e._zod.def).when ?? (n.when = (e) => {
 		let t = e.value;
-		return !ge(t) && t.length !== void 0;
+		return !he(t) && t.length !== void 0;
 	}), e._zod.onattach.push((e) => {
 		let n = e._zod.bag;
 		n.minimum = t.length, n.maximum = t.length, n.length = t.length;
 	}), e._zod.check = (n) => {
 		let r = n.value, i = r.length;
 		if (i === t.length) return;
-		let a = Ue(r), o = i > t.length;
+		let a = He(r), o = i > t.length;
 		n.issues.push({
 			origin: a,
 			...o ? {
@@ -656,9 +656,9 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), Jt = /*@__PURE__*/ A("$ZodCheckStringFormat", (e, t) => {
+}), qt = /*@__PURE__*/ j("$ZodCheckStringFormat", (e, t) => {
 	var n, r;
-	zt.init(e, t), e._zod.onattach.push((e) => {
+	Rt.init(e, t), e._zod.onattach.push((e) => {
 		let n = e._zod.bag;
 		n.format = t.format, t.pattern && (n.patterns ??= /* @__PURE__ */ new Set(), n.patterns.add(t.pattern));
 	}), t.pattern ? (n = e._zod).check ?? (n.check = (n) => {
@@ -672,8 +672,8 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	}) : (r = e._zod).check ?? (r.check = () => {});
-}), Yt = /*@__PURE__*/ A("$ZodCheckRegex", (e, t) => {
-	Jt.init(e, t), e._zod.check = (n) => {
+}), Jt = /*@__PURE__*/ j("$ZodCheckRegex", (e, t) => {
+	qt.init(e, t), e._zod.check = (n) => {
 		t.pattern.lastIndex = 0, !t.pattern.test(n.value) && n.issues.push({
 			origin: "string",
 			code: "invalid_format",
@@ -684,13 +684,13 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), Xt = /*@__PURE__*/ A("$ZodCheckLowerCase", (e, t) => {
-	t.pattern ??= Lt, Jt.init(e, t);
-}), Zt = /*@__PURE__*/ A("$ZodCheckUpperCase", (e, t) => {
-	t.pattern ??= Rt, Jt.init(e, t);
-}), Qt = /*@__PURE__*/ A("$ZodCheckIncludes", (e, t) => {
-	zt.init(e, t);
-	let n = Oe(t.includes), r = new RegExp(typeof t.position == "number" ? `^.{${t.position}}${n}` : n);
+}), Yt = /*@__PURE__*/ j("$ZodCheckLowerCase", (e, t) => {
+	t.pattern ??= It, qt.init(e, t);
+}), Xt = /*@__PURE__*/ j("$ZodCheckUpperCase", (e, t) => {
+	t.pattern ??= Lt, qt.init(e, t);
+}), Zt = /*@__PURE__*/ j("$ZodCheckIncludes", (e, t) => {
+	Rt.init(e, t);
+	let n = De(t.includes), r = new RegExp(typeof t.position == "number" ? `^.{${t.position}}${n}` : n);
 	t.pattern = r, e._zod.onattach.push((e) => {
 		let t = e._zod.bag;
 		t.patterns ??= /* @__PURE__ */ new Set(), t.patterns.add(r);
@@ -705,9 +705,9 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), $t = /*@__PURE__*/ A("$ZodCheckStartsWith", (e, t) => {
-	zt.init(e, t);
-	let n = RegExp(`^${Oe(t.prefix)}.*`);
+}), Qt = /*@__PURE__*/ j("$ZodCheckStartsWith", (e, t) => {
+	Rt.init(e, t);
+	let n = RegExp(`^${De(t.prefix)}.*`);
 	t.pattern ??= n, e._zod.onattach.push((e) => {
 		let t = e._zod.bag;
 		t.patterns ??= /* @__PURE__ */ new Set(), t.patterns.add(n);
@@ -722,9 +722,9 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), en = /*@__PURE__*/ A("$ZodCheckEndsWith", (e, t) => {
-	zt.init(e, t);
-	let n = RegExp(`.*${Oe(t.suffix)}$`);
+}), $t = /*@__PURE__*/ j("$ZodCheckEndsWith", (e, t) => {
+	Rt.init(e, t);
+	let n = RegExp(`.*${De(t.suffix)}$`);
 	t.pattern ??= n, e._zod.onattach.push((e) => {
 		let t = e._zod.bag;
 		t.patterns ??= /* @__PURE__ */ new Set(), t.patterns.add(n);
@@ -739,11 +739,11 @@ var Nt = (e) => {
 			continue: !t.abort
 		});
 	};
-}), tn = /*@__PURE__*/ A("$ZodCheckOverwrite", (e, t) => {
-	zt.init(e, t), e._zod.check = (e) => {
+}), en = /*@__PURE__*/ j("$ZodCheckOverwrite", (e, t) => {
+	Rt.init(e, t), e._zod.check = (e) => {
 		e.value = t.tx(e.value);
 	};
-}), nn = class {
+}), tn = class {
 	constructor(e = []) {
 		this.content = [], this.indent = 0, this && (this.args = e);
 	}
@@ -762,13 +762,13 @@ var Nt = (e) => {
 		let e = Function, t = this?.args, n = [...(this?.content ?? [""]).map((e) => `  ${e}`)];
 		return new e(...t, n.join("\n"));
 	}
-}, rn = {
+}, nn = {
 	major: 4,
 	minor: 4,
 	patch: 3
-}, z = /*@__PURE__*/ A("$ZodType", (e, t) => {
+}, B = /*@__PURE__*/ j("$ZodType", (e, t) => {
 	var n;
-	e ??= {}, e._zod.def = t, e._zod.bag = e._zod.bag || {}, e._zod.version = rn;
+	e ??= {}, e._zod.def = t, e._zod.bag = e._zod.bag || {}, e._zod.version = nn;
 	let r = [...e._zod.def.checks ?? []];
 	e._zod.traits.has("$ZodCheck") && r.unshift(e);
 	for (let t of r) for (let n of t._zod.onattach) n(e);
@@ -777,27 +777,27 @@ var Nt = (e) => {
 	});
 	else {
 		let t = (e, t, n) => {
-			let r = Re(e), i;
+			let r = Le(e), i;
 			for (let a of t) {
 				if (a._zod.def.when) {
-					if (ze(e) || !a._zod.def.when(e)) continue;
+					if (Re(e) || !a._zod.def.when(e)) continue;
 				} else if (r) continue;
 				let t = e.issues.length, o = a._zod.check(e);
-				if (o instanceof Promise && n?.async === !1) throw new ue();
+				if (o instanceof Promise && n?.async === !1) throw new le();
 				if (i || o instanceof Promise) i = (i ?? Promise.resolve()).then(async () => {
-					await o, e.issues.length !== t && (r ||= Re(e, t));
+					await o, e.issues.length !== t && (r ||= Le(e, t));
 				});
 				else {
 					if (e.issues.length === t) continue;
-					r ||= Re(e, t);
+					r ||= Le(e, t);
 				}
 			}
 			return i ? i.then(() => e) : e;
 		}, n = (n, i, a) => {
-			if (Re(n)) return n.aborted = !0, n;
+			if (Le(n)) return n.aborted = !0, n;
 			let o = t(i, r, a);
 			if (o instanceof Promise) {
-				if (a.async === !1) throw new ue();
+				if (a.async === !1) throw new le();
 				return o.then((t) => e._zod.parse(t, a));
 			}
 			return e._zod.parse(o, a);
@@ -816,26 +816,26 @@ var Nt = (e) => {
 			}
 			let o = e._zod.parse(i, a);
 			if (o instanceof Promise) {
-				if (a.async === !1) throw new ue();
+				if (a.async === !1) throw new le();
 				return o.then((e) => t(e, r, a));
 			}
 			return t(o, r, a);
 		};
 	}
-	P(e, "~standard", () => ({
+	F(e, "~standard", () => ({
 		validate: (t) => {
 			try {
-				let n = Ze(e, t);
+				let n = Xe(e, t);
 				return n.success ? { value: n.data } : { issues: n.error?.issues };
 			} catch {
-				return $e(e, t).then((e) => e.success ? { value: e.data } : { issues: e.error?.issues });
+				return Qe(e, t).then((e) => e.success ? { value: e.data } : { issues: e.error?.issues });
 			}
 		},
 		vendor: "zod",
 		version: 1
 	}));
-}), an = /*@__PURE__*/ A("$ZodString", (e, t) => {
-	z.init(e, t), e._zod.pattern = [...e?._zod.bag?.patterns ?? []].pop() ?? Nt(e._zod.bag), e._zod.parse = (n, r) => {
+}), rn = /*@__PURE__*/ j("$ZodString", (e, t) => {
+	B.init(e, t), e._zod.pattern = [...e?._zod.bag?.patterns ?? []].pop() ?? Mt(e._zod.bag), e._zod.parse = (n, r) => {
 		if (t.coerce) try {
 			n.value = String(n.value);
 		} catch {}
@@ -846,11 +846,11 @@ var Nt = (e) => {
 			inst: e
 		}), n;
 	};
-}), B = /*@__PURE__*/ A("$ZodStringFormat", (e, t) => {
-	Jt.init(e, t), an.init(e, t);
-}), on = /*@__PURE__*/ A("$ZodGUID", (e, t) => {
-	t.pattern ??= ht, B.init(e, t);
-}), sn = /*@__PURE__*/ A("$ZodUUID", (e, t) => {
+}), V = /*@__PURE__*/ j("$ZodStringFormat", (e, t) => {
+	qt.init(e, t), rn.init(e, t);
+}), an = /*@__PURE__*/ j("$ZodGUID", (e, t) => {
+	t.pattern ??= mt, V.init(e, t);
+}), on = /*@__PURE__*/ j("$ZodUUID", (e, t) => {
 	if (t.version) {
 		let e = {
 			v1: 1,
@@ -863,16 +863,16 @@ var Nt = (e) => {
 			v8: 8
 		}[t.version];
 		if (e === void 0) throw Error(`Invalid UUID version: "${t.version}"`);
-		t.pattern ??= gt(e);
-	} else t.pattern ??= gt();
-	B.init(e, t);
-}), cn = /*@__PURE__*/ A("$ZodEmail", (e, t) => {
-	t.pattern ??= _t, B.init(e, t);
-}), ln = /*@__PURE__*/ A("$ZodURL", (e, t) => {
-	B.init(e, t), e._zod.check = (n) => {
+		t.pattern ??= ht(e);
+	} else t.pattern ??= ht();
+	V.init(e, t);
+}), sn = /*@__PURE__*/ j("$ZodEmail", (e, t) => {
+	t.pattern ??= gt, V.init(e, t);
+}), cn = /*@__PURE__*/ j("$ZodURL", (e, t) => {
+	V.init(e, t), e._zod.check = (n) => {
 		try {
 			let r = n.value.trim();
-			if (!t.normalize && t.protocol?.source === Et.source && !/^https?:\/\//i.test(r)) {
+			if (!t.normalize && t.protocol?.source === Tt.source && !/^https?:\/\//i.test(r)) {
 				n.issues.push({
 					code: "invalid_format",
 					format: "url",
@@ -912,32 +912,32 @@ var Nt = (e) => {
 			});
 		}
 	};
-}), un = /*@__PURE__*/ A("$ZodEmoji", (e, t) => {
-	t.pattern ??= yt(), B.init(e, t);
-}), dn = /*@__PURE__*/ A("$ZodNanoID", (e, t) => {
-	t.pattern ??= pt, B.init(e, t);
-}), fn = /*@__PURE__*/ A("$ZodCUID", (e, t) => {
-	t.pattern ??= ct, B.init(e, t);
-}), pn = /*@__PURE__*/ A("$ZodCUID2", (e, t) => {
-	t.pattern ??= lt, B.init(e, t);
-}), mn = /*@__PURE__*/ A("$ZodULID", (e, t) => {
-	t.pattern ??= ut, B.init(e, t);
-}), hn = /*@__PURE__*/ A("$ZodXID", (e, t) => {
-	t.pattern ??= dt, B.init(e, t);
-}), gn = /*@__PURE__*/ A("$ZodKSUID", (e, t) => {
-	t.pattern ??= ft, B.init(e, t);
-}), _n = /*@__PURE__*/ A("$ZodISODateTime", (e, t) => {
-	t.pattern ??= Mt(t), B.init(e, t);
-}), vn = /*@__PURE__*/ A("$ZodISODate", (e, t) => {
-	t.pattern ??= kt, B.init(e, t);
-}), yn = /*@__PURE__*/ A("$ZodISOTime", (e, t) => {
-	t.pattern ??= jt(t), B.init(e, t);
-}), bn = /*@__PURE__*/ A("$ZodISODuration", (e, t) => {
-	t.pattern ??= mt, B.init(e, t);
-}), xn = /*@__PURE__*/ A("$ZodIPv4", (e, t) => {
-	t.pattern ??= bt, B.init(e, t), e._zod.bag.format = "ipv4";
-}), Sn = /*@__PURE__*/ A("$ZodIPv6", (e, t) => {
-	t.pattern ??= xt, B.init(e, t), e._zod.bag.format = "ipv6", e._zod.check = (n) => {
+}), ln = /*@__PURE__*/ j("$ZodEmoji", (e, t) => {
+	t.pattern ??= vt(), V.init(e, t);
+}), un = /*@__PURE__*/ j("$ZodNanoID", (e, t) => {
+	t.pattern ??= ft, V.init(e, t);
+}), dn = /*@__PURE__*/ j("$ZodCUID", (e, t) => {
+	t.pattern ??= st, V.init(e, t);
+}), fn = /*@__PURE__*/ j("$ZodCUID2", (e, t) => {
+	t.pattern ??= ct, V.init(e, t);
+}), pn = /*@__PURE__*/ j("$ZodULID", (e, t) => {
+	t.pattern ??= lt, V.init(e, t);
+}), mn = /*@__PURE__*/ j("$ZodXID", (e, t) => {
+	t.pattern ??= ut, V.init(e, t);
+}), hn = /*@__PURE__*/ j("$ZodKSUID", (e, t) => {
+	t.pattern ??= dt, V.init(e, t);
+}), gn = /*@__PURE__*/ j("$ZodISODateTime", (e, t) => {
+	t.pattern ??= jt(t), V.init(e, t);
+}), _n = /*@__PURE__*/ j("$ZodISODate", (e, t) => {
+	t.pattern ??= Ot, V.init(e, t);
+}), vn = /*@__PURE__*/ j("$ZodISOTime", (e, t) => {
+	t.pattern ??= At(t), V.init(e, t);
+}), yn = /*@__PURE__*/ j("$ZodISODuration", (e, t) => {
+	t.pattern ??= pt, V.init(e, t);
+}), bn = /*@__PURE__*/ j("$ZodIPv4", (e, t) => {
+	t.pattern ??= yt, V.init(e, t), e._zod.bag.format = "ipv4";
+}), xn = /*@__PURE__*/ j("$ZodIPv6", (e, t) => {
+	t.pattern ??= bt, V.init(e, t), e._zod.bag.format = "ipv6", e._zod.check = (n) => {
 		try {
 			new URL(`http://[${n.value}]`);
 		} catch {
@@ -950,10 +950,10 @@ var Nt = (e) => {
 			});
 		}
 	};
-}), Cn = /*@__PURE__*/ A("$ZodCIDRv4", (e, t) => {
-	t.pattern ??= St, B.init(e, t);
-}), wn = /*@__PURE__*/ A("$ZodCIDRv6", (e, t) => {
-	t.pattern ??= Ct, B.init(e, t), e._zod.check = (n) => {
+}), Sn = /*@__PURE__*/ j("$ZodCIDRv4", (e, t) => {
+	t.pattern ??= xt, V.init(e, t);
+}), Cn = /*@__PURE__*/ j("$ZodCIDRv6", (e, t) => {
+	t.pattern ??= St, V.init(e, t), e._zod.check = (n) => {
 		let r = n.value.split("/");
 		try {
 			if (r.length !== 2) throw Error();
@@ -973,7 +973,7 @@ var Nt = (e) => {
 		}
 	};
 });
-function Tn(e) {
+function wn(e) {
 	if (e === "") return !0;
 	if (/\s/.test(e) || e.length % 4 != 0) return !1;
 	try {
@@ -982,9 +982,9 @@ function Tn(e) {
 		return !1;
 	}
 }
-var En = /*@__PURE__*/ A("$ZodBase64", (e, t) => {
-	t.pattern ??= wt, B.init(e, t), e._zod.bag.contentEncoding = "base64", e._zod.check = (n) => {
-		Tn(n.value) || n.issues.push({
+var Tn = /*@__PURE__*/ j("$ZodBase64", (e, t) => {
+	t.pattern ??= Ct, V.init(e, t), e._zod.bag.contentEncoding = "base64", e._zod.check = (n) => {
+		wn(n.value) || n.issues.push({
 			code: "invalid_format",
 			format: "base64",
 			input: n.value,
@@ -993,14 +993,14 @@ var En = /*@__PURE__*/ A("$ZodBase64", (e, t) => {
 		});
 	};
 });
-function Dn(e) {
-	if (!Tt.test(e)) return !1;
+function En(e) {
+	if (!wt.test(e)) return !1;
 	let t = e.replace(/[-_]/g, (e) => e === "-" ? "+" : "/");
-	return Tn(t.padEnd(Math.ceil(t.length / 4) * 4, "="));
+	return wn(t.padEnd(Math.ceil(t.length / 4) * 4, "="));
 }
-var On = /*@__PURE__*/ A("$ZodBase64URL", (e, t) => {
-	t.pattern ??= Tt, B.init(e, t), e._zod.bag.contentEncoding = "base64url", e._zod.check = (n) => {
-		Dn(n.value) || n.issues.push({
+var Dn = /*@__PURE__*/ j("$ZodBase64URL", (e, t) => {
+	t.pattern ??= wt, V.init(e, t), e._zod.bag.contentEncoding = "base64url", e._zod.check = (n) => {
+		En(n.value) || n.issues.push({
 			code: "invalid_format",
 			format: "base64url",
 			input: n.value,
@@ -1008,10 +1008,10 @@ var On = /*@__PURE__*/ A("$ZodBase64URL", (e, t) => {
 			continue: !t.abort
 		});
 	};
-}), kn = /*@__PURE__*/ A("$ZodE164", (e, t) => {
-	t.pattern ??= Dt, B.init(e, t);
+}), On = /*@__PURE__*/ j("$ZodE164", (e, t) => {
+	t.pattern ??= Et, V.init(e, t);
 });
-function An(e, t = null) {
+function kn(e, t = null) {
 	try {
 		let n = e.split(".");
 		if (n.length !== 3) return !1;
@@ -1023,9 +1023,9 @@ function An(e, t = null) {
 		return !1;
 	}
 }
-var jn = /*@__PURE__*/ A("$ZodJWT", (e, t) => {
-	B.init(e, t), e._zod.check = (n) => {
-		An(n.value, t.alg) || n.issues.push({
+var An = /*@__PURE__*/ j("$ZodJWT", (e, t) => {
+	V.init(e, t), e._zod.check = (n) => {
+		kn(n.value, t.alg) || n.issues.push({
 			code: "invalid_format",
 			format: "jwt",
 			input: n.value,
@@ -1033,8 +1033,8 @@ var jn = /*@__PURE__*/ A("$ZodJWT", (e, t) => {
 			continue: !t.abort
 		});
 	};
-}), Mn = /*@__PURE__*/ A("$ZodNumber", (e, t) => {
-	z.init(e, t), e._zod.pattern = e._zod.bag.pattern ?? Ft, e._zod.parse = (n, r) => {
+}), jn = /*@__PURE__*/ j("$ZodNumber", (e, t) => {
+	B.init(e, t), e._zod.pattern = e._zod.bag.pattern ?? Pt, e._zod.parse = (n, r) => {
 		if (t.coerce) try {
 			n.value = Number(n.value);
 		} catch {}
@@ -1049,10 +1049,10 @@ var jn = /*@__PURE__*/ A("$ZodJWT", (e, t) => {
 			...a ? { received: a } : {}
 		}), n;
 	};
-}), Nn = /*@__PURE__*/ A("$ZodNumberFormat", (e, t) => {
-	Wt.init(e, t), Mn.init(e, t);
-}), Pn = /*@__PURE__*/ A("$ZodBoolean", (e, t) => {
-	z.init(e, t), e._zod.pattern = It, e._zod.parse = (n, r) => {
+}), Mn = /*@__PURE__*/ j("$ZodNumberFormat", (e, t) => {
+	Ut.init(e, t), jn.init(e, t);
+}), Nn = /*@__PURE__*/ j("$ZodBoolean", (e, t) => {
+	B.init(e, t), e._zod.pattern = Ft, e._zod.parse = (n, r) => {
 		if (t.coerce) try {
 			n.value = !!n.value;
 		} catch {}
@@ -1064,21 +1064,21 @@ var jn = /*@__PURE__*/ A("$ZodJWT", (e, t) => {
 			inst: e
 		}), n;
 	};
-}), Fn = /*@__PURE__*/ A("$ZodUnknown", (e, t) => {
-	z.init(e, t), e._zod.parse = (e) => e;
-}), In = /*@__PURE__*/ A("$ZodNever", (e, t) => {
-	z.init(e, t), e._zod.parse = (t, n) => (t.issues.push({
+}), Pn = /*@__PURE__*/ j("$ZodUnknown", (e, t) => {
+	B.init(e, t), e._zod.parse = (e) => e;
+}), Fn = /*@__PURE__*/ j("$ZodNever", (e, t) => {
+	B.init(e, t), e._zod.parse = (t, n) => (t.issues.push({
 		expected: "never",
 		code: "invalid_type",
 		input: t.value,
 		inst: e
 	}), t);
 });
-function Ln(e, t, n) {
-	e.issues.length && t.issues.push(...Be(n, e.issues)), t.value[n] = e.value;
+function In(e, t, n) {
+	e.issues.length && t.issues.push(...ze(n, e.issues)), t.value[n] = e.value;
 }
-var Rn = /*@__PURE__*/ A("$ZodArray", (e, t) => {
-	z.init(e, t), e._zod.parse = (n, r) => {
+var Ln = /*@__PURE__*/ j("$ZodArray", (e, t) => {
+	B.init(e, t), e._zod.parse = (n, r) => {
 		let i = n.value;
 		if (!Array.isArray(i)) return n.issues.push({
 			expected: "array",
@@ -1093,16 +1093,16 @@ var Rn = /*@__PURE__*/ A("$ZodArray", (e, t) => {
 				value: o,
 				issues: []
 			}, r);
-			s instanceof Promise ? a.push(s.then((t) => Ln(t, n, e))) : Ln(s, n, e);
+			s instanceof Promise ? a.push(s.then((t) => In(t, n, e))) : In(s, n, e);
 		}
 		return a.length ? Promise.all(a).then(() => n) : n;
 	};
 });
-function zn(e, t, n, r, i, a) {
+function Rn(e, t, n, r, i, a) {
 	let o = n in r;
 	if (e.issues.length) {
 		if (i && a && !o) return;
-		t.issues.push(...Be(n, e.issues));
+		t.issues.push(...ze(n, e.issues));
 	}
 	if (!o && !i) {
 		e.issues.length || t.issues.push({
@@ -1115,10 +1115,10 @@ function zn(e, t, n, r, i, a) {
 	}
 	e.value === void 0 ? o && (t.value[n] = void 0) : t.value[n] = e.value;
 }
-function Bn(e) {
+function zn(e) {
 	let t = Object.keys(e.shape);
 	for (let n of t) if (!e.shape?.[n]?._zod?.traits?.has("$ZodType")) throw Error(`Invalid element at key "${n}": expected a Zod schema`);
-	let n = Ae(e.shape);
+	let n = ke(e.shape);
 	return {
 		...e,
 		keys: t,
@@ -1127,7 +1127,7 @@ function Bn(e) {
 		optionalKeys: new Set(n)
 	};
 }
-function Vn(e, t, n, r, i, a) {
+function Bn(e, t, n, r, i, a) {
 	let o = [], s = i.keySet, c = i.catchall._zod, l = c.def.type, u = c.optin === "optional", d = c.optout === "optional";
 	for (let i in t) {
 		if (i === "__proto__" || s.has(i)) continue;
@@ -1139,7 +1139,7 @@ function Vn(e, t, n, r, i, a) {
 			value: t[i],
 			issues: []
 		}, r);
-		a instanceof Promise ? e.push(a.then((e) => zn(e, n, i, t, u, d))) : zn(a, n, i, t, u, d);
+		a instanceof Promise ? e.push(a.then((e) => Rn(e, n, i, t, u, d))) : Rn(a, n, i, t, u, d);
 	}
 	return o.length && n.issues.push({
 		code: "unrecognized_keys",
@@ -1148,16 +1148,16 @@ function Vn(e, t, n, r, i, a) {
 		inst: a
 	}), e.length ? Promise.all(e).then(() => n) : n;
 }
-var Hn = /*@__PURE__*/ A("$ZodObject", (e, t) => {
-	if (z.init(e, t), !Object.getOwnPropertyDescriptor(t, "shape")?.get) {
+var Vn = /*@__PURE__*/ j("$ZodObject", (e, t) => {
+	if (B.init(e, t), !Object.getOwnPropertyDescriptor(t, "shape")?.get) {
 		let e = t.shape;
 		Object.defineProperty(t, "shape", { get: () => {
 			let n = { ...e };
 			return Object.defineProperty(t, "shape", { value: n }), n;
 		} });
 	}
-	let n = he(() => Bn(t));
-	P(e._zod, "propValues", () => {
+	let n = me(() => zn(t));
+	F(e._zod, "propValues", () => {
 		let e = t.shape, n = {};
 		for (let t in e) {
 			let r = e[t]._zod;
@@ -1168,7 +1168,7 @@ var Hn = /*@__PURE__*/ A("$ZodObject", (e, t) => {
 		}
 		return n;
 	});
-	let r = Ce, i = t.catchall, a;
+	let r = Se, i = t.catchall, a;
 	e._zod.parse = (t, o) => {
 		a ??= n.value;
 		let s = t.value;
@@ -1185,19 +1185,19 @@ var Hn = /*@__PURE__*/ A("$ZodObject", (e, t) => {
 				value: s[e],
 				issues: []
 			}, o);
-			a instanceof Promise ? c.push(a.then((n) => zn(n, t, e, s, r, i))) : zn(a, t, e, s, r, i);
+			a instanceof Promise ? c.push(a.then((n) => Rn(n, t, e, s, r, i))) : Rn(a, t, e, s, r, i);
 		}
-		return i ? Vn(c, s, t, o, n.value, e) : c.length ? Promise.all(c).then(() => t) : t;
+		return i ? Bn(c, s, t, o, n.value, e) : c.length ? Promise.all(c).then(() => t) : t;
 	};
-}), Un = /*@__PURE__*/ A("$ZodObjectJIT", (e, t) => {
-	Hn.init(e, t);
-	let n = e._zod.parse, r = he(() => Bn(t)), i = (e) => {
-		let t = new nn([
+}), Hn = /*@__PURE__*/ j("$ZodObjectJIT", (e, t) => {
+	Vn.init(e, t);
+	let n = e._zod.parse, r = me(() => zn(t)), i = (e) => {
+		let t = new tn([
 			"shape",
 			"payload",
 			"ctx"
 		]), n = r.value, i = (e) => {
-			let t = be(e);
+			let t = ye(e);
 			return `shape[${t}]._zod.run({ value: input[${t}], issues: [] }, ctx)`;
 		};
 		t.write("const input = payload.value;");
@@ -1205,7 +1205,7 @@ var Hn = /*@__PURE__*/ A("$ZodObject", (e, t) => {
 		for (let e of n.keys) a[e] = `key_${o++}`;
 		t.write("const newResult = {};");
 		for (let r of n.keys) {
-			let n = a[r], o = be(r), s = e[r], c = s?._zod?.optin === "optional", l = s?._zod?.optout === "optional";
+			let n = a[r], o = ye(r), s = e[r], c = s?._zod?.optin === "optional", l = s?._zod?.optout === "optional";
 			t.write(`const ${n} = ${i(r)};`), c && l ? t.write(`
         if (${n}.issues.length) {
           if (${o} in input) {
@@ -1270,11 +1270,11 @@ var Hn = /*@__PURE__*/ A("$ZodObject", (e, t) => {
 		t.write("payload.value = newResult;"), t.write("return payload;");
 		let s = t.compile();
 		return (t, n) => s(e, t, n);
-	}, a, o = Ce, s = !fe.jitless, c = s && we.value, l = t.catchall, u;
+	}, a, o = Se, s = !de.jitless, c = s && Ce.value, l = t.catchall, u;
 	e._zod.parse = (d, f) => {
 		u ??= r.value;
 		let p = d.value;
-		return o(p) ? s && c && f?.async === !1 && f.jitless !== !0 ? (a ||= i(t.shape), d = a(d, f), l ? Vn([], p, d, f, u, e) : d) : n(d, f) : (d.issues.push({
+		return o(p) ? s && c && f?.async === !1 && f.jitless !== !0 ? (a ||= i(t.shape), d = a(d, f), l ? Bn([], p, d, f, u, e) : d) : n(d, f) : (d.issues.push({
 			expected: "object",
 			code: "invalid_type",
 			input: p,
@@ -1282,23 +1282,23 @@ var Hn = /*@__PURE__*/ A("$ZodObject", (e, t) => {
 		}), d);
 	};
 });
-function Wn(e, t, n, r) {
+function Un(e, t, n, r) {
 	for (let n of e) if (n.issues.length === 0) return t.value = n.value, t;
-	let i = e.filter((e) => !Re(e));
+	let i = e.filter((e) => !Le(e));
 	return i.length === 1 ? (t.value = i[0].value, i[0]) : (t.issues.push({
 		code: "invalid_union",
 		input: t.value,
 		inst: n,
-		errors: e.map((e) => e.issues.map((e) => He(e, r, j())))
+		errors: e.map((e) => e.issues.map((e) => Ve(e, r, M())))
 	}), t);
 }
-var Gn = /*@__PURE__*/ A("$ZodUnion", (e, t) => {
-	z.init(e, t), P(e._zod, "optin", () => t.options.some((e) => e._zod.optin === "optional") ? "optional" : void 0), P(e._zod, "optout", () => t.options.some((e) => e._zod.optout === "optional") ? "optional" : void 0), P(e._zod, "values", () => {
+var Wn = /*@__PURE__*/ j("$ZodUnion", (e, t) => {
+	B.init(e, t), F(e._zod, "optin", () => t.options.some((e) => e._zod.optin === "optional") ? "optional" : void 0), F(e._zod, "optout", () => t.options.some((e) => e._zod.optout === "optional") ? "optional" : void 0), F(e._zod, "values", () => {
 		if (t.options.every((e) => e._zod.values)) return new Set(t.options.flatMap((e) => Array.from(e._zod.values)));
-	}), P(e._zod, "pattern", () => {
+	}), F(e._zod, "pattern", () => {
 		if (t.options.every((e) => e._zod.pattern)) {
 			let e = t.options.map((e) => e._zod.pattern);
-			return RegExp(`^(${e.map((e) => _e(e.source)).join("|")})$`);
+			return RegExp(`^(${e.map((e) => ge(e.source)).join("|")})$`);
 		}
 	});
 	let n = t.options.length === 1 ? t.options[0]._zod.run : null;
@@ -1316,12 +1316,12 @@ var Gn = /*@__PURE__*/ A("$ZodUnion", (e, t) => {
 				o.push(t);
 			}
 		}
-		return a ? Promise.all(o).then((t) => Wn(t, r, e, i)) : Wn(o, r, e, i);
+		return a ? Promise.all(o).then((t) => Un(t, r, e, i)) : Un(o, r, e, i);
 	};
-}), Kn = /*@__PURE__*/ A("$ZodDiscriminatedUnion", (e, t) => {
-	t.inclusive = !1, Gn.init(e, t);
+}), Gn = /*@__PURE__*/ j("$ZodDiscriminatedUnion", (e, t) => {
+	t.inclusive = !1, Wn.init(e, t);
 	let n = e._zod.parse;
-	P(e._zod, "propValues", () => {
+	F(e._zod, "propValues", () => {
 		let e = {};
 		for (let n of t.options) {
 			let r = n._zod.propValues;
@@ -1333,7 +1333,7 @@ var Gn = /*@__PURE__*/ A("$ZodUnion", (e, t) => {
 		}
 		return e;
 	});
-	let r = he(() => {
+	let r = me(() => {
 		let e = t.options, n = /* @__PURE__ */ new Map();
 		for (let r of e) {
 			let e = r._zod.propValues?.[t.discriminator];
@@ -1347,7 +1347,7 @@ var Gn = /*@__PURE__*/ A("$ZodUnion", (e, t) => {
 	});
 	e._zod.parse = (i, a) => {
 		let o = i.value;
-		if (!Ce(o)) return i.issues.push({
+		if (!Se(o)) return i.issues.push({
 			code: "invalid_type",
 			expected: "object",
 			input: o,
@@ -1365,8 +1365,8 @@ var Gn = /*@__PURE__*/ A("$ZodUnion", (e, t) => {
 			inst: e
 		}), i);
 	};
-}), qn = /*@__PURE__*/ A("$ZodIntersection", (e, t) => {
-	z.init(e, t), e._zod.parse = (e, n) => {
+}), Kn = /*@__PURE__*/ j("$ZodIntersection", (e, t) => {
+	B.init(e, t), e._zod.parse = (e, n) => {
 		let r = e.value, i = t.left._zod.run({
 			value: r,
 			issues: []
@@ -1374,21 +1374,21 @@ var Gn = /*@__PURE__*/ A("$ZodUnion", (e, t) => {
 			value: r,
 			issues: []
 		}, n);
-		return i instanceof Promise || a instanceof Promise ? Promise.all([i, a]).then(([t, n]) => Yn(e, t, n)) : Yn(e, i, a);
+		return i instanceof Promise || a instanceof Promise ? Promise.all([i, a]).then(([t, n]) => Jn(e, t, n)) : Jn(e, i, a);
 	};
 });
-function Jn(e, t) {
+function qn(e, t) {
 	if (e === t || e instanceof Date && t instanceof Date && +e == +t) return {
 		valid: !0,
 		data: e
 	};
-	if (Te(e) && Te(t)) {
+	if (we(e) && we(t)) {
 		let n = Object.keys(t), r = Object.keys(e).filter((e) => n.indexOf(e) !== -1), i = {
 			...e,
 			...t
 		};
 		for (let n of r) {
-			let r = Jn(e[n], t[n]);
+			let r = qn(e[n], t[n]);
 			if (!r.valid) return {
 				valid: !1,
 				mergeErrorPath: [n, ...r.mergeErrorPath]
@@ -1407,7 +1407,7 @@ function Jn(e, t) {
 		};
 		let n = [];
 		for (let r = 0; r < e.length; r++) {
-			let i = e[r], a = t[r], o = Jn(i, a);
+			let i = e[r], a = t[r], o = qn(i, a);
 			if (!o.valid) return {
 				valid: !1,
 				mergeErrorPath: [r, ...o.mergeErrorPath]
@@ -1424,7 +1424,7 @@ function Jn(e, t) {
 		mergeErrorPath: []
 	};
 }
-function Yn(e, t, n) {
+function Jn(e, t, n) {
 	let r = /* @__PURE__ */ new Map(), i;
 	for (let n of t.issues) if (n.code === "unrecognized_keys") {
 		i ??= n;
@@ -1436,13 +1436,13 @@ function Yn(e, t, n) {
 	if (a.length && i && e.issues.push({
 		...i,
 		keys: a
-	}), Re(e)) return e;
-	let o = Jn(t.value, n.value);
+	}), Le(e)) return e;
+	let o = qn(t.value, n.value);
 	if (!o.valid) throw Error(`Unmergable intersection. Error path: ${JSON.stringify(o.mergeErrorPath)}`);
 	return e.value = o.data, e;
 }
-var Xn = /*@__PURE__*/ A("$ZodTuple", (e, t) => {
-	z.init(e, t);
+var Yn = /*@__PURE__*/ j("$ZodTuple", (e, t) => {
+	B.init(e, t);
 	let n = t.items;
 	e._zod.parse = (r, i) => {
 		let a = r.value;
@@ -1453,7 +1453,7 @@ var Xn = /*@__PURE__*/ A("$ZodTuple", (e, t) => {
 			code: "invalid_type"
 		}), r;
 		r.value = [];
-		let o = [], s = Zn(n, "optin"), c = Zn(n, "optout");
+		let o = [], s = Xn(n, "optin"), c = Xn(n, "optout");
 		if (!t.rest) {
 			if (a.length < s) return r.issues.push({
 				code: "too_small",
@@ -1490,20 +1490,20 @@ var Xn = /*@__PURE__*/ A("$ZodTuple", (e, t) => {
 					value: n,
 					issues: []
 				}, i);
-				a instanceof Promise ? o.push(a.then((t) => Qn(t, r, e))) : Qn(a, r, e);
+				a instanceof Promise ? o.push(a.then((t) => Zn(t, r, e))) : Zn(a, r, e);
 			}
 		}
-		return o.length ? Promise.all(o).then(() => $n(l, r, n, a, c)) : $n(l, r, n, a, c);
+		return o.length ? Promise.all(o).then(() => Qn(l, r, n, a, c)) : Qn(l, r, n, a, c);
 	};
 });
-function Zn(e, t) {
+function Xn(e, t) {
 	for (let n = e.length - 1; n >= 0; n--) if (e[n]._zod[t] !== "optional") return n + 1;
 	return 0;
 }
-function Qn(e, t, n) {
-	e.issues.length && t.issues.push(...Be(n, e.issues)), t.value[n] = e.value;
+function Zn(e, t, n) {
+	e.issues.length && t.issues.push(...ze(n, e.issues)), t.value[n] = e.value;
 }
-function $n(e, t, n, r, i) {
+function Qn(e, t, n, r, i) {
 	for (let a = 0; a < n.length; a++) {
 		let n = e[a], o = a < r.length;
 		if (n.issues.length) {
@@ -1511,17 +1511,17 @@ function $n(e, t, n, r, i) {
 				t.value.length = a;
 				break;
 			}
-			t.issues.push(...Be(a, n.issues));
+			t.issues.push(...ze(a, n.issues));
 		}
 		t.value[a] = n.value;
 	}
 	for (let e = t.value.length - 1; e >= r.length && n[e]._zod.optout === "optional" && t.value[e] === void 0; e--) t.value.length = e;
 	return t;
 }
-var er = /*@__PURE__*/ A("$ZodRecord", (e, t) => {
-	z.init(e, t), e._zod.parse = (n, r) => {
+var $n = /*@__PURE__*/ j("$ZodRecord", (e, t) => {
+	B.init(e, t), e._zod.parse = (n, r) => {
 		let i = n.value;
-		if (!Te(i)) return n.issues.push({
+		if (!we(i)) return n.issues.push({
 			expected: "record",
 			code: "invalid_type",
 			input: i,
@@ -1542,7 +1542,7 @@ var er = /*@__PURE__*/ A("$ZodRecord", (e, t) => {
 					n.issues.push({
 						code: "invalid_key",
 						origin: "record",
-						issues: o.issues.map((e) => He(e, r, j())),
+						issues: o.issues.map((e) => Ve(e, r, M())),
 						input: c,
 						path: [c],
 						inst: e
@@ -1554,8 +1554,8 @@ var er = /*@__PURE__*/ A("$ZodRecord", (e, t) => {
 					issues: []
 				}, r);
 				u instanceof Promise ? a.push(u.then((e) => {
-					e.issues.length && n.issues.push(...Be(c, e.issues)), n.value[l] = e.value;
-				})) : (u.issues.length && n.issues.push(...Be(c, u.issues)), n.value[l] = u.value);
+					e.issues.length && n.issues.push(...ze(c, e.issues)), n.value[l] = e.value;
+				})) : (u.issues.length && n.issues.push(...ze(c, u.issues)), n.value[l] = u.value);
 			}
 			let c;
 			for (let e in i) s.has(e) || (c ??= [], c.push(e));
@@ -1574,7 +1574,7 @@ var er = /*@__PURE__*/ A("$ZodRecord", (e, t) => {
 					issues: []
 				}, r);
 				if (s instanceof Promise) throw Error("Async schemas not supported in object keys currently");
-				if (typeof o == "string" && Ft.test(o) && s.issues.length) {
+				if (typeof o == "string" && Pt.test(o) && s.issues.length) {
 					let e = t.keyType._zod.run({
 						value: Number(o),
 						issues: []
@@ -1586,7 +1586,7 @@ var er = /*@__PURE__*/ A("$ZodRecord", (e, t) => {
 					t.mode === "loose" ? n.value[o] = i[o] : n.issues.push({
 						code: "invalid_key",
 						origin: "record",
-						issues: s.issues.map((e) => He(e, r, j())),
+						issues: s.issues.map((e) => Ve(e, r, M())),
 						input: o,
 						path: [o],
 						inst: e
@@ -1598,16 +1598,16 @@ var er = /*@__PURE__*/ A("$ZodRecord", (e, t) => {
 					issues: []
 				}, r);
 				c instanceof Promise ? a.push(c.then((e) => {
-					e.issues.length && n.issues.push(...Be(o, e.issues)), n.value[s.value] = e.value;
-				})) : (c.issues.length && n.issues.push(...Be(o, c.issues)), n.value[s.value] = c.value);
+					e.issues.length && n.issues.push(...ze(o, e.issues)), n.value[s.value] = e.value;
+				})) : (c.issues.length && n.issues.push(...ze(o, c.issues)), n.value[s.value] = c.value);
 			}
 		}
 		return a.length ? Promise.all(a).then(() => n) : n;
 	};
-}), tr = /*@__PURE__*/ A("$ZodEnum", (e, t) => {
-	z.init(e, t);
-	let n = pe(t.entries), r = new Set(n);
-	e._zod.values = r, e._zod.pattern = RegExp(`^(${n.filter((e) => De.has(typeof e)).map((e) => typeof e == "string" ? Oe(e) : e.toString()).join("|")})$`), e._zod.parse = (t, i) => {
+}), er = /*@__PURE__*/ j("$ZodEnum", (e, t) => {
+	B.init(e, t);
+	let n = fe(t.entries), r = new Set(n);
+	e._zod.values = r, e._zod.pattern = RegExp(`^(${n.filter((e) => Ee.has(typeof e)).map((e) => typeof e == "string" ? De(e) : e.toString()).join("|")})$`), e._zod.parse = (t, i) => {
 		let a = t.value;
 		return r.has(a) || t.issues.push({
 			code: "invalid_value",
@@ -1616,10 +1616,10 @@ var er = /*@__PURE__*/ A("$ZodRecord", (e, t) => {
 			inst: e
 		}), t;
 	};
-}), nr = /*@__PURE__*/ A("$ZodLiteral", (e, t) => {
-	if (z.init(e, t), t.values.length === 0) throw Error("Cannot create literal schema with no valid values");
+}), tr = /*@__PURE__*/ j("$ZodLiteral", (e, t) => {
+	if (B.init(e, t), t.values.length === 0) throw Error("Cannot create literal schema with no valid values");
 	let n = new Set(t.values);
-	e._zod.values = n, e._zod.pattern = RegExp(`^(${t.values.map((e) => typeof e == "string" ? Oe(e) : e ? Oe(e.toString()) : String(e)).join("|")})$`), e._zod.parse = (r, i) => {
+	e._zod.values = n, e._zod.pattern = RegExp(`^(${t.values.map((e) => typeof e == "string" ? De(e) : e ? De(e.toString()) : String(e)).join("|")})$`), e._zod.parse = (r, i) => {
 		let a = r.value;
 		return n.has(a) || r.issues.push({
 			code: "invalid_value",
@@ -1628,62 +1628,62 @@ var er = /*@__PURE__*/ A("$ZodRecord", (e, t) => {
 			inst: e
 		}), r;
 	};
-}), rr = /*@__PURE__*/ A("$ZodTransform", (e, t) => {
-	z.init(e, t), e._zod.optin = "optional", e._zod.parse = (n, r) => {
-		if (r.direction === "backward") throw new de(e.constructor.name);
+}), nr = /*@__PURE__*/ j("$ZodTransform", (e, t) => {
+	B.init(e, t), e._zod.optin = "optional", e._zod.parse = (n, r) => {
+		if (r.direction === "backward") throw new ue(e.constructor.name);
 		let i = t.transform(n.value, n);
 		if (r.async) return (i instanceof Promise ? i : Promise.resolve(i)).then((e) => (n.value = e, n.fallback = !0, n));
-		if (i instanceof Promise) throw new ue();
+		if (i instanceof Promise) throw new le();
 		return n.value = i, n.fallback = !0, n;
 	};
 });
-function ir(e, t) {
+function rr(e, t) {
 	return t === void 0 && (e.issues.length || e.fallback) ? {
 		issues: [],
 		value: void 0
 	} : e;
 }
-var ar = /*@__PURE__*/ A("$ZodOptional", (e, t) => {
-	z.init(e, t), e._zod.optin = "optional", e._zod.optout = "optional", P(e._zod, "values", () => t.innerType._zod.values ? /* @__PURE__ */ new Set([...t.innerType._zod.values, void 0]) : void 0), P(e._zod, "pattern", () => {
+var ir = /*@__PURE__*/ j("$ZodOptional", (e, t) => {
+	B.init(e, t), e._zod.optin = "optional", e._zod.optout = "optional", F(e._zod, "values", () => t.innerType._zod.values ? /* @__PURE__ */ new Set([...t.innerType._zod.values, void 0]) : void 0), F(e._zod, "pattern", () => {
 		let e = t.innerType._zod.pattern;
-		return e ? RegExp(`^(${_e(e.source)})?$`) : void 0;
+		return e ? RegExp(`^(${ge(e.source)})?$`) : void 0;
 	}), e._zod.parse = (e, n) => {
 		if (t.innerType._zod.optin === "optional") {
 			let r = e.value, i = t.innerType._zod.run(e, n);
-			return i instanceof Promise ? i.then((e) => ir(e, r)) : ir(i, r);
+			return i instanceof Promise ? i.then((e) => rr(e, r)) : rr(i, r);
 		}
 		return e.value === void 0 ? e : t.innerType._zod.run(e, n);
 	};
-}), or = /*@__PURE__*/ A("$ZodExactOptional", (e, t) => {
-	ar.init(e, t), P(e._zod, "values", () => t.innerType._zod.values), P(e._zod, "pattern", () => t.innerType._zod.pattern), e._zod.parse = (e, n) => t.innerType._zod.run(e, n);
-}), sr = /*@__PURE__*/ A("$ZodNullable", (e, t) => {
-	z.init(e, t), P(e._zod, "optin", () => t.innerType._zod.optin), P(e._zod, "optout", () => t.innerType._zod.optout), P(e._zod, "pattern", () => {
+}), ar = /*@__PURE__*/ j("$ZodExactOptional", (e, t) => {
+	ir.init(e, t), F(e._zod, "values", () => t.innerType._zod.values), F(e._zod, "pattern", () => t.innerType._zod.pattern), e._zod.parse = (e, n) => t.innerType._zod.run(e, n);
+}), or = /*@__PURE__*/ j("$ZodNullable", (e, t) => {
+	B.init(e, t), F(e._zod, "optin", () => t.innerType._zod.optin), F(e._zod, "optout", () => t.innerType._zod.optout), F(e._zod, "pattern", () => {
 		let e = t.innerType._zod.pattern;
-		return e ? RegExp(`^(${_e(e.source)}|null)$`) : void 0;
-	}), P(e._zod, "values", () => t.innerType._zod.values ? /* @__PURE__ */ new Set([...t.innerType._zod.values, null]) : void 0), e._zod.parse = (e, n) => e.value === null ? e : t.innerType._zod.run(e, n);
-}), cr = /*@__PURE__*/ A("$ZodDefault", (e, t) => {
-	z.init(e, t), e._zod.optin = "optional", P(e._zod, "values", () => t.innerType._zod.values), e._zod.parse = (e, n) => {
+		return e ? RegExp(`^(${ge(e.source)}|null)$`) : void 0;
+	}), F(e._zod, "values", () => t.innerType._zod.values ? /* @__PURE__ */ new Set([...t.innerType._zod.values, null]) : void 0), e._zod.parse = (e, n) => e.value === null ? e : t.innerType._zod.run(e, n);
+}), sr = /*@__PURE__*/ j("$ZodDefault", (e, t) => {
+	B.init(e, t), e._zod.optin = "optional", F(e._zod, "values", () => t.innerType._zod.values), e._zod.parse = (e, n) => {
 		if (n.direction === "backward") return t.innerType._zod.run(e, n);
 		if (e.value === void 0) return e.value = t.defaultValue, e;
 		let r = t.innerType._zod.run(e, n);
-		return r instanceof Promise ? r.then((e) => lr(e, t)) : lr(r, t);
+		return r instanceof Promise ? r.then((e) => cr(e, t)) : cr(r, t);
 	};
 });
-function lr(e, t) {
+function cr(e, t) {
 	return e.value === void 0 && (e.value = t.defaultValue), e;
 }
-var ur = /*@__PURE__*/ A("$ZodPrefault", (e, t) => {
-	z.init(e, t), e._zod.optin = "optional", P(e._zod, "values", () => t.innerType._zod.values), e._zod.parse = (e, n) => (n.direction === "backward" || e.value === void 0 && (e.value = t.defaultValue), t.innerType._zod.run(e, n));
-}), dr = /*@__PURE__*/ A("$ZodNonOptional", (e, t) => {
-	z.init(e, t), P(e._zod, "values", () => {
+var lr = /*@__PURE__*/ j("$ZodPrefault", (e, t) => {
+	B.init(e, t), e._zod.optin = "optional", F(e._zod, "values", () => t.innerType._zod.values), e._zod.parse = (e, n) => (n.direction === "backward" || e.value === void 0 && (e.value = t.defaultValue), t.innerType._zod.run(e, n));
+}), ur = /*@__PURE__*/ j("$ZodNonOptional", (e, t) => {
+	B.init(e, t), F(e._zod, "values", () => {
 		let e = t.innerType._zod.values;
 		return e ? new Set([...e].filter((e) => e !== void 0)) : void 0;
 	}), e._zod.parse = (n, r) => {
 		let i = t.innerType._zod.run(n, r);
-		return i instanceof Promise ? i.then((t) => fr(t, e)) : fr(i, e);
+		return i instanceof Promise ? i.then((t) => dr(t, e)) : dr(i, e);
 	};
 });
-function fr(e, t) {
+function dr(e, t) {
 	return !e.issues.length && e.value === void 0 && e.issues.push({
 		code: "invalid_type",
 		expected: "nonoptional",
@@ -1691,62 +1691,62 @@ function fr(e, t) {
 		inst: t
 	}), e;
 }
-var pr = /*@__PURE__*/ A("$ZodCatch", (e, t) => {
-	z.init(e, t), e._zod.optin = "optional", P(e._zod, "optout", () => t.innerType._zod.optout), P(e._zod, "values", () => t.innerType._zod.values), e._zod.parse = (e, n) => {
+var fr = /*@__PURE__*/ j("$ZodCatch", (e, t) => {
+	B.init(e, t), e._zod.optin = "optional", F(e._zod, "optout", () => t.innerType._zod.optout), F(e._zod, "values", () => t.innerType._zod.values), e._zod.parse = (e, n) => {
 		if (n.direction === "backward") return t.innerType._zod.run(e, n);
 		let r = t.innerType._zod.run(e, n);
 		return r instanceof Promise ? r.then((r) => (e.value = r.value, r.issues.length && (e.value = t.catchValue({
 			...e,
-			error: { issues: r.issues.map((e) => He(e, n, j())) },
+			error: { issues: r.issues.map((e) => Ve(e, n, M())) },
 			input: e.value
 		}), e.issues = [], e.fallback = !0), e)) : (e.value = r.value, r.issues.length && (e.value = t.catchValue({
 			...e,
-			error: { issues: r.issues.map((e) => He(e, n, j())) },
+			error: { issues: r.issues.map((e) => Ve(e, n, M())) },
 			input: e.value
 		}), e.issues = [], e.fallback = !0), e);
 	};
-}), mr = /*@__PURE__*/ A("$ZodPipe", (e, t) => {
-	z.init(e, t), P(e._zod, "values", () => t.in._zod.values), P(e._zod, "optin", () => t.in._zod.optin), P(e._zod, "optout", () => t.out._zod.optout), P(e._zod, "propValues", () => t.in._zod.propValues), e._zod.parse = (e, n) => {
+}), pr = /*@__PURE__*/ j("$ZodPipe", (e, t) => {
+	B.init(e, t), F(e._zod, "values", () => t.in._zod.values), F(e._zod, "optin", () => t.in._zod.optin), F(e._zod, "optout", () => t.out._zod.optout), F(e._zod, "propValues", () => t.in._zod.propValues), e._zod.parse = (e, n) => {
 		if (n.direction === "backward") {
 			let r = t.out._zod.run(e, n);
-			return r instanceof Promise ? r.then((e) => hr(e, t.in, n)) : hr(r, t.in, n);
+			return r instanceof Promise ? r.then((e) => mr(e, t.in, n)) : mr(r, t.in, n);
 		}
 		let r = t.in._zod.run(e, n);
-		return r instanceof Promise ? r.then((e) => hr(e, t.out, n)) : hr(r, t.out, n);
+		return r instanceof Promise ? r.then((e) => mr(e, t.out, n)) : mr(r, t.out, n);
 	};
 });
-function hr(e, t, n) {
+function mr(e, t, n) {
 	return e.issues.length ? (e.aborted = !0, e) : t._zod.run({
 		value: e.value,
 		issues: e.issues,
 		fallback: e.fallback
 	}, n);
 }
-var gr = /*@__PURE__*/ A("$ZodPreprocess", (e, t) => {
-	mr.init(e, t);
-}), _r = /*@__PURE__*/ A("$ZodReadonly", (e, t) => {
-	z.init(e, t), P(e._zod, "propValues", () => t.innerType._zod.propValues), P(e._zod, "values", () => t.innerType._zod.values), P(e._zod, "optin", () => t.innerType?._zod?.optin), P(e._zod, "optout", () => t.innerType?._zod?.optout), e._zod.parse = (e, n) => {
+var hr = /*@__PURE__*/ j("$ZodPreprocess", (e, t) => {
+	pr.init(e, t);
+}), gr = /*@__PURE__*/ j("$ZodReadonly", (e, t) => {
+	B.init(e, t), F(e._zod, "propValues", () => t.innerType._zod.propValues), F(e._zod, "values", () => t.innerType._zod.values), F(e._zod, "optin", () => t.innerType?._zod?.optin), F(e._zod, "optout", () => t.innerType?._zod?.optout), e._zod.parse = (e, n) => {
 		if (n.direction === "backward") return t.innerType._zod.run(e, n);
 		let r = t.innerType._zod.run(e, n);
-		return r instanceof Promise ? r.then(vr) : vr(r);
+		return r instanceof Promise ? r.then(_r) : _r(r);
 	};
 });
-function vr(e) {
+function _r(e) {
 	return e.value = Object.freeze(e.value), e;
 }
-var yr = /*@__PURE__*/ A("$ZodLazy", (e, t) => {
-	z.init(e, t), P(e._zod, "innerType", () => {
+var vr = /*@__PURE__*/ j("$ZodLazy", (e, t) => {
+	B.init(e, t), F(e._zod, "innerType", () => {
 		let e = t;
 		return e._cachedInner ||= t.getter(), e._cachedInner;
-	}), P(e._zod, "pattern", () => e._zod.innerType?._zod?.pattern), P(e._zod, "propValues", () => e._zod.innerType?._zod?.propValues), P(e._zod, "optin", () => e._zod.innerType?._zod?.optin ?? void 0), P(e._zod, "optout", () => e._zod.innerType?._zod?.optout ?? void 0), e._zod.parse = (t, n) => e._zod.innerType._zod.run(t, n);
-}), br = /*@__PURE__*/ A("$ZodCustom", (e, t) => {
-	zt.init(e, t), z.init(e, t), e._zod.parse = (e, t) => e, e._zod.check = (n) => {
+	}), F(e._zod, "pattern", () => e._zod.innerType?._zod?.pattern), F(e._zod, "propValues", () => e._zod.innerType?._zod?.propValues), F(e._zod, "optin", () => e._zod.innerType?._zod?.optin ?? void 0), F(e._zod, "optout", () => e._zod.innerType?._zod?.optout ?? void 0), e._zod.parse = (t, n) => e._zod.innerType._zod.run(t, n);
+}), yr = /*@__PURE__*/ j("$ZodCustom", (e, t) => {
+	Rt.init(e, t), B.init(e, t), e._zod.parse = (e, t) => e, e._zod.check = (n) => {
 		let r = n.value, i = t.fn(r);
-		if (i instanceof Promise) return i.then((t) => xr(t, n, r, e));
-		xr(i, n, r, e);
+		if (i instanceof Promise) return i.then((t) => br(t, n, r, e));
+		br(i, n, r, e);
 	};
 });
-function xr(e, t, n, r) {
+function br(e, t, n, r) {
 	if (!e) {
 		let e = {
 			code: "custom",
@@ -1755,12 +1755,12 @@ function xr(e, t, n, r) {
 			path: [...r._zod.def.path ?? []],
 			continue: !r._zod.def.abort
 		};
-		r._zod.def.params && (e.params = r._zod.def.params), t.issues.push(We(e));
+		r._zod.def.params && (e.params = r._zod.def.params), t.issues.push(Ue(e));
 	}
 }
 //#endregion
 //#region node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/registries.js
-var Sr, Cr = class {
+var xr, Sr = class {
 	constructor() {
 		this._map = /* @__PURE__ */ new WeakMap(), this._idmap = /* @__PURE__ */ new Map();
 	}
@@ -1792,38 +1792,48 @@ var Sr, Cr = class {
 		return this._map.has(e);
 	}
 };
-function wr() {
-	return new Cr();
+function Cr() {
+	return new Sr();
 }
-(Sr = globalThis).__zod_globalRegistry ?? (Sr.__zod_globalRegistry = wr());
-var Tr = globalThis.__zod_globalRegistry;
+(xr = globalThis).__zod_globalRegistry ?? (xr.__zod_globalRegistry = Cr());
+var wr = globalThis.__zod_globalRegistry;
 //#endregion
 //#region node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/api.js
+// @__NO_SIDE_EFFECTS__
+function Tr(e, t) {
+	return new e({
+		type: "string",
+		...I(t)
+	});
+}
 // @__NO_SIDE_EFFECTS__
 function Er(e, t) {
 	return new e({
 		type: "string",
-		...F(t)
+		format: "email",
+		check: "string_format",
+		abort: !1,
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Dr(e, t) {
 	return new e({
 		type: "string",
-		format: "email",
+		format: "guid",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Or(e, t) {
 	return new e({
 		type: "string",
-		format: "guid",
+		format: "uuid",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
@@ -1833,7 +1843,8 @@ function kr(e, t) {
 		format: "uuid",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		version: "v4",
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
@@ -1843,8 +1854,8 @@ function Ar(e, t) {
 		format: "uuid",
 		check: "string_format",
 		abort: !1,
-		version: "v4",
-		...F(t)
+		version: "v6",
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
@@ -1854,183 +1865,172 @@ function jr(e, t) {
 		format: "uuid",
 		check: "string_format",
 		abort: !1,
-		version: "v6",
-		...F(t)
+		version: "v7",
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Mr(e, t) {
 	return new e({
 		type: "string",
-		format: "uuid",
+		format: "url",
 		check: "string_format",
 		abort: !1,
-		version: "v7",
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Nr(e, t) {
 	return new e({
 		type: "string",
-		format: "url",
+		format: "emoji",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Pr(e, t) {
 	return new e({
 		type: "string",
-		format: "emoji",
+		format: "nanoid",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Fr(e, t) {
 	return new e({
 		type: "string",
-		format: "nanoid",
+		format: "cuid",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Ir(e, t) {
 	return new e({
 		type: "string",
-		format: "cuid",
+		format: "cuid2",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Lr(e, t) {
 	return new e({
 		type: "string",
-		format: "cuid2",
+		format: "ulid",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Rr(e, t) {
 	return new e({
 		type: "string",
-		format: "ulid",
+		format: "xid",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function zr(e, t) {
 	return new e({
 		type: "string",
-		format: "xid",
+		format: "ksuid",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Br(e, t) {
 	return new e({
 		type: "string",
-		format: "ksuid",
+		format: "ipv4",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Vr(e, t) {
 	return new e({
 		type: "string",
-		format: "ipv4",
+		format: "ipv6",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Hr(e, t) {
 	return new e({
 		type: "string",
-		format: "ipv6",
+		format: "cidrv4",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Ur(e, t) {
 	return new e({
 		type: "string",
-		format: "cidrv4",
+		format: "cidrv6",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Wr(e, t) {
 	return new e({
 		type: "string",
-		format: "cidrv6",
+		format: "base64",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Gr(e, t) {
 	return new e({
 		type: "string",
-		format: "base64",
+		format: "base64url",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Kr(e, t) {
 	return new e({
 		type: "string",
-		format: "base64url",
+		format: "e164",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function qr(e, t) {
 	return new e({
 		type: "string",
-		format: "e164",
+		format: "jwt",
 		check: "string_format",
 		abort: !1,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Jr(e, t) {
-	return new e({
-		type: "string",
-		format: "jwt",
-		check: "string_format",
-		abort: !1,
-		...F(t)
-	});
-}
-// @__NO_SIDE_EFFECTS__
-function Yr(e, t) {
 	return new e({
 		type: "string",
 		format: "datetime",
@@ -2038,263 +2038,263 @@ function Yr(e, t) {
 		offset: !1,
 		local: !1,
 		precision: null,
-		...F(t)
+		...I(t)
+	});
+}
+// @__NO_SIDE_EFFECTS__
+function Yr(e, t) {
+	return new e({
+		type: "string",
+		format: "date",
+		check: "string_format",
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Xr(e, t) {
 	return new e({
 		type: "string",
-		format: "date",
+		format: "time",
 		check: "string_format",
-		...F(t)
+		precision: null,
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Zr(e, t) {
 	return new e({
 		type: "string",
-		format: "time",
+		format: "duration",
 		check: "string_format",
-		precision: null,
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function Qr(e, t) {
 	return new e({
-		type: "string",
-		format: "duration",
-		check: "string_format",
-		...F(t)
+		type: "number",
+		checks: [],
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function $r(e, t) {
 	return new e({
 		type: "number",
-		checks: [],
-		...F(t)
+		check: "number_format",
+		abort: !1,
+		format: "safeint",
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function ei(e, t) {
 	return new e({
-		type: "number",
-		check: "number_format",
-		abort: !1,
-		format: "safeint",
-		...F(t)
-	});
-}
-// @__NO_SIDE_EFFECTS__
-function ti(e, t) {
-	return new e({
 		type: "boolean",
-		...F(t)
+		...I(t)
 	});
 }
 // @__NO_SIDE_EFFECTS__
-function ni(e) {
+function ti(e) {
 	return new e({ type: "unknown" });
 }
 // @__NO_SIDE_EFFECTS__
-function ri(e, t) {
+function ni(e, t) {
 	return new e({
 		type: "never",
-		...F(t)
+		...I(t)
+	});
+}
+// @__NO_SIDE_EFFECTS__
+function ri(e, t) {
+	return new Bt({
+		check: "less_than",
+		...I(t),
+		value: e,
+		inclusive: !1
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function ii(e, t) {
-	return new Vt({
+	return new Bt({
 		check: "less_than",
-		...F(t),
+		...I(t),
 		value: e,
-		inclusive: !1
+		inclusive: !0
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function ai(e, t) {
 	return new Vt({
-		check: "less_than",
-		...F(t),
-		value: e,
-		inclusive: !0
-	});
-}
-// @__NO_SIDE_EFFECTS__
-function oi(e, t) {
-	return new Ht({
 		check: "greater_than",
-		...F(t),
+		...I(t),
 		value: e,
 		inclusive: !1
 	});
 }
 // @__NO_SIDE_EFFECTS__
-function si(e, t) {
-	return new Ht({
+function oi(e, t) {
+	return new Vt({
 		check: "greater_than",
-		...F(t),
+		...I(t),
 		value: e,
 		inclusive: !0
 	});
 }
 // @__NO_SIDE_EFFECTS__
-function ci(e, t) {
-	return new Ut({
+function si(e, t) {
+	return new Ht({
 		check: "multiple_of",
-		...F(t),
+		...I(t),
 		value: e
+	});
+}
+// @__NO_SIDE_EFFECTS__
+function ci(e, t) {
+	return new Wt({
+		check: "max_length",
+		...I(t),
+		maximum: e
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function li(e, t) {
 	return new Gt({
-		check: "max_length",
-		...F(t),
-		maximum: e
+		check: "min_length",
+		...I(t),
+		minimum: e
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function ui(e, t) {
 	return new Kt({
-		check: "min_length",
-		...F(t),
-		minimum: e
-	});
-}
-// @__NO_SIDE_EFFECTS__
-function di(e, t) {
-	return new qt({
 		check: "length_equals",
-		...F(t),
+		...I(t),
 		length: e
 	});
 }
 // @__NO_SIDE_EFFECTS__
-function fi(e, t) {
-	return new Yt({
+function di(e, t) {
+	return new Jt({
 		check: "string_format",
 		format: "regex",
-		...F(t),
+		...I(t),
 		pattern: e
+	});
+}
+// @__NO_SIDE_EFFECTS__
+function fi(e) {
+	return new Yt({
+		check: "string_format",
+		format: "lowercase",
+		...I(e)
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function pi(e) {
 	return new Xt({
 		check: "string_format",
-		format: "lowercase",
-		...F(e)
+		format: "uppercase",
+		...I(e)
 	});
 }
 // @__NO_SIDE_EFFECTS__
-function mi(e) {
+function mi(e, t) {
 	return new Zt({
 		check: "string_format",
-		format: "uppercase",
-		...F(e)
+		format: "includes",
+		...I(t),
+		includes: e
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function hi(e, t) {
 	return new Qt({
 		check: "string_format",
-		format: "includes",
-		...F(t),
-		includes: e
+		format: "starts_with",
+		...I(t),
+		prefix: e
 	});
 }
 // @__NO_SIDE_EFFECTS__
 function gi(e, t) {
 	return new $t({
 		check: "string_format",
-		format: "starts_with",
-		...F(t),
-		prefix: e
-	});
-}
-// @__NO_SIDE_EFFECTS__
-function _i(e, t) {
-	return new en({
-		check: "string_format",
 		format: "ends_with",
-		...F(t),
+		...I(t),
 		suffix: e
 	});
 }
 // @__NO_SIDE_EFFECTS__
-function vi(e) {
-	return new tn({
+function _i(e) {
+	return new en({
 		check: "overwrite",
 		tx: e
 	});
 }
 // @__NO_SIDE_EFFECTS__
-function yi(e) {
-	return /* @__PURE__ */ vi((t) => t.normalize(e));
+function vi(e) {
+	return /* @__PURE__ */ _i((t) => t.normalize(e));
+}
+// @__NO_SIDE_EFFECTS__
+function yi() {
+	return /* @__PURE__ */ _i((e) => e.trim());
 }
 // @__NO_SIDE_EFFECTS__
 function bi() {
-	return /* @__PURE__ */ vi((e) => e.trim());
+	return /* @__PURE__ */ _i((e) => e.toLowerCase());
 }
 // @__NO_SIDE_EFFECTS__
 function xi() {
-	return /* @__PURE__ */ vi((e) => e.toLowerCase());
+	return /* @__PURE__ */ _i((e) => e.toUpperCase());
 }
 // @__NO_SIDE_EFFECTS__
 function Si() {
-	return /* @__PURE__ */ vi((e) => e.toUpperCase());
+	return /* @__PURE__ */ _i((e) => be(e));
 }
 // @__NO_SIDE_EFFECTS__
-function Ci() {
-	return /* @__PURE__ */ vi((e) => xe(e));
+function Ci(e, t, n) {
+	return new e({
+		type: "array",
+		element: t,
+		...I(n)
+	});
 }
 // @__NO_SIDE_EFFECTS__
 function wi(e, t, n) {
 	return new e({
-		type: "array",
-		element: t,
-		...F(n)
-	});
-}
-// @__NO_SIDE_EFFECTS__
-function Ti(e, t, n) {
-	return new e({
 		type: "custom",
 		check: "custom",
 		fn: t,
-		...F(n)
+		...I(n)
 	});
 }
 // @__NO_SIDE_EFFECTS__
-function Ei(e, t) {
-	let n = /* @__PURE__ */ Di((t) => (t.addIssue = (e) => {
-		if (typeof e == "string") t.issues.push(We(e, t.value, n._zod.def));
+function Ti(e, t) {
+	let n = /* @__PURE__ */ Ei((t) => (t.addIssue = (e) => {
+		if (typeof e == "string") t.issues.push(Ue(e, t.value, n._zod.def));
 		else {
 			let r = e;
-			r.fatal && (r.continue = !1), r.code ??= "custom", r.input ??= t.value, r.inst ??= n, r.continue ??= !n._zod.def.abort, t.issues.push(We(r));
+			r.fatal && (r.continue = !1), r.code ??= "custom", r.input ??= t.value, r.inst ??= n, r.continue ??= !n._zod.def.abort, t.issues.push(Ue(r));
 		}
 	}, e(t.value, t)), t);
 	return n;
 }
 // @__NO_SIDE_EFFECTS__
-function Di(e, t) {
-	let n = new zt({
+function Ei(e, t) {
+	let n = new Rt({
 		check: "custom",
-		...F(t)
+		...I(t)
 	});
 	return n._zod.check = e, n;
 }
 //#endregion
 //#region node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/to-json-schema.js
-function Oi(e) {
+function Di(e) {
 	let t = e?.target ?? "draft-2020-12";
 	return t === "draft-4" && (t = "draft-04"), t === "draft-7" && (t = "draft-07"), {
 		processors: e.processors ?? {},
-		metadataRegistry: e?.metadata ?? Tr,
+		metadataRegistry: e?.metadata ?? wr,
 		target: t,
 		unrepresentable: e?.unrepresentable ?? "throw",
 		override: e?.override ?? (() => {}),
@@ -2306,7 +2306,7 @@ function Oi(e) {
 		external: e?.external ?? void 0
 	};
 }
-function V(e, t, n = {
+function H(e, t, n = {
 	path: [],
 	schemaPath: []
 }) {
@@ -2335,12 +2335,12 @@ function V(e, t, n = {
 			a(e, t, n, r);
 		}
 		let a = e._zod.parent;
-		a && (o.ref ||= a, V(a, t, r), t.seen.get(a).isParent = !0);
+		a && (o.ref ||= a, H(a, t, r), t.seen.get(a).isParent = !0);
 	}
 	let c = t.metadataRegistry.get(e);
-	return c && Object.assign(o.schema, c), t.io === "input" && ji(e) && (delete o.schema.examples, delete o.schema.default), t.io === "input" && "_prefault" in o.schema && ((r = o.schema).default ?? (r.default = o.schema._prefault)), delete o.schema._prefault, t.seen.get(e).schema;
+	return c && Object.assign(o.schema, c), t.io === "input" && Ai(e) && (delete o.schema.examples, delete o.schema.default), t.io === "input" && "_prefault" in o.schema && ((r = o.schema).default ?? (r.default = o.schema._prefault)), delete o.schema._prefault, t.seen.get(e).schema;
 }
-function ki(e, t) {
+function Oi(e, t) {
 	let n = e.seen.get(t);
 	if (!n) throw Error("Unprocessed schema. This is a bug in Zod.");
 	let r = /* @__PURE__ */ new Map();
@@ -2410,7 +2410,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 		}
 	}
 }
-function Ai(e, t) {
+function ki(e, t) {
 	let n = e.seen.get(t);
 	if (!n) throw Error("Unprocessed schema. This is a bug in Zod.");
 	let r = (t) => {
@@ -2457,8 +2457,8 @@ function Ai(e, t) {
 			value: {
 				...t["~standard"],
 				jsonSchema: {
-					input: Ni(t, "input", e.processors),
-					output: Ni(t, "output", e.processors)
+					input: Mi(t, "input", e.processors),
+					output: Mi(t, "output", e.processors)
 				}
 			},
 			enumerable: !1,
@@ -2468,77 +2468,77 @@ function Ai(e, t) {
 		throw Error("Error converting schema to JSON.");
 	}
 }
-function ji(e, t) {
+function Ai(e, t) {
 	let n = t ?? { seen: /* @__PURE__ */ new Set() };
 	if (n.seen.has(e)) return !1;
 	n.seen.add(e);
 	let r = e._zod.def;
 	if (r.type === "transform") return !0;
-	if (r.type === "array") return ji(r.element, n);
-	if (r.type === "set") return ji(r.valueType, n);
-	if (r.type === "lazy") return ji(r.getter(), n);
-	if (r.type === "promise" || r.type === "optional" || r.type === "nonoptional" || r.type === "nullable" || r.type === "readonly" || r.type === "default" || r.type === "prefault") return ji(r.innerType, n);
-	if (r.type === "intersection") return ji(r.left, n) || ji(r.right, n);
-	if (r.type === "record" || r.type === "map") return ji(r.keyType, n) || ji(r.valueType, n);
-	if (r.type === "pipe") return e._zod.traits.has("$ZodCodec") ? !0 : ji(r.in, n) || ji(r.out, n);
+	if (r.type === "array") return Ai(r.element, n);
+	if (r.type === "set") return Ai(r.valueType, n);
+	if (r.type === "lazy") return Ai(r.getter(), n);
+	if (r.type === "promise" || r.type === "optional" || r.type === "nonoptional" || r.type === "nullable" || r.type === "readonly" || r.type === "default" || r.type === "prefault") return Ai(r.innerType, n);
+	if (r.type === "intersection") return Ai(r.left, n) || Ai(r.right, n);
+	if (r.type === "record" || r.type === "map") return Ai(r.keyType, n) || Ai(r.valueType, n);
+	if (r.type === "pipe") return e._zod.traits.has("$ZodCodec") ? !0 : Ai(r.in, n) || Ai(r.out, n);
 	if (r.type === "object") {
-		for (let e in r.shape) if (ji(r.shape[e], n)) return !0;
+		for (let e in r.shape) if (Ai(r.shape[e], n)) return !0;
 		return !1;
 	}
 	if (r.type === "union") {
-		for (let e of r.options) if (ji(e, n)) return !0;
+		for (let e of r.options) if (Ai(e, n)) return !0;
 		return !1;
 	}
 	if (r.type === "tuple") {
-		for (let e of r.items) if (ji(e, n)) return !0;
-		return !!(r.rest && ji(r.rest, n));
+		for (let e of r.items) if (Ai(e, n)) return !0;
+		return !!(r.rest && Ai(r.rest, n));
 	}
 	return !1;
 }
-var Mi = (e, t = {}) => (n) => {
-	let r = Oi({
+var ji = (e, t = {}) => (n) => {
+	let r = Di({
 		...n,
 		processors: t
 	});
-	return V(e, r), ki(r, e), Ai(r, e);
-}, Ni = (e, t, n = {}) => (r) => {
-	let { libraryOptions: i, target: a } = r ?? {}, o = Oi({
+	return H(e, r), Oi(r, e), ki(r, e);
+}, Mi = (e, t, n = {}) => (r) => {
+	let { libraryOptions: i, target: a } = r ?? {}, o = Di({
 		...i ?? {},
 		target: a,
 		io: t,
 		processors: n
 	});
-	return V(e, o), ki(o, e), Ai(o, e);
-}, Pi = {
+	return H(e, o), Oi(o, e), ki(o, e);
+}, Ni = {
 	guid: "uuid",
 	url: "uri",
 	datetime: "date-time",
 	json_string: "json-string",
 	regex: ""
-}, Fi = (e, t, n, r) => {
+}, Pi = (e, t, n, r) => {
 	let i = n;
 	i.type = "string";
 	let { minimum: a, maximum: o, format: s, patterns: c, contentEncoding: l } = e._zod.bag;
-	if (typeof a == "number" && (i.minLength = a), typeof o == "number" && (i.maxLength = o), s && (i.format = Pi[s] ?? s, i.format === "" && delete i.format, s === "time" && delete i.format), l && (i.contentEncoding = l), c && c.size > 0) {
+	if (typeof a == "number" && (i.minLength = a), typeof o == "number" && (i.maxLength = o), s && (i.format = Ni[s] ?? s, i.format === "" && delete i.format, s === "time" && delete i.format), l && (i.contentEncoding = l), c && c.size > 0) {
 		let e = [...c];
 		e.length === 1 ? i.pattern = e[0].source : e.length > 1 && (i.allOf = [...e.map((e) => ({
 			...t.target === "draft-07" || t.target === "draft-04" || t.target === "openapi-3.0" ? { type: "string" } : {},
 			pattern: e.source
 		}))]);
 	}
-}, Ii = (e, t, n, r) => {
+}, Fi = (e, t, n, r) => {
 	let i = n, { minimum: a, maximum: o, format: s, multipleOf: c, exclusiveMaximum: l, exclusiveMinimum: u } = e._zod.bag;
 	typeof s == "string" && s.includes("int") ? i.type = "integer" : i.type = "number";
 	let d = typeof u == "number" && u >= (a ?? -Infinity), f = typeof l == "number" && l <= (o ?? Infinity), p = t.target === "draft-04" || t.target === "openapi-3.0";
 	d ? p ? (i.minimum = u, i.exclusiveMinimum = !0) : i.exclusiveMinimum = u : typeof a == "number" && (i.minimum = a), f ? p ? (i.maximum = l, i.exclusiveMaximum = !0) : i.exclusiveMaximum = l : typeof o == "number" && (i.maximum = o), typeof c == "number" && (i.multipleOf = c);
-}, Li = (e, t, n, r) => {
+}, Ii = (e, t, n, r) => {
 	n.type = "boolean";
-}, Ri = (e, t, n, r) => {
+}, Li = (e, t, n, r) => {
 	n.not = {};
-}, zi = (e, t, n, r) => {
-	let i = e._zod.def, a = pe(i.entries);
+}, Ri = (e, t, n, r) => {
+	let i = e._zod.def, a = fe(i.entries);
 	a.every((e) => typeof e == "number") && (n.type = "number"), a.every((e) => typeof e == "string") && (n.type = "string"), n.enum = a;
-}, Bi = (e, t, n, r) => {
+}, zi = (e, t, n, r) => {
 	let i = e._zod.def, a = [];
 	for (let e of i.values) if (e === void 0) {
 		if (t.unrepresentable === "throw") throw Error("Literal `undefined` cannot be represented in JSON Schema");
@@ -2550,21 +2550,21 @@ var Mi = (e, t = {}) => (n) => {
 		let e = a[0];
 		n.type = e === null ? "null" : typeof e, t.target === "draft-04" || t.target === "openapi-3.0" ? n.enum = [e] : n.const = e;
 	} else a.every((e) => typeof e == "number") && (n.type = "number"), a.every((e) => typeof e == "string") && (n.type = "string"), a.every((e) => typeof e == "boolean") && (n.type = "boolean"), a.every((e) => e === null) && (n.type = "null"), n.enum = a;
-}, Vi = (e, t, n, r) => {
+}, Bi = (e, t, n, r) => {
 	if (t.unrepresentable === "throw") throw Error("Custom types cannot be represented in JSON Schema");
-}, Hi = (e, t, n, r) => {
+}, Vi = (e, t, n, r) => {
 	if (t.unrepresentable === "throw") throw Error("Transforms cannot be represented in JSON Schema");
-}, Ui = (e, t, n, r) => {
+}, Hi = (e, t, n, r) => {
 	let i = n, a = e._zod.def, { minimum: o, maximum: s } = e._zod.bag;
-	typeof o == "number" && (i.minItems = o), typeof s == "number" && (i.maxItems = s), i.type = "array", i.items = V(a.element, t, {
+	typeof o == "number" && (i.minItems = o), typeof s == "number" && (i.maxItems = s), i.type = "array", i.items = H(a.element, t, {
 		...r,
 		path: [...r.path, "items"]
 	});
-}, Wi = (e, t, n, r) => {
+}, Ui = (e, t, n, r) => {
 	let i = n, a = e._zod.def;
 	i.type = "object", i.properties = {};
 	let o = a.shape;
-	for (let e in o) i.properties[e] = V(o[e], t, {
+	for (let e in o) i.properties[e] = H(o[e], t, {
 		...r,
 		path: [
 			...r.path,
@@ -2576,12 +2576,12 @@ var Mi = (e, t = {}) => (n) => {
 		let n = a.shape[e]._zod;
 		return t.io === "input" ? n.optin === void 0 : n.optout === void 0;
 	}));
-	c.size > 0 && (i.required = Array.from(c)), a.catchall?._zod.def.type === "never" ? i.additionalProperties = !1 : a.catchall ? a.catchall && (i.additionalProperties = V(a.catchall, t, {
+	c.size > 0 && (i.required = Array.from(c)), a.catchall?._zod.def.type === "never" ? i.additionalProperties = !1 : a.catchall ? a.catchall && (i.additionalProperties = H(a.catchall, t, {
 		...r,
 		path: [...r.path, "additionalProperties"]
 	})) : t.io === "output" && (i.additionalProperties = !1);
-}, Gi = (e, t, n, r) => {
-	let i = e._zod.def, a = i.inclusive === !1, o = i.options.map((e, n) => V(e, t, {
+}, Wi = (e, t, n, r) => {
+	let i = e._zod.def, a = i.inclusive === !1, o = i.options.map((e, n) => H(e, t, {
 		...r,
 		path: [
 			...r.path,
@@ -2590,15 +2590,15 @@ var Mi = (e, t = {}) => (n) => {
 		]
 	}));
 	a ? n.oneOf = o : n.anyOf = o;
-}, Ki = (e, t, n, r) => {
-	let i = e._zod.def, a = V(i.left, t, {
+}, Gi = (e, t, n, r) => {
+	let i = e._zod.def, a = H(i.left, t, {
 		...r,
 		path: [
 			...r.path,
 			"allOf",
 			0
 		]
-	}), o = V(i.right, t, {
+	}), o = H(i.right, t, {
 		...r,
 		path: [
 			...r.path,
@@ -2607,17 +2607,17 @@ var Mi = (e, t = {}) => (n) => {
 		]
 	}), s = (e) => "allOf" in e && Object.keys(e).length === 1;
 	n.allOf = [...s(a) ? a.allOf : [a], ...s(o) ? o.allOf : [o]];
-}, qi = (e, t, n, r) => {
+}, Ki = (e, t, n, r) => {
 	let i = n, a = e._zod.def;
 	i.type = "array";
-	let o = t.target === "draft-2020-12" ? "prefixItems" : "items", s = t.target === "draft-2020-12" || t.target === "openapi-3.0" ? "items" : "additionalItems", c = a.items.map((e, n) => V(e, t, {
+	let o = t.target === "draft-2020-12" ? "prefixItems" : "items", s = t.target === "draft-2020-12" || t.target === "openapi-3.0" ? "items" : "additionalItems", c = a.items.map((e, n) => H(e, t, {
 		...r,
 		path: [
 			...r.path,
 			o,
 			n
 		]
-	})), l = a.rest ? V(a.rest, t, {
+	})), l = a.rest ? H(a.rest, t, {
 		...r,
 		path: [
 			...r.path,
@@ -2628,12 +2628,12 @@ var Mi = (e, t = {}) => (n) => {
 	t.target === "draft-2020-12" ? (i.prefixItems = c, l && (i.items = l)) : t.target === "openapi-3.0" ? (i.items = { anyOf: c }, l && i.items.anyOf.push(l), i.minItems = c.length, l || (i.maxItems = c.length)) : (i.items = c, l && (i.additionalItems = l));
 	let { minimum: u, maximum: d } = e._zod.bag;
 	typeof u == "number" && (i.minItems = u), typeof d == "number" && (i.maxItems = d);
-}, Ji = (e, t, n, r) => {
+}, qi = (e, t, n, r) => {
 	let i = n, a = e._zod.def;
 	i.type = "object";
 	let o = a.keyType, s = o._zod.bag?.patterns;
 	if (a.mode === "loose" && s && s.size > 0) {
-		let e = V(a.valueType, t, {
+		let e = H(a.valueType, t, {
 			...r,
 			path: [
 				...r.path,
@@ -2643,10 +2643,10 @@ var Mi = (e, t = {}) => (n) => {
 		});
 		i.patternProperties = {};
 		for (let t of s) i.patternProperties[t.source] = e;
-	} else (t.target === "draft-07" || t.target === "draft-2020-12") && (i.propertyNames = V(a.keyType, t, {
+	} else (t.target === "draft-07" || t.target === "draft-2020-12") && (i.propertyNames = H(a.keyType, t, {
 		...r,
 		path: [...r.path, "propertyNames"]
-	})), i.additionalProperties = V(a.valueType, t, {
+	})), i.additionalProperties = H(a.valueType, t, {
 		...r,
 		path: [...r.path, "additionalProperties"]
 	});
@@ -2655,27 +2655,27 @@ var Mi = (e, t = {}) => (n) => {
 		let e = [...c].filter((e) => typeof e == "string" || typeof e == "number");
 		e.length > 0 && (i.required = e);
 	}
-}, Yi = (e, t, n, r) => {
-	let i = e._zod.def, a = V(i.innerType, t, r), o = t.seen.get(e);
+}, Ji = (e, t, n, r) => {
+	let i = e._zod.def, a = H(i.innerType, t, r), o = t.seen.get(e);
 	t.target === "openapi-3.0" ? (o.ref = i.innerType, n.nullable = !0) : n.anyOf = [a, { type: "null" }];
-}, Xi = (e, t, n, r) => {
+}, Yi = (e, t, n, r) => {
 	let i = e._zod.def;
-	V(i.innerType, t, r);
+	H(i.innerType, t, r);
 	let a = t.seen.get(e);
 	a.ref = i.innerType;
-}, Zi = (e, t, n, r) => {
+}, Xi = (e, t, n, r) => {
 	let i = e._zod.def;
-	V(i.innerType, t, r);
+	H(i.innerType, t, r);
 	let a = t.seen.get(e);
 	a.ref = i.innerType, n.default = JSON.parse(JSON.stringify(i.defaultValue));
-}, Qi = (e, t, n, r) => {
+}, Zi = (e, t, n, r) => {
 	let i = e._zod.def;
-	V(i.innerType, t, r);
+	H(i.innerType, t, r);
 	let a = t.seen.get(e);
 	a.ref = i.innerType, t.io === "input" && (n._prefault = JSON.parse(JSON.stringify(i.defaultValue)));
-}, $i = (e, t, n, r) => {
+}, Qi = (e, t, n, r) => {
 	let i = e._zod.def;
-	V(i.innerType, t, r);
+	H(i.innerType, t, r);
 	let a = t.seen.get(e);
 	a.ref = i.innerType;
 	let o;
@@ -2685,68 +2685,68 @@ var Mi = (e, t = {}) => (n) => {
 		throw Error("Dynamic catch values are not supported in JSON Schema");
 	}
 	n.default = o;
-}, ea = (e, t, n, r) => {
+}, $i = (e, t, n, r) => {
 	let i = e._zod.def, a = i.in._zod.traits.has("$ZodTransform"), o = t.io === "input" ? a ? i.out : i.in : i.out;
-	V(o, t, r);
+	H(o, t, r);
 	let s = t.seen.get(e);
 	s.ref = o;
-}, ta = (e, t, n, r) => {
+}, ea = (e, t, n, r) => {
 	let i = e._zod.def;
-	V(i.innerType, t, r);
+	H(i.innerType, t, r);
 	let a = t.seen.get(e);
 	a.ref = i.innerType, n.readOnly = !0;
-}, na = (e, t, n, r) => {
+}, ta = (e, t, n, r) => {
 	let i = e._zod.def;
-	V(i.innerType, t, r);
+	H(i.innerType, t, r);
 	let a = t.seen.get(e);
 	a.ref = i.innerType;
-}, ra = (e, t, n, r) => {
+}, na = (e, t, n, r) => {
 	let i = e._zod.innerType;
-	V(i, t, r);
+	H(i, t, r);
 	let a = t.seen.get(e);
 	a.ref = i;
-}, ia = /*@__PURE__*/ A("ZodISODateTime", (e, t) => {
-	_n.init(e, t), W.init(e, t);
+}, ra = /*@__PURE__*/ j("ZodISODateTime", (e, t) => {
+	gn.init(e, t), G.init(e, t);
 });
-function aa(e) {
-	return /* @__PURE__ */ Yr(ia, e);
+function ia(e) {
+	return /* @__PURE__ */ Jr(ra, e);
 }
-var oa = /*@__PURE__*/ A("ZodISODate", (e, t) => {
-	vn.init(e, t), W.init(e, t);
+var aa = /*@__PURE__*/ j("ZodISODate", (e, t) => {
+	_n.init(e, t), G.init(e, t);
 });
-function sa(e) {
-	return /* @__PURE__ */ Xr(oa, e);
+function oa(e) {
+	return /* @__PURE__ */ Yr(aa, e);
 }
-var ca = /*@__PURE__*/ A("ZodISOTime", (e, t) => {
-	yn.init(e, t), W.init(e, t);
+var sa = /*@__PURE__*/ j("ZodISOTime", (e, t) => {
+	vn.init(e, t), G.init(e, t);
 });
-function la(e) {
-	return /* @__PURE__ */ Zr(ca, e);
+function ca(e) {
+	return /* @__PURE__ */ Xr(sa, e);
 }
-var ua = /*@__PURE__*/ A("ZodISODuration", (e, t) => {
-	bn.init(e, t), W.init(e, t);
+var la = /*@__PURE__*/ j("ZodISODuration", (e, t) => {
+	yn.init(e, t), G.init(e, t);
 });
-function da(e) {
-	return /* @__PURE__ */ Qr(ua, e);
+function ua(e) {
+	return /* @__PURE__ */ Zr(la, e);
 }
-var fa = /*@__PURE__*/ A("ZodError", (e, t) => {
-	Ke.init(e, t), e.name = "ZodError", Object.defineProperties(e, {
-		format: { value: (t) => Je(e, t) },
-		flatten: { value: (t) => L(e, t) },
+var da = /*@__PURE__*/ j("ZodError", (e, t) => {
+	Ge.init(e, t), e.name = "ZodError", Object.defineProperties(e, {
+		format: { value: (t) => qe(e, t) },
+		flatten: { value: (t) => R(e, t) },
 		addIssue: { value: (t) => {
-			e.issues.push(t), e.message = JSON.stringify(e.issues, me, 2);
+			e.issues.push(t), e.message = JSON.stringify(e.issues, pe, 2);
 		} },
 		addIssues: { value: (t) => {
-			e.issues.push(...t), e.message = JSON.stringify(e.issues, me, 2);
+			e.issues.push(...t), e.message = JSON.stringify(e.issues, pe, 2);
 		} },
 		isEmpty: { get() {
 			return e.issues.length === 0;
 		} }
 	});
-}, { Parent: Error }), pa = /* @__PURE__ */ R(fa), ma = /* @__PURE__ */ Ye(fa), ha = /* @__PURE__ */ Xe(fa), ga = /* @__PURE__ */ Qe(fa), _a = /* @__PURE__ */ et(fa), va = /* @__PURE__ */ tt(fa), ya = /* @__PURE__ */ nt(fa), ba = /* @__PURE__ */ rt(fa), xa = /* @__PURE__ */ it(fa), Sa = /* @__PURE__ */ at(fa), Ca = /* @__PURE__ */ ot(fa), wa = /* @__PURE__ */ st(fa), Ta = /* @__PURE__ */ new WeakMap();
-function Ea(e, t, n) {
-	let r = Object.getPrototypeOf(e), i = Ta.get(r);
-	if (i || (i = /* @__PURE__ */ new Set(), Ta.set(r, i)), !i.has(t)) {
+}, { Parent: Error }), fa = /* @__PURE__ */ z(da), pa = /* @__PURE__ */ Je(da), ma = /* @__PURE__ */ Ye(da), ha = /* @__PURE__ */ Ze(da), ga = /* @__PURE__ */ $e(da), _a = /* @__PURE__ */ et(da), va = /* @__PURE__ */ tt(da), ya = /* @__PURE__ */ nt(da), ba = /* @__PURE__ */ rt(da), xa = /* @__PURE__ */ it(da), Sa = /* @__PURE__ */ at(da), Ca = /* @__PURE__ */ ot(da), wa = /* @__PURE__ */ new WeakMap();
+function Ta(e, t, n) {
+	let r = Object.getPrototypeOf(e), i = wa.get(r);
+	if (i || (i = /* @__PURE__ */ new Set(), wa.set(r, i)), !i.has(t)) {
 		i.add(t);
 		for (let e in n) {
 			let t = n[e];
@@ -2774,13 +2774,13 @@ function Ea(e, t, n) {
 		}
 	}
 }
-var H = /*@__PURE__*/ A("ZodType", (e, t) => (z.init(e, t), Object.assign(e["~standard"], { jsonSchema: {
-	input: Ni(e, "input"),
-	output: Ni(e, "output")
-} }), e.toJSONSchema = Mi(e, {}), e.def = t, e.type = t.type, Object.defineProperty(e, "_def", { value: t }), e.parse = (t, n) => pa(e, t, n, { callee: e.parse }), e.safeParse = (t, n) => ha(e, t, n), e.parseAsync = async (t, n) => ma(e, t, n, { callee: e.parseAsync }), e.safeParseAsync = async (t, n) => ga(e, t, n), e.spa = e.safeParseAsync, e.encode = (t, n) => _a(e, t, n), e.decode = (t, n) => va(e, t, n), e.encodeAsync = async (t, n) => ya(e, t, n), e.decodeAsync = async (t, n) => ba(e, t, n), e.safeEncode = (t, n) => xa(e, t, n), e.safeDecode = (t, n) => Sa(e, t, n), e.safeEncodeAsync = async (t, n) => Ca(e, t, n), e.safeDecodeAsync = async (t, n) => wa(e, t, n), Ea(e, "ZodType", {
+var U = /*@__PURE__*/ j("ZodType", (e, t) => (B.init(e, t), Object.assign(e["~standard"], { jsonSchema: {
+	input: Mi(e, "input"),
+	output: Mi(e, "output")
+} }), e.toJSONSchema = ji(e, {}), e.def = t, e.type = t.type, Object.defineProperty(e, "_def", { value: t }), e.parse = (t, n) => fa(e, t, n, { callee: e.parse }), e.safeParse = (t, n) => ma(e, t, n), e.parseAsync = async (t, n) => pa(e, t, n, { callee: e.parseAsync }), e.safeParseAsync = async (t, n) => ha(e, t, n), e.spa = e.safeParseAsync, e.encode = (t, n) => ga(e, t, n), e.decode = (t, n) => _a(e, t, n), e.encodeAsync = async (t, n) => va(e, t, n), e.decodeAsync = async (t, n) => ya(e, t, n), e.safeEncode = (t, n) => ba(e, t, n), e.safeDecode = (t, n) => xa(e, t, n), e.safeEncodeAsync = async (t, n) => Sa(e, t, n), e.safeDecodeAsync = async (t, n) => Ca(e, t, n), Ta(e, "ZodType", {
 	check(...e) {
 		let t = this.def;
-		return this.clone(ye(t, { checks: [...t.checks ?? [], ...e.map((e) => typeof e == "function" ? { _zod: {
+		return this.clone(ve(t, { checks: [...t.checks ?? [], ...e.map((e) => typeof e == "function" ? { _zod: {
 			check: e,
 			def: { check: "custom" },
 			onattach: []
@@ -2790,7 +2790,7 @@ var H = /*@__PURE__*/ A("ZodType", (e, t) => (z.init(e, t), Object.assign(e["~st
 		return this.check(...e);
 	},
 	clone(e, t) {
-		return ke(this, e, t);
+		return Oe(this, e, t);
 	},
 	brand() {
 		return this;
@@ -2799,64 +2799,64 @@ var H = /*@__PURE__*/ A("ZodType", (e, t) => (z.init(e, t), Object.assign(e["~st
 		return e.add(this, t), this;
 	},
 	refine(e, t) {
-		return this.check(Wo(e, t));
+		return this.check(Uo(e, t));
 	},
 	superRefine(e, t) {
-		return this.check(Go(e, t));
+		return this.check(Wo(e, t));
 	},
 	overwrite(e) {
-		return this.check(/* @__PURE__ */ vi(e));
+		return this.check(/* @__PURE__ */ _i(e));
 	},
 	optional() {
-		return Co(this);
+		return So(this);
 	},
 	exactOptional() {
-		return To(this);
+		return wo(this);
 	},
 	nullable() {
-		return Do(this);
+		return Eo(this);
 	},
 	nullish() {
-		return Co(Do(this));
+		return So(Eo(this));
 	},
 	nonoptional(e) {
-		return No(this, e);
+		return Mo(this, e);
 	},
 	array() {
-		return io(this);
+		return ro(this);
 	},
 	or(e) {
-		return so([this, e]);
+		return oo([this, e]);
 	},
 	and(e) {
-		return fo(this, e);
+		return uo(this, e);
 	},
 	transform(e) {
-		return Lo(this, xo(e));
+		return Io(this, bo(e));
 	},
 	default(e) {
-		return ko(this, e);
+		return Oo(this, e);
 	},
 	prefault(e) {
-		return jo(this, e);
+		return Ao(this, e);
 	},
 	catch(e) {
-		return Fo(this, e);
+		return Po(this, e);
 	},
 	pipe(e) {
-		return Lo(this, e);
+		return Io(this, e);
 	},
 	readonly() {
-		return Bo(this);
+		return zo(this);
 	},
 	describe(e) {
 		let t = this.clone();
-		return Tr.add(t, { description: e }), t;
+		return wr.add(t, { description: e }), t;
 	},
 	meta(...e) {
-		if (e.length === 0) return Tr.get(this);
+		if (e.length === 0) return wr.get(this);
 		let t = this.clone();
-		return Tr.add(t, e[0]), t;
+		return wr.add(t, e[0]), t;
 	},
 	isOptional() {
 		return this.safeParse(void 0).success;
@@ -2869,148 +2869,148 @@ var H = /*@__PURE__*/ A("ZodType", (e, t) => (z.init(e, t), Object.assign(e["~st
 	}
 }), Object.defineProperty(e, "description", {
 	get() {
-		return Tr.get(e)?.description;
+		return wr.get(e)?.description;
 	},
 	configurable: !0
-}), e)), Da = /*@__PURE__*/ A("_ZodString", (e, t) => {
-	an.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Fi(e, t, n, r);
+}), e)), Ea = /*@__PURE__*/ j("_ZodString", (e, t) => {
+	rn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Pi(e, t, n, r);
 	let n = e._zod.bag;
-	e.format = n.format ?? null, e.minLength = n.minimum ?? null, e.maxLength = n.maximum ?? null, Ea(e, "_ZodString", {
+	e.format = n.format ?? null, e.minLength = n.minimum ?? null, e.maxLength = n.maximum ?? null, Ta(e, "_ZodString", {
 		regex(...e) {
-			return this.check(/* @__PURE__ */ fi(...e));
-		},
-		includes(...e) {
-			return this.check(/* @__PURE__ */ hi(...e));
-		},
-		startsWith(...e) {
-			return this.check(/* @__PURE__ */ gi(...e));
-		},
-		endsWith(...e) {
-			return this.check(/* @__PURE__ */ _i(...e));
-		},
-		min(...e) {
-			return this.check(/* @__PURE__ */ ui(...e));
-		},
-		max(...e) {
-			return this.check(/* @__PURE__ */ li(...e));
-		},
-		length(...e) {
 			return this.check(/* @__PURE__ */ di(...e));
 		},
+		includes(...e) {
+			return this.check(/* @__PURE__ */ mi(...e));
+		},
+		startsWith(...e) {
+			return this.check(/* @__PURE__ */ hi(...e));
+		},
+		endsWith(...e) {
+			return this.check(/* @__PURE__ */ gi(...e));
+		},
+		min(...e) {
+			return this.check(/* @__PURE__ */ li(...e));
+		},
+		max(...e) {
+			return this.check(/* @__PURE__ */ ci(...e));
+		},
+		length(...e) {
+			return this.check(/* @__PURE__ */ ui(...e));
+		},
 		nonempty(...e) {
-			return this.check(/* @__PURE__ */ ui(1, ...e));
+			return this.check(/* @__PURE__ */ li(1, ...e));
 		},
 		lowercase(e) {
-			return this.check(/* @__PURE__ */ pi(e));
+			return this.check(/* @__PURE__ */ fi(e));
 		},
 		uppercase(e) {
-			return this.check(/* @__PURE__ */ mi(e));
+			return this.check(/* @__PURE__ */ pi(e));
 		},
 		trim() {
-			return this.check(/* @__PURE__ */ bi());
+			return this.check(/* @__PURE__ */ yi());
 		},
 		normalize(...e) {
-			return this.check(/* @__PURE__ */ yi(...e));
+			return this.check(/* @__PURE__ */ vi(...e));
 		},
 		toLowerCase() {
-			return this.check(/* @__PURE__ */ xi());
+			return this.check(/* @__PURE__ */ bi());
 		},
 		toUpperCase() {
-			return this.check(/* @__PURE__ */ Si());
+			return this.check(/* @__PURE__ */ xi());
 		},
 		slugify() {
-			return this.check(/* @__PURE__ */ Ci());
+			return this.check(/* @__PURE__ */ Si());
 		}
 	});
-}), Oa = /*@__PURE__*/ A("ZodString", (e, t) => {
-	an.init(e, t), Da.init(e, t), e.email = (t) => e.check(/* @__PURE__ */ Dr(ka, t)), e.url = (t) => e.check(/* @__PURE__ */ Nr(Ma, t)), e.jwt = (t) => e.check(/* @__PURE__ */ Jr(qa, t)), e.emoji = (t) => e.check(/* @__PURE__ */ Pr(Na, t)), e.guid = (t) => e.check(/* @__PURE__ */ Or(Aa, t)), e.uuid = (t) => e.check(/* @__PURE__ */ kr(ja, t)), e.uuidv4 = (t) => e.check(/* @__PURE__ */ Ar(ja, t)), e.uuidv6 = (t) => e.check(/* @__PURE__ */ jr(ja, t)), e.uuidv7 = (t) => e.check(/* @__PURE__ */ Mr(ja, t)), e.nanoid = (t) => e.check(/* @__PURE__ */ Fr(Pa, t)), e.guid = (t) => e.check(/* @__PURE__ */ Or(Aa, t)), e.cuid = (t) => e.check(/* @__PURE__ */ Ir(Fa, t)), e.cuid2 = (t) => e.check(/* @__PURE__ */ Lr(Ia, t)), e.ulid = (t) => e.check(/* @__PURE__ */ Rr(La, t)), e.base64 = (t) => e.check(/* @__PURE__ */ Gr(Wa, t)), e.base64url = (t) => e.check(/* @__PURE__ */ Kr(Ga, t)), e.xid = (t) => e.check(/* @__PURE__ */ zr(Ra, t)), e.ksuid = (t) => e.check(/* @__PURE__ */ Br(za, t)), e.ipv4 = (t) => e.check(/* @__PURE__ */ Vr(Ba, t)), e.ipv6 = (t) => e.check(/* @__PURE__ */ Hr(Va, t)), e.cidrv4 = (t) => e.check(/* @__PURE__ */ Ur(Ha, t)), e.cidrv6 = (t) => e.check(/* @__PURE__ */ Wr(Ua, t)), e.e164 = (t) => e.check(/* @__PURE__ */ qr(Ka, t)), e.datetime = (t) => e.check(aa(t)), e.date = (t) => e.check(sa(t)), e.time = (t) => e.check(la(t)), e.duration = (t) => e.check(da(t));
+}), Da = /*@__PURE__*/ j("ZodString", (e, t) => {
+	rn.init(e, t), Ea.init(e, t), e.email = (t) => e.check(/* @__PURE__ */ Er(Oa, t)), e.url = (t) => e.check(/* @__PURE__ */ Mr(ja, t)), e.jwt = (t) => e.check(/* @__PURE__ */ qr(Ka, t)), e.emoji = (t) => e.check(/* @__PURE__ */ Nr(Ma, t)), e.guid = (t) => e.check(/* @__PURE__ */ Dr(ka, t)), e.uuid = (t) => e.check(/* @__PURE__ */ Or(Aa, t)), e.uuidv4 = (t) => e.check(/* @__PURE__ */ kr(Aa, t)), e.uuidv6 = (t) => e.check(/* @__PURE__ */ Ar(Aa, t)), e.uuidv7 = (t) => e.check(/* @__PURE__ */ jr(Aa, t)), e.nanoid = (t) => e.check(/* @__PURE__ */ Pr(Na, t)), e.guid = (t) => e.check(/* @__PURE__ */ Dr(ka, t)), e.cuid = (t) => e.check(/* @__PURE__ */ Fr(Pa, t)), e.cuid2 = (t) => e.check(/* @__PURE__ */ Ir(Fa, t)), e.ulid = (t) => e.check(/* @__PURE__ */ Lr(Ia, t)), e.base64 = (t) => e.check(/* @__PURE__ */ Wr(Ua, t)), e.base64url = (t) => e.check(/* @__PURE__ */ Gr(Wa, t)), e.xid = (t) => e.check(/* @__PURE__ */ Rr(La, t)), e.ksuid = (t) => e.check(/* @__PURE__ */ zr(Ra, t)), e.ipv4 = (t) => e.check(/* @__PURE__ */ Br(za, t)), e.ipv6 = (t) => e.check(/* @__PURE__ */ Vr(Ba, t)), e.cidrv4 = (t) => e.check(/* @__PURE__ */ Hr(Va, t)), e.cidrv6 = (t) => e.check(/* @__PURE__ */ Ur(Ha, t)), e.e164 = (t) => e.check(/* @__PURE__ */ Kr(Ga, t)), e.datetime = (t) => e.check(ia(t)), e.date = (t) => e.check(oa(t)), e.time = (t) => e.check(ca(t)), e.duration = (t) => e.check(ua(t));
 });
-function U(e) {
-	return /* @__PURE__ */ Er(Oa, e);
+function W(e) {
+	return /* @__PURE__ */ Tr(Da, e);
 }
-var W = /*@__PURE__*/ A("ZodStringFormat", (e, t) => {
-	B.init(e, t), Da.init(e, t);
-}), ka = /*@__PURE__*/ A("ZodEmail", (e, t) => {
-	cn.init(e, t), W.init(e, t);
-}), Aa = /*@__PURE__*/ A("ZodGUID", (e, t) => {
-	on.init(e, t), W.init(e, t);
-}), ja = /*@__PURE__*/ A("ZodUUID", (e, t) => {
-	sn.init(e, t), W.init(e, t);
-}), Ma = /*@__PURE__*/ A("ZodURL", (e, t) => {
-	ln.init(e, t), W.init(e, t);
-}), Na = /*@__PURE__*/ A("ZodEmoji", (e, t) => {
-	un.init(e, t), W.init(e, t);
-}), Pa = /*@__PURE__*/ A("ZodNanoID", (e, t) => {
-	dn.init(e, t), W.init(e, t);
-}), Fa = /*@__PURE__*/ A("ZodCUID", (e, t) => {
-	fn.init(e, t), W.init(e, t);
-}), Ia = /*@__PURE__*/ A("ZodCUID2", (e, t) => {
-	pn.init(e, t), W.init(e, t);
-}), La = /*@__PURE__*/ A("ZodULID", (e, t) => {
-	mn.init(e, t), W.init(e, t);
-}), Ra = /*@__PURE__*/ A("ZodXID", (e, t) => {
-	hn.init(e, t), W.init(e, t);
-}), za = /*@__PURE__*/ A("ZodKSUID", (e, t) => {
-	gn.init(e, t), W.init(e, t);
-}), Ba = /*@__PURE__*/ A("ZodIPv4", (e, t) => {
-	xn.init(e, t), W.init(e, t);
-}), Va = /*@__PURE__*/ A("ZodIPv6", (e, t) => {
-	Sn.init(e, t), W.init(e, t);
-}), Ha = /*@__PURE__*/ A("ZodCIDRv4", (e, t) => {
-	Cn.init(e, t), W.init(e, t);
-}), Ua = /*@__PURE__*/ A("ZodCIDRv6", (e, t) => {
-	wn.init(e, t), W.init(e, t);
-}), Wa = /*@__PURE__*/ A("ZodBase64", (e, t) => {
-	En.init(e, t), W.init(e, t);
-}), Ga = /*@__PURE__*/ A("ZodBase64URL", (e, t) => {
-	On.init(e, t), W.init(e, t);
-}), Ka = /*@__PURE__*/ A("ZodE164", (e, t) => {
-	kn.init(e, t), W.init(e, t);
-}), qa = /*@__PURE__*/ A("ZodJWT", (e, t) => {
-	jn.init(e, t), W.init(e, t);
-}), Ja = /*@__PURE__*/ A("ZodNumber", (e, t) => {
-	Mn.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ii(e, t, n, r), Ea(e, "ZodNumber", {
+var G = /*@__PURE__*/ j("ZodStringFormat", (e, t) => {
+	V.init(e, t), Ea.init(e, t);
+}), Oa = /*@__PURE__*/ j("ZodEmail", (e, t) => {
+	sn.init(e, t), G.init(e, t);
+}), ka = /*@__PURE__*/ j("ZodGUID", (e, t) => {
+	an.init(e, t), G.init(e, t);
+}), Aa = /*@__PURE__*/ j("ZodUUID", (e, t) => {
+	on.init(e, t), G.init(e, t);
+}), ja = /*@__PURE__*/ j("ZodURL", (e, t) => {
+	cn.init(e, t), G.init(e, t);
+}), Ma = /*@__PURE__*/ j("ZodEmoji", (e, t) => {
+	ln.init(e, t), G.init(e, t);
+}), Na = /*@__PURE__*/ j("ZodNanoID", (e, t) => {
+	un.init(e, t), G.init(e, t);
+}), Pa = /*@__PURE__*/ j("ZodCUID", (e, t) => {
+	dn.init(e, t), G.init(e, t);
+}), Fa = /*@__PURE__*/ j("ZodCUID2", (e, t) => {
+	fn.init(e, t), G.init(e, t);
+}), Ia = /*@__PURE__*/ j("ZodULID", (e, t) => {
+	pn.init(e, t), G.init(e, t);
+}), La = /*@__PURE__*/ j("ZodXID", (e, t) => {
+	mn.init(e, t), G.init(e, t);
+}), Ra = /*@__PURE__*/ j("ZodKSUID", (e, t) => {
+	hn.init(e, t), G.init(e, t);
+}), za = /*@__PURE__*/ j("ZodIPv4", (e, t) => {
+	bn.init(e, t), G.init(e, t);
+}), Ba = /*@__PURE__*/ j("ZodIPv6", (e, t) => {
+	xn.init(e, t), G.init(e, t);
+}), Va = /*@__PURE__*/ j("ZodCIDRv4", (e, t) => {
+	Sn.init(e, t), G.init(e, t);
+}), Ha = /*@__PURE__*/ j("ZodCIDRv6", (e, t) => {
+	Cn.init(e, t), G.init(e, t);
+}), Ua = /*@__PURE__*/ j("ZodBase64", (e, t) => {
+	Tn.init(e, t), G.init(e, t);
+}), Wa = /*@__PURE__*/ j("ZodBase64URL", (e, t) => {
+	Dn.init(e, t), G.init(e, t);
+}), Ga = /*@__PURE__*/ j("ZodE164", (e, t) => {
+	On.init(e, t), G.init(e, t);
+}), Ka = /*@__PURE__*/ j("ZodJWT", (e, t) => {
+	An.init(e, t), G.init(e, t);
+}), qa = /*@__PURE__*/ j("ZodNumber", (e, t) => {
+	jn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Fi(e, t, n, r), Ta(e, "ZodNumber", {
 		gt(e, t) {
-			return this.check(/* @__PURE__ */ oi(e, t));
+			return this.check(/* @__PURE__ */ ai(e, t));
 		},
 		gte(e, t) {
-			return this.check(/* @__PURE__ */ si(e, t));
+			return this.check(/* @__PURE__ */ oi(e, t));
 		},
 		min(e, t) {
-			return this.check(/* @__PURE__ */ si(e, t));
+			return this.check(/* @__PURE__ */ oi(e, t));
 		},
 		lt(e, t) {
-			return this.check(/* @__PURE__ */ ii(e, t));
+			return this.check(/* @__PURE__ */ ri(e, t));
 		},
 		lte(e, t) {
-			return this.check(/* @__PURE__ */ ai(e, t));
+			return this.check(/* @__PURE__ */ ii(e, t));
 		},
 		max(e, t) {
-			return this.check(/* @__PURE__ */ ai(e, t));
+			return this.check(/* @__PURE__ */ ii(e, t));
 		},
 		int(e) {
-			return this.check(Xa(e));
+			return this.check(Ya(e));
 		},
 		safe(e) {
-			return this.check(Xa(e));
+			return this.check(Ya(e));
 		},
 		positive(e) {
-			return this.check(/* @__PURE__ */ oi(0, e));
-		},
-		nonnegative(e) {
-			return this.check(/* @__PURE__ */ si(0, e));
-		},
-		negative(e) {
-			return this.check(/* @__PURE__ */ ii(0, e));
-		},
-		nonpositive(e) {
 			return this.check(/* @__PURE__ */ ai(0, e));
 		},
+		nonnegative(e) {
+			return this.check(/* @__PURE__ */ oi(0, e));
+		},
+		negative(e) {
+			return this.check(/* @__PURE__ */ ri(0, e));
+		},
+		nonpositive(e) {
+			return this.check(/* @__PURE__ */ ii(0, e));
+		},
 		multipleOf(e, t) {
-			return this.check(/* @__PURE__ */ ci(e, t));
+			return this.check(/* @__PURE__ */ si(e, t));
 		},
 		step(e, t) {
-			return this.check(/* @__PURE__ */ ci(e, t));
+			return this.check(/* @__PURE__ */ si(e, t));
 		},
 		finite() {
 			return this;
@@ -3019,59 +3019,59 @@ var W = /*@__PURE__*/ A("ZodStringFormat", (e, t) => {
 	let n = e._zod.bag;
 	e.minValue = Math.max(n.minimum ?? -Infinity, n.exclusiveMinimum ?? -Infinity) ?? null, e.maxValue = Math.min(n.maximum ?? Infinity, n.exclusiveMaximum ?? Infinity) ?? null, e.isInt = (n.format ?? "").includes("int") || Number.isSafeInteger(n.multipleOf ?? .5), e.isFinite = !0, e.format = n.format ?? null;
 });
-function G(e) {
+function K(e) {
+	return /* @__PURE__ */ Qr(qa, e);
+}
+var Ja = /*@__PURE__*/ j("ZodNumberFormat", (e, t) => {
+	Mn.init(e, t), qa.init(e, t);
+});
+function Ya(e) {
 	return /* @__PURE__ */ $r(Ja, e);
 }
-var Ya = /*@__PURE__*/ A("ZodNumberFormat", (e, t) => {
-	Nn.init(e, t), Ja.init(e, t);
+var Xa = /*@__PURE__*/ j("ZodBoolean", (e, t) => {
+	Nn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ii(e, t, n, r);
 });
-function Xa(e) {
-	return /* @__PURE__ */ ei(Ya, e);
+function Za(e) {
+	return /* @__PURE__ */ ei(Xa, e);
 }
-var Za = /*@__PURE__*/ A("ZodBoolean", (e, t) => {
-	Pn.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Li(e, t, n, r);
+var Qa = /*@__PURE__*/ j("ZodUnknown", (e, t) => {
+	Pn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (e, t, n) => void 0;
 });
-function Qa(e) {
-	return /* @__PURE__ */ ti(Za, e);
+function $a() {
+	return /* @__PURE__ */ ti(Qa);
 }
-var $a = /*@__PURE__*/ A("ZodUnknown", (e, t) => {
-	Fn.init(e, t), H.init(e, t), e._zod.processJSONSchema = (e, t, n) => void 0;
+var eo = /*@__PURE__*/ j("ZodNever", (e, t) => {
+	Fn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Li(e, t, n, r);
 });
-function eo() {
-	return /* @__PURE__ */ ni($a);
+function to(e) {
+	return /* @__PURE__ */ ni(eo, e);
 }
-var to = /*@__PURE__*/ A("ZodNever", (e, t) => {
-	In.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ri(e, t, n, r);
-});
-function no(e) {
-	return /* @__PURE__ */ ri(to, e);
-}
-var ro = /*@__PURE__*/ A("ZodArray", (e, t) => {
-	Rn.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ui(e, t, n, r), e.element = t.element, Ea(e, "ZodArray", {
+var no = /*@__PURE__*/ j("ZodArray", (e, t) => {
+	Ln.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Hi(e, t, n, r), e.element = t.element, Ta(e, "ZodArray", {
 		min(e, t) {
-			return this.check(/* @__PURE__ */ ui(e, t));
-		},
-		nonempty(e) {
-			return this.check(/* @__PURE__ */ ui(1, e));
-		},
-		max(e, t) {
 			return this.check(/* @__PURE__ */ li(e, t));
 		},
+		nonempty(e) {
+			return this.check(/* @__PURE__ */ li(1, e));
+		},
+		max(e, t) {
+			return this.check(/* @__PURE__ */ ci(e, t));
+		},
 		length(e, t) {
-			return this.check(/* @__PURE__ */ di(e, t));
+			return this.check(/* @__PURE__ */ ui(e, t));
 		},
 		unwrap() {
 			return this.element;
 		}
 	});
 });
-function io(e, t) {
-	return /* @__PURE__ */ wi(ro, e, t);
+function ro(e, t) {
+	return /* @__PURE__ */ Ci(no, e, t);
 }
-var ao = /*@__PURE__*/ A("ZodObject", (e, t) => {
-	Un.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Wi(e, t, n, r), P(e, "shape", () => t.shape), Ea(e, "ZodObject", {
+var io = /*@__PURE__*/ j("ZodObject", (e, t) => {
+	Hn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ui(e, t, n, r), F(e, "shape", () => t.shape), Ta(e, "ZodObject", {
 		keyof() {
-			return vo(Object.keys(this._zod.def.shape));
+			return _o(Object.keys(this._zod.def.shape));
 		},
 		catchall(e) {
 			return this.clone({
@@ -3082,19 +3082,19 @@ var ao = /*@__PURE__*/ A("ZodObject", (e, t) => {
 		passthrough() {
 			return this.clone({
 				...this._zod.def,
-				catchall: eo()
+				catchall: $a()
 			});
 		},
 		loose() {
 			return this.clone({
 				...this._zod.def,
-				catchall: eo()
+				catchall: $a()
 			});
 		},
 		strict() {
 			return this.clone({
 				...this._zod.def,
-				catchall: no()
+				catchall: to()
 			});
 		},
 		strip() {
@@ -3104,414 +3104,414 @@ var ao = /*@__PURE__*/ A("ZodObject", (e, t) => {
 			});
 		},
 		extend(e) {
-			return Pe(this, e);
-		},
-		safeExtend(e) {
-			return I(this, e);
-		},
-		merge(e) {
-			return Fe(this, e);
-		},
-		pick(e) {
-			return Me(this, e);
-		},
-		omit(e) {
 			return Ne(this, e);
 		},
+		safeExtend(e) {
+			return L(this, e);
+		},
+		merge(e) {
+			return Pe(this, e);
+		},
+		pick(e) {
+			return je(this, e);
+		},
+		omit(e) {
+			return Me(this, e);
+		},
 		partial(...e) {
-			return Ie(So, this, e[0]);
+			return Fe(xo, this, e[0]);
 		},
 		required(...e) {
-			return Le(Mo, this, e[0]);
+			return Ie(jo, this, e[0]);
 		}
 	});
 });
-function K(e, t) {
-	return new ao({
+function q(e, t) {
+	return new io({
 		type: "object",
 		shape: e ?? {},
-		...F(t)
+		...I(t)
 	});
 }
-var oo = /*@__PURE__*/ A("ZodUnion", (e, t) => {
-	Gn.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Gi(e, t, n, r), e.options = t.options;
+var ao = /*@__PURE__*/ j("ZodUnion", (e, t) => {
+	Wn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Wi(e, t, n, r), e.options = t.options;
 });
-function so(e, t) {
-	return new oo({
+function oo(e, t) {
+	return new ao({
 		type: "union",
 		options: e,
-		...F(t)
+		...I(t)
 	});
 }
-var co = /*@__PURE__*/ A("ZodDiscriminatedUnion", (e, t) => {
-	oo.init(e, t), Kn.init(e, t);
+var so = /*@__PURE__*/ j("ZodDiscriminatedUnion", (e, t) => {
+	ao.init(e, t), Gn.init(e, t);
 });
-function lo(e, t, n) {
-	return new co({
+function co(e, t, n) {
+	return new so({
 		type: "union",
 		options: t,
 		discriminator: e,
-		...F(n)
+		...I(n)
 	});
 }
-var uo = /*@__PURE__*/ A("ZodIntersection", (e, t) => {
-	qn.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ki(e, t, n, r);
+var lo = /*@__PURE__*/ j("ZodIntersection", (e, t) => {
+	Kn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Gi(e, t, n, r);
 });
-function fo(e, t) {
-	return new uo({
+function uo(e, t) {
+	return new lo({
 		type: "intersection",
 		left: e,
 		right: t
 	});
 }
-var po = /*@__PURE__*/ A("ZodTuple", (e, t) => {
-	Xn.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => qi(e, t, n, r), e.rest = (t) => e.clone({
+var fo = /*@__PURE__*/ j("ZodTuple", (e, t) => {
+	Yn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ki(e, t, n, r), e.rest = (t) => e.clone({
 		...e._zod.def,
 		rest: t
 	});
 });
-function mo(e, t, n) {
-	let r = t instanceof z;
-	return new po({
+function po(e, t, n) {
+	let r = t instanceof B;
+	return new fo({
 		type: "tuple",
 		items: e,
 		rest: r ? t : null,
-		...F(r ? n : t)
+		...I(r ? n : t)
 	});
 }
-var ho = /*@__PURE__*/ A("ZodRecord", (e, t) => {
-	er.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ji(e, t, n, r), e.keyType = t.keyType, e.valueType = t.valueType;
+var mo = /*@__PURE__*/ j("ZodRecord", (e, t) => {
+	$n.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => qi(e, t, n, r), e.keyType = t.keyType, e.valueType = t.valueType;
 });
-function go(e, t, n) {
-	return !t || !t._zod ? new ho({
+function ho(e, t, n) {
+	return !t || !t._zod ? new mo({
 		type: "record",
-		keyType: U(),
+		keyType: W(),
 		valueType: e,
-		...F(t)
-	}) : new ho({
+		...I(t)
+	}) : new mo({
 		type: "record",
 		keyType: e,
 		valueType: t,
-		...F(n)
+		...I(n)
 	});
 }
-var _o = /*@__PURE__*/ A("ZodEnum", (e, t) => {
-	tr.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => zi(e, t, n, r), e.enum = t.entries, e.options = Object.values(t.entries);
+var go = /*@__PURE__*/ j("ZodEnum", (e, t) => {
+	er.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ri(e, t, n, r), e.enum = t.entries, e.options = Object.values(t.entries);
 	let n = new Set(Object.keys(t.entries));
 	e.extract = (e, r) => {
 		let i = {};
 		for (let r of e) if (n.has(r)) i[r] = t.entries[r];
 		else throw Error(`Key ${r} not found in enum`);
-		return new _o({
+		return new go({
 			...t,
 			checks: [],
-			...F(r),
+			...I(r),
 			entries: i
 		});
 	}, e.exclude = (e, r) => {
 		let i = { ...t.entries };
 		for (let t of e) if (n.has(t)) delete i[t];
 		else throw Error(`Key ${t} not found in enum`);
-		return new _o({
+		return new go({
 			...t,
 			checks: [],
-			...F(r),
+			...I(r),
 			entries: i
 		});
 	};
 });
-function vo(e, t) {
-	return new _o({
+function _o(e, t) {
+	return new go({
 		type: "enum",
 		entries: Array.isArray(e) ? Object.fromEntries(e.map((e) => [e, e])) : e,
-		...F(t)
+		...I(t)
 	});
 }
-var yo = /*@__PURE__*/ A("ZodLiteral", (e, t) => {
-	nr.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Bi(e, t, n, r), e.values = new Set(t.values), Object.defineProperty(e, "value", { get() {
+var vo = /*@__PURE__*/ j("ZodLiteral", (e, t) => {
+	tr.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => zi(e, t, n, r), e.values = new Set(t.values), Object.defineProperty(e, "value", { get() {
 		if (t.values.length > 1) throw Error("This schema contains multiple valid literal values. Use `.values` instead.");
 		return t.values[0];
 	} });
 });
-function q(e, t) {
-	return new yo({
+function J(e, t) {
+	return new vo({
 		type: "literal",
 		values: Array.isArray(e) ? e : [e],
-		...F(t)
+		...I(t)
 	});
 }
-var bo = /*@__PURE__*/ A("ZodTransform", (e, t) => {
-	rr.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Hi(e, t, n, r), e._zod.parse = (n, r) => {
-		if (r.direction === "backward") throw new de(e.constructor.name);
+var yo = /*@__PURE__*/ j("ZodTransform", (e, t) => {
+	nr.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Vi(e, t, n, r), e._zod.parse = (n, r) => {
+		if (r.direction === "backward") throw new ue(e.constructor.name);
 		n.addIssue = (r) => {
-			if (typeof r == "string") n.issues.push(We(r, n.value, t));
+			if (typeof r == "string") n.issues.push(Ue(r, n.value, t));
 			else {
 				let t = r;
-				t.fatal && (t.continue = !1), t.code ??= "custom", t.input ??= n.value, t.inst ??= e, n.issues.push(We(t));
+				t.fatal && (t.continue = !1), t.code ??= "custom", t.input ??= n.value, t.inst ??= e, n.issues.push(Ue(t));
 			}
 		};
 		let i = t.transform(n.value, n);
 		return i instanceof Promise ? i.then((e) => (n.value = e, n.fallback = !0, n)) : (n.value = i, n.fallback = !0, n);
 	};
 });
-function xo(e) {
-	return new bo({
+function bo(e) {
+	return new yo({
 		type: "transform",
 		transform: e
 	});
 }
-var So = /*@__PURE__*/ A("ZodOptional", (e, t) => {
-	ar.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => na(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
+var xo = /*@__PURE__*/ j("ZodOptional", (e, t) => {
+	ir.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => ta(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
 });
-function Co(e) {
-	return new So({
+function So(e) {
+	return new xo({
 		type: "optional",
 		innerType: e
 	});
 }
-var wo = /*@__PURE__*/ A("ZodExactOptional", (e, t) => {
-	or.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => na(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
+var Co = /*@__PURE__*/ j("ZodExactOptional", (e, t) => {
+	ar.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => ta(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
 });
-function To(e) {
-	return new wo({
+function wo(e) {
+	return new Co({
 		type: "optional",
 		innerType: e
 	});
 }
-var Eo = /*@__PURE__*/ A("ZodNullable", (e, t) => {
-	sr.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Yi(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
+var To = /*@__PURE__*/ j("ZodNullable", (e, t) => {
+	or.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Ji(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
 });
-function Do(e) {
-	return new Eo({
+function Eo(e) {
+	return new To({
 		type: "nullable",
 		innerType: e
 	});
 }
-var Oo = /*@__PURE__*/ A("ZodDefault", (e, t) => {
-	cr.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Zi(e, t, n, r), e.unwrap = () => e._zod.def.innerType, e.removeDefault = e.unwrap;
+var Do = /*@__PURE__*/ j("ZodDefault", (e, t) => {
+	sr.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Xi(e, t, n, r), e.unwrap = () => e._zod.def.innerType, e.removeDefault = e.unwrap;
 });
-function ko(e, t) {
-	return new Oo({
+function Oo(e, t) {
+	return new Do({
 		type: "default",
 		innerType: e,
 		get defaultValue() {
-			return typeof t == "function" ? t() : Ee(t);
+			return typeof t == "function" ? t() : Te(t);
 		}
 	});
 }
-var Ao = /*@__PURE__*/ A("ZodPrefault", (e, t) => {
-	ur.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Qi(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
+var ko = /*@__PURE__*/ j("ZodPrefault", (e, t) => {
+	lr.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Zi(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
 });
-function jo(e, t) {
-	return new Ao({
+function Ao(e, t) {
+	return new ko({
 		type: "prefault",
 		innerType: e,
 		get defaultValue() {
-			return typeof t == "function" ? t() : Ee(t);
+			return typeof t == "function" ? t() : Te(t);
 		}
 	});
 }
-var Mo = /*@__PURE__*/ A("ZodNonOptional", (e, t) => {
-	dr.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Xi(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
+var jo = /*@__PURE__*/ j("ZodNonOptional", (e, t) => {
+	ur.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Yi(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
 });
-function No(e, t) {
-	return new Mo({
+function Mo(e, t) {
+	return new jo({
 		type: "nonoptional",
 		innerType: e,
-		...F(t)
+		...I(t)
 	});
 }
-var Po = /*@__PURE__*/ A("ZodCatch", (e, t) => {
-	pr.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => $i(e, t, n, r), e.unwrap = () => e._zod.def.innerType, e.removeCatch = e.unwrap;
+var No = /*@__PURE__*/ j("ZodCatch", (e, t) => {
+	fr.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Qi(e, t, n, r), e.unwrap = () => e._zod.def.innerType, e.removeCatch = e.unwrap;
 });
-function Fo(e, t) {
-	return new Po({
+function Po(e, t) {
+	return new No({
 		type: "catch",
 		innerType: e,
 		catchValue: typeof t == "function" ? t : () => t
 	});
 }
-var Io = /*@__PURE__*/ A("ZodPipe", (e, t) => {
-	mr.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => ea(e, t, n, r), e.in = t.in, e.out = t.out;
+var Fo = /*@__PURE__*/ j("ZodPipe", (e, t) => {
+	pr.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => $i(e, t, n, r), e.in = t.in, e.out = t.out;
 });
-function Lo(e, t) {
-	return new Io({
+function Io(e, t) {
+	return new Fo({
 		type: "pipe",
 		in: e,
 		out: t
 	});
 }
-var Ro = /*@__PURE__*/ A("ZodPreprocess", (e, t) => {
-	Io.init(e, t), gr.init(e, t);
-}), zo = /*@__PURE__*/ A("ZodReadonly", (e, t) => {
-	_r.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => ta(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
+var Lo = /*@__PURE__*/ j("ZodPreprocess", (e, t) => {
+	Fo.init(e, t), hr.init(e, t);
+}), Ro = /*@__PURE__*/ j("ZodReadonly", (e, t) => {
+	gr.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => ea(e, t, n, r), e.unwrap = () => e._zod.def.innerType;
 });
-function Bo(e) {
-	return new zo({
+function zo(e) {
+	return new Ro({
 		type: "readonly",
 		innerType: e
 	});
 }
-var Vo = /*@__PURE__*/ A("ZodLazy", (e, t) => {
-	yr.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => ra(e, t, n, r), e.unwrap = () => e._zod.def.getter();
+var Bo = /*@__PURE__*/ j("ZodLazy", (e, t) => {
+	vr.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => na(e, t, n, r), e.unwrap = () => e._zod.def.getter();
 });
-function Ho(e) {
-	return new Vo({
+function Vo(e) {
+	return new Bo({
 		type: "lazy",
 		getter: e
 	});
 }
-var Uo = /*@__PURE__*/ A("ZodCustom", (e, t) => {
-	br.init(e, t), H.init(e, t), e._zod.processJSONSchema = (t, n, r) => Vi(e, t, n, r);
+var Ho = /*@__PURE__*/ j("ZodCustom", (e, t) => {
+	yr.init(e, t), U.init(e, t), e._zod.processJSONSchema = (t, n, r) => Bi(e, t, n, r);
 });
-function Wo(e, t = {}) {
-	return /* @__PURE__ */ Ti(Uo, e, t);
+function Uo(e, t = {}) {
+	return /* @__PURE__ */ wi(Ho, e, t);
+}
+function Wo(e, t) {
+	return /* @__PURE__ */ Ti(e, t);
 }
 function Go(e, t) {
-	return /* @__PURE__ */ Ei(e, t);
-}
-function Ko(e, t) {
-	return new Ro({
+	return new Lo({
 		type: "pipe",
-		in: xo(e),
+		in: bo(e),
 		out: t
 	});
 }
 //#endregion
 //#region src/schema/effect.ts
-var qo = lo("type", [
-	K({
-		type: q("shadow"),
-		color: U(),
-		blur: G(),
-		offset: mo([G(), G()]),
-		alpha: G().min(0).max(1)
+var Ko = co("type", [
+	q({
+		type: J("shadow"),
+		color: W(),
+		blur: K(),
+		offset: po([K(), K()]),
+		alpha: K().min(0).max(1)
 	}),
-	K({
-		type: q("text-shadow"),
-		style: vo([
+	q({
+		type: J("text-shadow"),
+		style: _o([
 			"drop",
 			"line",
 			"block",
 			"3d"
 		]),
-		color: U(),
-		angle: G(),
-		distance: G(),
-		blur: G().optional(),
-		thickness: G().optional()
+		color: W(),
+		angle: K(),
+		distance: K(),
+		blur: K().optional(),
+		thickness: K().optional()
 	}),
-	K({
-		type: q("glow"),
-		color: U(),
-		strength: G(),
-		outer: Qa()
+	q({
+		type: J("glow"),
+		color: W(),
+		strength: K(),
+		outer: Za()
 	}),
-	K({
-		type: q("outline"),
-		color: U(),
-		thickness: G()
+	q({
+		type: J("outline"),
+		color: W(),
+		thickness: K()
 	}),
-	K({
-		type: q("extrude3d"),
-		depth: G(),
-		angle: G(),
-		color: U()
+	q({
+		type: J("extrude3d"),
+		depth: K(),
+		angle: K(),
+		color: W()
 	}),
-	K({
-		type: q("blur"),
-		amount: G()
+	q({
+		type: J("blur"),
+		amount: K()
 	}),
-	K({
-		type: q("custom"),
-		shaderId: U(),
-		uniforms: go(U(), so([G(), io(G())]))
+	q({
+		type: J("custom"),
+		shaderId: W(),
+		uniforms: ho(W(), oo([K(), ro(K())]))
 	})
-]), Jo = vo([
+]), qo = _o([
 	"normal",
 	"multiply",
 	"screen",
 	"overlay",
 	"darken",
 	"lighten"
-]), Yo = K({
-	x: G(),
-	y: G(),
-	scaleX: G(),
-	scaleY: G(),
-	rotation: G(),
-	skewX: G().optional(),
-	skewY: G().optional(),
-	originX: G().min(0).max(1).optional(),
-	originY: G().min(0).max(1).optional()
-}), Xo = K({
-	width: G(),
-	height: G()
-}), Zo = {
-	id: U(),
-	name: U().optional(),
-	transform: Yo,
-	size: Xo,
-	opacity: G().min(0).max(1),
-	visible: Qa(),
-	locked: Qa(),
-	blendMode: Jo.optional(),
-	effects: io(qo).optional()
-}, Qo = K(Zo), $o = K({
-	offset: G().min(0).max(1),
-	color: U(),
-	alpha: G().min(0).max(1).optional()
-}), es = lo("type", [
-	K({
-		type: q("solid"),
-		color: U(),
-		alpha: G().min(0).max(1).optional()
+]), Jo = q({
+	x: K(),
+	y: K(),
+	scaleX: K(),
+	scaleY: K(),
+	rotation: K(),
+	skewX: K().optional(),
+	skewY: K().optional(),
+	originX: K().min(0).max(1).optional(),
+	originY: K().min(0).max(1).optional()
+}), Yo = q({
+	width: K(),
+	height: K()
+}), Xo = {
+	id: W(),
+	name: W().optional(),
+	transform: Jo,
+	size: Yo,
+	opacity: K().min(0).max(1),
+	visible: Za(),
+	locked: Za(),
+	blendMode: qo.optional(),
+	effects: ro(Ko).optional()
+}, Zo = q(Xo), Qo = q({
+	offset: K().min(0).max(1),
+	color: W(),
+	alpha: K().min(0).max(1).optional()
+}), $o = co("type", [
+	q({
+		type: J("solid"),
+		color: W(),
+		alpha: K().min(0).max(1).optional()
 	}),
-	K({
-		type: q("linear-gradient"),
-		stops: io($o),
-		angle: G()
+	q({
+		type: J("linear-gradient"),
+		stops: ro(Qo),
+		angle: K()
 	}),
-	K({
-		type: q("radial-gradient"),
-		stops: io($o)
+	q({
+		type: J("radial-gradient"),
+		stops: ro(Qo)
 	}),
-	K({
-		type: q("texture"),
-		assetId: U(),
-		scale: G().optional(),
-		offset: mo([G(), G()]).optional()
+	q({
+		type: J("texture"),
+		assetId: W(),
+		scale: K().optional(),
+		offset: po([K(), K()]).optional()
 	})
-]), ts = K({
-	fill: es,
-	width: G(),
-	align: vo([
+]), es = q({
+	fill: $o,
+	width: K(),
+	align: _o([
 		"inside",
 		"center",
 		"outside"
 	]),
-	layers: io(K({
-		width: G(),
-		fill: es,
-		offset: mo([G(), G()]).optional()
+	layers: ro(q({
+		width: K(),
+		fill: $o,
+		offset: po([K(), K()]).optional()
 	})).optional()
-}), ns = K({
-	x: G(),
-	y: G()
-}), rs = K({
-	x: G(),
-	y: G(),
-	in: ns.optional(),
-	out: ns.optional()
-}), is = K({
-	role: vo([
+}), ts = q({
+	x: K(),
+	y: K()
+}), ns = q({
+	x: K(),
+	y: K(),
+	in: ts.optional(),
+	out: ts.optional()
+}), rs = q({
+	role: _o([
 		"baseline",
 		"top",
 		"bottom"
 	]),
-	closed: Qa(),
-	anchors: io(rs)
-}), as = vo([
+	closed: Za(),
+	anchors: ro(ns)
+}), is = _o([
 	"none",
 	"wave",
 	"arch",
@@ -3521,11 +3521,11 @@ var qo = lo("type", [
 	"angle",
 	"distort",
 	"custom"
-]), os = K({
-	centerX: G(),
-	centerY: G(),
-	radius: G()
-}), ss = Ko((e) => {
+]), as = q({
+	centerX: K(),
+	centerY: K(),
+	radius: K()
+}), os = Go((e) => {
 	if (e && typeof e == "object" && !("curveHeight" in e) && "intensity" in e) {
 		let { intensity: t, ...n } = e;
 		return {
@@ -3534,16 +3534,16 @@ var qo = lo("type", [
 		};
 	}
 	return e;
-}, K({
-	type: as,
-	curveHeight: G().min(-1).max(4),
-	paths: io(is).optional(),
-	circle: os.optional(),
-	directionInverted: Qa().default(!1)
-})), cs = K({
-	...Zo,
-	type: q("shape"),
-	shape: vo([
+}, q({
+	type: is,
+	curveHeight: K().min(-1).max(4),
+	paths: ro(rs).optional(),
+	circle: as.optional(),
+	directionInverted: Za().default(!1)
+})), ss = q({
+	...Xo,
+	type: J("shape"),
+	shape: _o([
 		"rect",
 		"ellipse",
 		"line",
@@ -3551,110 +3551,110 @@ var qo = lo("type", [
 		"star",
 		"path"
 	]),
-	cornerRadius: G().optional(),
-	points: io(G()).optional(),
-	fill: es,
-	stroke: ts.optional()
-}), ls = K({
-	...Zo,
-	type: q("image"),
-	assetId: U(),
-	crop: K({
-		x: G(),
-		y: G(),
-		width: G(),
-		height: G()
+	cornerRadius: K().optional(),
+	points: ro(K()).optional(),
+	fill: $o,
+	stroke: es.optional()
+}), cs = q({
+	...Xo,
+	type: J("image"),
+	assetId: W(),
+	crop: q({
+		x: K(),
+		y: K(),
+		width: K(),
+		height: K()
 	}).optional(),
-	mask: K({
-		type: q("shape"),
-		ref: U()
+	mask: q({
+		type: J("shape"),
+		ref: W()
 	}).optional(),
-	filters: K({
-		brightness: G().optional(),
-		contrast: G().optional(),
-		blur: G().optional(),
-		saturation: G().optional()
+	filters: q({
+		brightness: K().optional(),
+		contrast: K().optional(),
+		blur: K().optional(),
+		saturation: K().optional()
 	}).optional()
-}), us = K({
-	...Zo,
-	type: q("svg"),
-	assetId: U(),
-	overrides: go(U(), es).optional()
-}), ds = K({
-	...Zo,
-	type: q("text"),
-	text: U(),
-	font: K({
-		family: U(),
-		weight: G(),
-		style: vo(["normal", "italic"]),
-		size: G().positive()
+}), ls = q({
+	...Xo,
+	type: J("svg"),
+	assetId: W(),
+	overrides: ho(W(), $o).optional()
+}), us = q({
+	...Xo,
+	type: J("text"),
+	text: W(),
+	font: q({
+		family: W(),
+		weight: K(),
+		style: _o(["normal", "italic"]),
+		size: K().positive()
 	}),
-	align: vo([
+	align: _o([
 		"left",
 		"center",
 		"right",
 		"justify"
 	]),
-	letterSpacing: G(),
-	lineHeight: G().positive(),
-	fill: es,
-	warp: ss.optional(),
-	underline: Qa().optional(),
-	textCase: vo([
+	letterSpacing: K(),
+	lineHeight: K().positive(),
+	fill: $o,
+	warp: os.optional(),
+	underline: Za().optional(),
+	textCase: _o([
 		"none",
 		"upper",
 		"lower"
 	]).optional()
-}), fs = K({
-	...Zo,
-	type: q("group"),
-	children: Ho(() => io(ps))
-}), ps = lo("type", [
+}), ds = q({
+	...Xo,
+	type: J("group"),
+	children: Vo(() => ro(fs))
+}), fs = co("type", [
+	ss,
 	cs,
 	ls,
 	us,
-	ds,
-	fs
-]), ms = lo("type", [K({
-	type: q("color"),
-	value: U()
-}), K({
-	type: q("fill"),
-	value: es
-})]), J = K({
-	id: U(),
-	name: U(),
-	size: K({
-		width: G(),
-		height: G()
+	ds
+]), ps = co("type", [q({
+	type: J("color"),
+	value: W()
+}), q({
+	type: J("fill"),
+	value: $o
+})]), Y = q({
+	id: W(),
+	name: W(),
+	size: q({
+		width: K(),
+		height: K()
 	}),
-	background: ms,
-	children: io(ps)
-}), hs = lo("type", [
-	K({
-		type: q("image"),
-		dataUri: U()
+	background: ps,
+	children: ro(fs)
+}), ms = co("type", [
+	q({
+		type: J("image"),
+		dataUri: W()
 	}),
-	K({
-		type: q("svg"),
-		dataUri: U()
+	q({
+		type: J("svg"),
+		dataUri: W()
 	}),
-	K({
-		type: q("image-url"),
-		src: U().url()
+	q({
+		type: J("image-url"),
+		src: W().url()
 	})
-]), gs = K({
-	title: U(),
-	createdAt: G(),
-	updatedAt: G()
-}), _s = K({
-	version: q(1),
-	id: U(),
-	meta: gs,
-	pages: io(J),
-	assets: go(U(), hs)
-}), vs = (e) => {
+]), hs = q({
+	title: W(),
+	createdAt: K(),
+	updatedAt: K()
+}), gs = q({
+	version: J(1),
+	id: W(),
+	meta: hs,
+	pages: ro(Y),
+	assets: ho(W(), ms)
+}), _s = (e) => {
 	let t, n = /* @__PURE__ */ new Set(), r = (e, r) => {
 		let i = typeof e == "function" ? e(t) : e;
 		if (!Object.is(i, t)) {
@@ -3668,15 +3668,15 @@ var qo = lo("type", [
 		subscribe: (e) => (n.add(e), () => n.delete(e))
 	}, o = t = e(r, i, a);
 	return a;
-}, ys = ((e) => e ? vs(e) : vs), bs = (e) => e;
-function xs(t, n = bs) {
+}, vs = ((e) => e ? _s(e) : _s), ys = (e) => e;
+function bs(t, n = ys) {
 	let r = e.useSyncExternalStore(t.subscribe, e.useCallback(() => n(t.getState()), [t, n]), e.useCallback(() => n(t.getInitialState()), [t, n]));
 	return e.useDebugValue(r), r;
 }
-var Y = (e) => {
-	let t = ys(e), n = (e) => xs(t, e);
+var xs = (e) => {
+	let t = vs(e), n = (e) => bs(t, e);
 	return Object.assign(n, t), n;
-}, Ss = ((e) => e ? Y(e) : Y), Cs = Symbol.for("immer-nothing"), ws = Symbol.for("immer-draftable"), X = Symbol.for("immer-state"), Ts = process.env.NODE_ENV === "production" ? [] : [
+}, Ss = ((e) => e ? xs(e) : xs), Cs = Symbol.for("immer-nothing"), ws = Symbol.for("immer-draftable"), X = Symbol.for("immer-state"), Ts = process.env.NODE_ENV === "production" ? [] : [
 	function(e) {
 		return `The plugin for '${e}' has not been loaded into Immer. To enable the plugin, import and call \`enable${e}()\` when initializing your application.`;
 	},
@@ -6327,7 +6327,7 @@ var Hd = {
 	update(e, t) {
 		Ql(e, t);
 	}
-}, Wd = /* @__PURE__ */ ce((/* @__PURE__ */ oe(((e, t) => {
+}, Wd = /* @__PURE__ */ se((/* @__PURE__ */ A(((e, t) => {
 	var n = (() => {
 		var e = Object.defineProperty, t = Object.getOwnPropertyDescriptor, n = Object.getOwnPropertyNames, r = Object.prototype.hasOwnProperty, i = (t, n) => {
 			for (var r in n) e(t, r, {
@@ -6344,9 +6344,9 @@ var Hd = {
 		i(s, {
 			BoundingBox: () => ae,
 			Font: () => Yc,
-			Glyph: () => $t,
-			Path: () => ue,
-			_parse: () => R,
+			Glyph: () => Qt,
+			Path: () => le,
+			_parse: () => z,
 			load: () => bl,
 			loadSync: () => xl,
 			parse: () => yl
@@ -6526,14 +6526,14 @@ var Hd = {
 		function k() {
 			this.commands = [], this.fill = "black", this.stroke = null, this.strokeWidth = 1;
 		}
-		var oe = {};
-		function se(e, t) {
+		var A = {};
+		function oe(e, t) {
 			let n = Math.floor(e), r = e - n;
-			if (oe[t] || (oe[t] = {}), oe[t][r] !== void 0) return n + oe[t][r];
+			if (A[t] || (A[t] = {}), A[t][r] !== void 0) return n + A[t][r];
 			let i = +(Math.round(r + "e+" + t) + "e-" + t);
-			return oe[t][r] = i, n + i;
+			return A[t][r] = i, n + i;
 		}
-		function ce(e) {
+		function se(e) {
 			let t = [[]], n = 0, r = 0;
 			for (let i = 0; i < e.length; i += 1) {
 				let a = t[t.length - 1], o = e[i], s = a[0], c = a[1], l = a[a.length - 1], u = e[i + 1];
@@ -6541,7 +6541,7 @@ var Hd = {
 			}
 			return e = [].concat.apply([], t), e;
 		}
-		function le(e) {
+		function ce(e) {
 			return Object.assign({}, {
 				decimalPlaces: 2,
 				optimize: !0,
@@ -6552,7 +6552,7 @@ var Hd = {
 				y: 0
 			}, e);
 		}
-		function A(e) {
+		function j(e) {
 			return parseInt(e) === e && (e = {
 				decimalPlaces: e,
 				flipY: !1
@@ -6564,12 +6564,12 @@ var Hd = {
 			}, e);
 		}
 		k.prototype.fromSVG = function(e, t = {}) {
-			typeof SVGPathElement < "u" && e instanceof SVGPathElement && (e = e.getAttribute("d")), t = le(t), this.commands = [];
+			typeof SVGPathElement < "u" && e instanceof SVGPathElement && (e = e.getAttribute("d")), t = ce(t), this.commands = [];
 			let n = "MmLlQqCcZzHhVv", r = {}, i = [""], a = !1;
 			function o(e) {
 				return e.filter((e) => e.length).map((e) => {
 					let n = parseFloat(e);
-					return (t.decimalPlaces || t.decimalPlaces === 0) && (n = se(n, t.decimalPlaces)), n;
+					return (t.decimalPlaces || t.decimalPlaces === 0) && (n = oe(n, t.decimalPlaces)), n;
 				});
 			}
 			function s(e) {
@@ -6626,7 +6626,7 @@ var Hd = {
 				else " ,	\n\r\f\v".indexOf(o) > -1 ? i.push("") : o === "." ? !r.type || s.indexOf(o) > -1 ? a = !0 : i[i.length - 1] += o : a = !0;
 				if (a) throw Error("Unexpected character: " + o + " at offset " + t);
 			}
-			c.apply(this), t.optimize && (this.commands = ce(this.commands));
+			c.apply(this), t.optimize && (this.commands = se(this.commands));
 			let l = t.flipY, u = t.flipYBase;
 			if (l === !0 && t.flipYBase === void 0) {
 				let e = this.getBoundingBox();
@@ -6729,9 +6729,9 @@ var Hd = {
 			}
 			this.fill && (e.fillStyle = this.fill, e.fill()), this.stroke && (e.strokeStyle = this.stroke, e.lineWidth = this.strokeWidth, e.stroke());
 		}, k.prototype.toPathData = function(e) {
-			e = A(e);
+			e = j(e);
 			function t(t) {
-				let n = se(t, e.decimalPlaces);
+				let n = oe(t, e.decimalPlaces);
 				return Math.round(t) === n ? "" + n : n.toFixed(e.decimalPlaces);
 			}
 			function n() {
@@ -6743,7 +6743,7 @@ var Hd = {
 				return e;
 			}
 			let r = this.commands;
-			e.optimize && (r = JSON.parse(JSON.stringify(this.commands)), r = ce(r));
+			e.optimize && (r = JSON.parse(JSON.stringify(this.commands)), r = se(r));
 			let i = e.flipY, a = e.flipYBase;
 			if (i === !0 && a === void 0) {
 				let e = new k();
@@ -6766,65 +6766,65 @@ var Hd = {
 			let n = document.createElementNS("http://www.w3.org/2000/svg", "path");
 			return n.setAttribute("d", t), this.fill !== void 0 && this.fill !== "black" && (this.fill === null ? n.setAttribute("fill", "none") : n.setAttribute("fill", this.fill)), this.stroke && (n.setAttribute("stroke", this.stroke), n.setAttribute("stroke-width", this.strokeWidth)), n;
 		};
-		var ue = k;
-		function de(e) {
+		var le = k;
+		function ue(e) {
 			throw Error(e);
 		}
-		function fe(e, t) {
-			e || de(t);
+		function de(e, t) {
+			e || ue(t);
 		}
-		var j = {
-			fail: de,
-			argument: fe,
-			assert: fe
-		}, pe = 32768, me = 2147483648, he = -32768, ge = 32767.00001525879, _e = {}, M = {}, N = {};
-		function P(e) {
+		var M = {
+			fail: ue,
+			argument: de,
+			assert: de
+		}, fe = 32768, pe = 2147483648, me = -32768, he = 32767.00001525879, ge = {}, N = {}, P = {};
+		function F(e) {
 			return function() {
 				return e;
 			};
 		}
-		M.BYTE = function(e) {
-			return j.argument(e >= 0 && e <= 255, "Byte value should be between 0 and 255."), [e];
-		}, N.BYTE = P(1), M.CHAR = function(e) {
+		N.BYTE = function(e) {
+			return M.argument(e >= 0 && e <= 255, "Byte value should be between 0 and 255."), [e];
+		}, P.BYTE = F(1), N.CHAR = function(e) {
 			return [e.charCodeAt(0)];
-		}, N.CHAR = P(1), M.CHARARRAY = function(e) {
+		}, P.CHAR = F(1), N.CHARARRAY = function(e) {
 			e ?? (e = "", console.warn("CHARARRAY with undefined or null value encountered and treated as an empty string. This is probably caused by a missing glyph name."));
 			let t = [];
 			for (let n = 0; n < e.length; n += 1) t[n] = e.charCodeAt(n);
 			return t;
-		}, N.CHARARRAY = function(e) {
+		}, P.CHARARRAY = function(e) {
 			return e === void 0 ? 0 : e.length;
-		}, M.USHORT = function(e) {
+		}, N.USHORT = function(e) {
 			return [e >> 8 & 255, e & 255];
-		}, N.USHORT = P(2), M.SHORT = function(e) {
-			return e >= pe && (e = -(2 * pe - e)), [e >> 8 & 255, e & 255];
-		}, N.SHORT = P(2), M.UINT24 = function(e) {
+		}, P.USHORT = F(2), N.SHORT = function(e) {
+			return e >= fe && (e = -(2 * fe - e)), [e >> 8 & 255, e & 255];
+		}, P.SHORT = F(2), N.UINT24 = function(e) {
 			return [
 				e >> 16 & 255,
 				e >> 8 & 255,
 				e & 255
 			];
-		}, N.UINT24 = P(3), M.ULONG = function(e) {
+		}, P.UINT24 = F(3), N.ULONG = function(e) {
 			return [
 				e >> 24 & 255,
 				e >> 16 & 255,
 				e >> 8 & 255,
 				e & 255
 			];
-		}, N.ULONG = P(4), M.LONG = function(e) {
-			return e >= me && (e = -(2 * me - e)), [
+		}, P.ULONG = F(4), N.LONG = function(e) {
+			return e >= pe && (e = -(2 * pe - e)), [
 				e >> 24 & 255,
 				e >> 16 & 255,
 				e >> 8 & 255,
 				e & 255
 			];
-		}, N.LONG = P(4), M.FLOAT = function(e) {
-			if (e > ge || e < he) throw Error(`Value ${e} is outside the range of representable values in 16.16 format`);
+		}, P.LONG = F(4), N.FLOAT = function(e) {
+			if (e > he || e < me) throw Error(`Value ${e} is outside the range of representable values in 16.16 format`);
 			let t = Math.round(e * 65536) << 0;
-			return M.ULONG(t);
-		}, N.FLOAT = N.ULONG, M.FIXED = M.ULONG, N.FIXED = N.ULONG, M.FWORD = M.SHORT, N.FWORD = N.SHORT, M.UFWORD = M.USHORT, N.UFWORD = N.USHORT, M.F2DOT14 = function(e) {
-			return M.USHORT(e * 16384);
-		}, N.F2DOT14 = N.USHORT, M.LONGDATETIME = function(e) {
+			return N.ULONG(t);
+		}, P.FLOAT = P.ULONG, N.FIXED = N.ULONG, P.FIXED = P.ULONG, N.FWORD = N.SHORT, P.FWORD = P.SHORT, N.UFWORD = N.USHORT, P.UFWORD = P.USHORT, N.F2DOT14 = function(e) {
+			return N.USHORT(e * 16384);
+		}, P.F2DOT14 = P.USHORT, N.LONGDATETIME = function(e) {
 			return [
 				0,
 				0,
@@ -6835,24 +6835,24 @@ var Hd = {
 				e >> 8 & 255,
 				e & 255
 			];
-		}, N.LONGDATETIME = P(8), M.TAG = function(e) {
-			return j.argument(e.length === 4, "Tag should be exactly 4 ASCII characters."), [
+		}, P.LONGDATETIME = F(8), N.TAG = function(e) {
+			return M.argument(e.length === 4, "Tag should be exactly 4 ASCII characters."), [
 				e.charCodeAt(0),
 				e.charCodeAt(1),
 				e.charCodeAt(2),
 				e.charCodeAt(3)
 			];
-		}, N.TAG = P(4), M.Card8 = M.BYTE, N.Card8 = N.BYTE, M.Card16 = M.USHORT, N.Card16 = N.USHORT, M.OffSize = M.BYTE, N.OffSize = N.BYTE, M.SID = M.USHORT, N.SID = N.USHORT, M.NUMBER = function(e) {
-			return e >= -107 && e <= 107 ? [e + 139] : e >= 108 && e <= 1131 ? (e -= 108, [(e >> 8) + 247, e & 255]) : e >= -1131 && e <= -108 ? (e = -e - 108, [(e >> 8) + 251, e & 255]) : e >= -32768 && e <= 32767 ? M.NUMBER16(e) : M.NUMBER32(e);
-		}, N.NUMBER = function(e) {
-			return M.NUMBER(e).length;
-		}, M.NUMBER16 = function(e) {
+		}, P.TAG = F(4), N.Card8 = N.BYTE, P.Card8 = P.BYTE, N.Card16 = N.USHORT, P.Card16 = P.USHORT, N.OffSize = N.BYTE, P.OffSize = P.BYTE, N.SID = N.USHORT, P.SID = P.USHORT, N.NUMBER = function(e) {
+			return e >= -107 && e <= 107 ? [e + 139] : e >= 108 && e <= 1131 ? (e -= 108, [(e >> 8) + 247, e & 255]) : e >= -1131 && e <= -108 ? (e = -e - 108, [(e >> 8) + 251, e & 255]) : e >= -32768 && e <= 32767 ? N.NUMBER16(e) : N.NUMBER32(e);
+		}, P.NUMBER = function(e) {
+			return N.NUMBER(e).length;
+		}, N.NUMBER16 = function(e) {
 			return [
 				28,
 				e >> 8 & 255,
 				e & 255
 			];
-		}, N.NUMBER16 = P(3), M.NUMBER32 = function(e) {
+		}, P.NUMBER16 = F(3), N.NUMBER32 = function(e) {
 			return [
 				29,
 				e >> 24 & 255,
@@ -6860,7 +6860,7 @@ var Hd = {
 				e >> 8 & 255,
 				e & 255
 			];
-		}, N.NUMBER32 = P(5), M.REAL = function(e) {
+		}, P.NUMBER32 = F(5), N.REAL = function(e) {
 			let t = e.toString(), n = /\.(\d*?)(?:9{5,20}|0{5,20})\d{0,2}(?:e(.+)|$)/.exec(t);
 			if (n) {
 				let r = parseFloat("1e" + ((n[2] ? +n[2] : 0) + n[1].length));
@@ -6875,27 +6875,27 @@ var Hd = {
 			let i = [30];
 			for (let e = 0, t = r.length; e < t; e += 2) i.push(parseInt(r.substr(e, 2), 16));
 			return i;
-		}, N.REAL = function(e) {
-			return M.REAL(e).length;
-		}, M.NAME = M.CHARARRAY, N.NAME = N.CHARARRAY, M.STRING = M.CHARARRAY, N.STRING = N.CHARARRAY, _e.UTF8 = function(e, t, n) {
+		}, P.REAL = function(e) {
+			return N.REAL(e).length;
+		}, N.NAME = N.CHARARRAY, P.NAME = P.CHARARRAY, N.STRING = N.CHARARRAY, P.STRING = P.CHARARRAY, ge.UTF8 = function(e, t, n) {
 			let r = [], i = n;
 			for (let n = 0; n < i; n++, t += 1) r[n] = e.getUint8(t);
 			return String.fromCharCode.apply(null, r);
-		}, _e.UTF16 = function(e, t, n) {
+		}, ge.UTF16 = function(e, t, n) {
 			let r = [], i = n / 2;
 			for (let n = 0; n < i; n++, t += 2) r[n] = e.getUint16(t);
 			return String.fromCharCode.apply(null, r);
-		}, M.UTF16 = function(e) {
+		}, N.UTF16 = function(e) {
 			let t = [];
 			for (let n = 0; n < e.length; n += 1) {
 				let r = e.charCodeAt(n);
 				t[t.length] = r >> 8 & 255, t[t.length] = r & 255;
 			}
 			return t;
-		}, N.UTF16 = function(e) {
+		}, P.UTF16 = function(e) {
 			return e.length * 2;
 		};
-		var ve = {
+		var _e = {
 			"x-mac-croatian": "ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®Š™´¨≠ŽØ∞±≤≥∆µ∂∑∏š∫ªºΩžø¿¡¬√ƒ≈Ć«Č…\xA0ÀÃÕŒœĐ—“”‘’÷◊©⁄€‹›Æ»–·‚„‰ÂćÁčÈÍÎÏÌÓÔđÒÚÛÙıˆ˜¯πË˚¸Êæˇ",
 			"x-mac-cyrillic": "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ†°Ґ£§•¶І®©™Ђђ≠Ѓѓ∞±≤≥іµґЈЄєЇїЉљЊњјЅ¬√ƒ≈∆«»…\xA0ЋћЌќѕ–—“”‘’÷„ЎўЏџ№Ёёяабвгдежзийклмнопрстуфхцчшщъыьэю",
 			"x-mac-gaelic": "ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®©™´¨≠ÆØḂ±≤≥ḃĊċḊḋḞḟĠġṀæøṁṖṗɼƒſṠ«»…\xA0ÀÃÕŒœ–—“”‘’ṡẛÿŸṪ€‹›Ŷŷṫ·Ỳỳ⁊ÂÊÁËÈÍÎÏÌÓÔ♣ÒÚÛÙıÝýŴŵẄẅẀẁẂẃ",
@@ -6907,8 +6907,8 @@ var Hd = {
 			"x-mac-romanian": "ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®©™´¨≠ĂȘ∞±≤≥¥µ∂∑∏π∫ªºΩăș¿¡¬√ƒ≈∆«»…\xA0ÀÃÕŒœ–—“”‘’÷◊ÿŸ⁄€‹›Țț‡·‚„‰ÂÊÁËÈÍÎÏÌÓÔÒÚÛÙıˆ˜¯˘˙˚¸˝˛ˇ",
 			"x-mac-turkish": "ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®©™´¨≠ÆØ∞±≤≥¥µ∂∑∏π∫ªºΩæø¿¡¬√ƒ≈∆«»…\xA0ÀÃÕŒœ–—“”‘’÷◊ÿŸĞğİıŞş‡·‚„‰ÂÊÁËÈÍÎÏÌÓÔÒÚÛÙˆ˜¯˘˙˚¸˝˛ˇ"
 		};
-		_e.MACSTRING = function(e, t, n, r) {
-			let i = ve[r];
+		ge.MACSTRING = function(e, t, n, r) {
+			let i = _e[r];
 			if (i === void 0) return;
 			let a = "";
 			for (let r = 0; r < n; r++) {
@@ -6917,25 +6917,25 @@ var Hd = {
 			}
 			return a;
 		};
-		var ye = typeof WeakMap == "function" && /* @__PURE__ */ new WeakMap(), be, xe = function(e) {
-			if (!be) {
-				be = {};
-				for (let e in ve) be[e] = new String(e);
+		var ve = typeof WeakMap == "function" && /* @__PURE__ */ new WeakMap(), ye, be = function(e) {
+			if (!ye) {
+				ye = {};
+				for (let e in _e) ye[e] = new String(e);
 			}
-			let t = be[e];
+			let t = ye[e];
 			if (t === void 0) return;
-			if (ye) {
-				let e = ye.get(t);
+			if (ve) {
+				let e = ve.get(t);
 				if (e !== void 0) return e;
 			}
-			let n = ve[e];
+			let n = _e[e];
 			if (n === void 0) return;
 			let r = {};
 			for (let e = 0; e < n.length; e++) r[n.charCodeAt(e)] = e + 128;
-			return ye && ye.set(t, r), r;
+			return ve && ve.set(t, r), r;
 		};
-		M.MACSTRING = function(e, t) {
-			let n = xe(t);
+		N.MACSTRING = function(e, t) {
+			let n = be(t);
 			if (n === void 0) return;
 			let r = [];
 			for (let t = 0; t < e.length; t++) {
@@ -6944,34 +6944,34 @@ var Hd = {
 				r[t] = i;
 			}
 			return r;
-		}, N.MACSTRING = function(e, t) {
-			let n = M.MACSTRING(e, t);
+		}, P.MACSTRING = function(e, t) {
+			let n = N.MACSTRING(e, t);
 			return n === void 0 ? 0 : n.length;
 		};
-		function Se(e) {
+		function xe(e) {
 			return e >= -128 && e <= 127;
 		}
-		function Ce(e, t, n) {
+		function Se(e, t, n) {
 			let r = 0, i = e.length;
 			for (; t < i && r < 64 && e[t] === 0;) ++t, ++r;
 			return n.push(128 | r - 1), t;
 		}
-		function we(e, t, n) {
+		function Ce(e, t, n) {
 			let r = 0, i = e.length, a = t;
 			for (; a < i && r < 64;) {
 				let t = e[a];
-				if (!Se(t) || t === 0 && a + 1 < i && e[a + 1] === 0) break;
+				if (!xe(t) || t === 0 && a + 1 < i && e[a + 1] === 0) break;
 				++a, ++r;
 			}
 			n.push(r - 1);
 			for (let r = t; r < a; ++r) n.push(e[r] + 256 & 255);
 			return a;
 		}
-		function Te(e, t, n) {
+		function we(e, t, n) {
 			let r = 0, i = e.length, a = t;
 			for (; a < i && r < 64;) {
 				let t = e[a];
-				if (t === 0 || Se(t) && a + 1 < i && Se(e[a + 1])) break;
+				if (t === 0 || xe(t) && a + 1 < i && xe(e[a + 1])) break;
 				++a, ++r;
 			}
 			n.push(64 | r - 1);
@@ -6981,93 +6981,93 @@ var Hd = {
 			}
 			return a;
 		}
-		M.VARDELTAS = function(e) {
+		N.VARDELTAS = function(e) {
 			let t = 0, n = [];
 			for (; t < e.length;) {
 				let r = e[t];
-				t = r === 0 ? Ce(e, t, n) : r >= -128 && r <= 127 ? we(e, t, n) : Te(e, t, n);
+				t = r === 0 ? Se(e, t, n) : r >= -128 && r <= 127 ? Ce(e, t, n) : we(e, t, n);
 			}
 			return n;
-		}, M.INDEX = function(e) {
+		}, N.INDEX = function(e) {
 			let t = 1, n = [t], r = [];
 			for (let i = 0; i < e.length; i += 1) {
-				let a = M.OBJECT(e[i]);
+				let a = N.OBJECT(e[i]);
 				Array.prototype.push.apply(r, a), t += a.length, n.push(t);
 			}
 			if (r.length === 0) return [0, 0];
 			let i = [], a = 1 + Math.floor(Math.log(t) / Math.log(2)) / 8 | 0, o = [
 				void 0,
-				M.BYTE,
-				M.USHORT,
-				M.UINT24,
-				M.ULONG
+				N.BYTE,
+				N.USHORT,
+				N.UINT24,
+				N.ULONG
 			][a];
 			for (let e = 0; e < n.length; e += 1) {
 				let t = o(n[e]);
 				Array.prototype.push.apply(i, t);
 			}
-			return Array.prototype.concat(M.Card16(e.length), M.OffSize(a), i, r);
-		}, N.INDEX = function(e) {
-			return M.INDEX(e).length;
-		}, M.DICT = function(e) {
+			return Array.prototype.concat(N.Card16(e.length), N.OffSize(a), i, r);
+		}, P.INDEX = function(e) {
+			return N.INDEX(e).length;
+		}, N.DICT = function(e) {
 			let t = [], n = Object.keys(e), r = n.length;
 			for (let i = 0; i < r; i += 1) {
-				let r = parseInt(n[i], 0), a = e[r], o = M.OPERAND(a.value, a.type), s = M.OPERATOR(r);
+				let r = parseInt(n[i], 0), a = e[r], o = N.OPERAND(a.value, a.type), s = N.OPERATOR(r);
 				for (let e = 0; e < o.length; e++) t.push(o[e]);
 				for (let e = 0; e < s.length; e++) t.push(s[e]);
 			}
 			return t;
-		}, N.DICT = function(e) {
-			return M.DICT(e).length;
-		}, M.OPERATOR = function(e) {
+		}, P.DICT = function(e) {
+			return N.DICT(e).length;
+		}, N.OPERATOR = function(e) {
 			return e < 1200 ? [e] : [12, e - 1200];
-		}, M.OPERAND = function(e, t) {
+		}, N.OPERAND = function(e, t) {
 			let n = [];
 			if (Array.isArray(t)) for (let r = 0; r < t.length; r += 1) {
-				j.argument(e.length === t.length, "Not enough arguments given for type" + t);
-				let i = M.OPERAND(e[r], t[r]);
+				M.argument(e.length === t.length, "Not enough arguments given for type" + t);
+				let i = N.OPERAND(e[r], t[r]);
 				for (let e = 0; e < i.length; e++) n.push(i[e]);
 			}
 			else if (t === "SID") {
-				let t = M.NUMBER(e);
+				let t = N.NUMBER(e);
 				for (let e = 0; e < t.length; e++) n.push(t[e]);
 			} else if (t === "offset") {
-				let t = M.NUMBER32(e);
+				let t = N.NUMBER32(e);
 				for (let e = 0; e < t.length; e++) n.push(t[e]);
 			} else if (t === "number") {
-				let t = M.NUMBER(e);
+				let t = N.NUMBER(e);
 				for (let e = 0; e < t.length; e++) n.push(t[e]);
 			} else if (t === "real") {
-				let t = M.REAL(e);
+				let t = N.REAL(e);
 				for (let e = 0; e < t.length; e++) n.push(t[e]);
 			} else throw Error("Unknown operand type " + t);
 			return n;
-		}, M.OP = M.BYTE, N.OP = N.BYTE;
-		var Ee = typeof WeakMap == "function" && /* @__PURE__ */ new WeakMap();
-		M.CHARSTRING = function(e) {
-			if (Ee) {
-				let t = Ee.get(e);
+		}, N.OP = N.BYTE, P.OP = P.BYTE;
+		var Te = typeof WeakMap == "function" && /* @__PURE__ */ new WeakMap();
+		N.CHARSTRING = function(e) {
+			if (Te) {
+				let t = Te.get(e);
 				if (t !== void 0) return t;
 			}
 			let t = [], n = e.length;
 			for (let r = 0; r < n; r += 1) {
-				let n = e[r], i = M[n.type](n.value);
+				let n = e[r], i = N[n.type](n.value);
 				for (let e = 0; e < i.length; e++) t.push(i[e]);
 			}
-			return Ee && Ee.set(e, t), t;
-		}, N.CHARSTRING = function(e) {
-			return M.CHARSTRING(e).length;
-		}, M.OBJECT = function(e) {
-			let t = M[e.type];
-			return j.argument(t !== void 0, "No encoding function for type " + e.type), t(e.value);
+			return Te && Te.set(e, t), t;
+		}, P.CHARSTRING = function(e) {
+			return N.CHARSTRING(e).length;
 		}, N.OBJECT = function(e) {
 			let t = N[e.type];
-			return j.argument(t !== void 0, "No sizeOf function for type " + e.type), t(e.value);
-		}, M.TABLE = function(e) {
+			return M.argument(t !== void 0, "No encoding function for type " + e.type), t(e.value);
+		}, P.OBJECT = function(e) {
+			let t = P[e.type];
+			return M.argument(t !== void 0, "No sizeOf function for type " + e.type), t(e.value);
+		}, N.TABLE = function(e) {
 			let t = [], n = (e.fields || []).length, r = [], i = [];
 			for (let a = 0; a < n; a += 1) {
-				let n = e.fields[a], o = M[n.type];
-				j.argument(o !== void 0, "No encoding function for field type " + n.type + " (" + n.name + ")");
+				let n = e.fields[a], o = N[n.type];
+				M.argument(o !== void 0, "No encoding function for field type " + n.type + " (" + n.name + ")");
 				let s = e[n.name];
 				s === void 0 && (s = n.value);
 				let c = o(s);
@@ -7076,25 +7076,25 @@ var Hd = {
 			}
 			for (let n = 0; n < r.length; n += 1) {
 				let a = i[n], o = t.length;
-				j.argument(o < 65536, "Table " + e.tableName + " too big."), t[a] = o >> 8, t[a + 1] = o & 255;
+				M.argument(o < 65536, "Table " + e.tableName + " too big."), t[a] = o >> 8, t[a + 1] = o & 255;
 				for (let e = 0; e < r[n].length; e++) t.push(r[n][e]);
 			}
 			return t;
-		}, N.TABLE = function(e) {
+		}, P.TABLE = function(e) {
 			let t = 0, n = (e.fields || []).length;
 			for (let r = 0; r < n; r += 1) {
-				let n = e.fields[r], i = N[n.type];
-				j.argument(i !== void 0, "No sizeOf function for field type " + n.type + " (" + n.name + ")");
+				let n = e.fields[r], i = P[n.type];
+				M.argument(i !== void 0, "No sizeOf function for field type " + n.type + " (" + n.name + ")");
 				let a = e[n.name];
 				a === void 0 && (a = n.value), t += i(a), n.type === "TABLE" && (t += 2);
 			}
 			return t;
-		}, M.RECORD = M.TABLE, N.RECORD = N.TABLE, M.LITERAL = function(e) {
+		}, N.RECORD = N.TABLE, P.RECORD = P.TABLE, N.LITERAL = function(e) {
 			return e;
-		}, N.LITERAL = function(e) {
+		}, P.LITERAL = function(e) {
 			return e.length;
 		};
-		function De(e, t, n) {
+		function Ee(e, t, n) {
 			if (t && t.length) for (let e = 0; e < t.length; e += 1) {
 				let n = t[e];
 				this[n.name] = n.value;
@@ -7107,12 +7107,12 @@ var Hd = {
 				}
 			}
 		}
-		De.prototype.encode = function() {
-			return M.TABLE(this);
-		}, De.prototype.sizeOf = function() {
+		Ee.prototype.encode = function() {
 			return N.TABLE(this);
+		}, Ee.prototype.sizeOf = function() {
+			return P.TABLE(this);
 		};
-		function Oe(e, t, n) {
+		function De(e, t, n) {
 			n === void 0 && (n = t.length);
 			let r = Array(t.length + 1);
 			r[0] = {
@@ -7127,7 +7127,7 @@ var Hd = {
 			};
 			return r;
 		}
-		function ke(e, t, n) {
+		function Oe(e, t, n) {
 			let r = t.length, i = Array(r + 1);
 			i[0] = {
 				name: e + "Count",
@@ -7141,7 +7141,7 @@ var Hd = {
 			};
 			return i;
 		}
-		function F(e, t, n) {
+		function I(e, t, n) {
 			let r = t.length, i = [];
 			i[0] = {
 				name: e + "Count",
@@ -7151,16 +7151,16 @@ var Hd = {
 			for (let e = 0; e < r; e++) i = i.concat(n(t[e], e));
 			return i;
 		}
-		function Ae(e) {
-			e.format === 1 ? De.call(this, "coverageTable", [{
+		function ke(e) {
+			e.format === 1 ? Ee.call(this, "coverageTable", [{
 				name: "coverageFormat",
 				type: "USHORT",
 				value: 1
-			}].concat(Oe("glyph", e.glyphs))) : e.format === 2 ? De.call(this, "coverageTable", [{
+			}].concat(De("glyph", e.glyphs))) : e.format === 2 ? Ee.call(this, "coverageTable", [{
 				name: "coverageFormat",
 				type: "USHORT",
 				value: 2
-			}].concat(F("rangeRecord", e.ranges, function(e, t) {
+			}].concat(I("rangeRecord", e.ranges, function(e, t) {
 				return [
 					{
 						name: "startGlyphID" + t,
@@ -7178,23 +7178,23 @@ var Hd = {
 						value: e.index
 					}
 				];
-			}))) : j.assert(!1, "Coverage format must be 1 or 2.");
+			}))) : M.assert(!1, "Coverage format must be 1 or 2.");
 		}
-		Ae.prototype = Object.create(De.prototype), Ae.prototype.constructor = Ae;
-		function je(e) {
-			De.call(this, "scriptListTable", F("scriptRecord", e, function(e, t) {
+		ke.prototype = Object.create(Ee.prototype), ke.prototype.constructor = ke;
+		function Ae(e) {
+			Ee.call(this, "scriptListTable", I("scriptRecord", e, function(e, t) {
 				let n = e.script, r = n.defaultLangSys;
-				return j.assert(!!r, "Unable to write GSUB: script " + e.tag + " has no default language system."), [{
+				return M.assert(!!r, "Unable to write GSUB: script " + e.tag + " has no default language system."), [{
 					name: "scriptTag" + t,
 					type: "TAG",
 					value: e.tag
 				}, {
 					name: "script" + t,
 					type: "TABLE",
-					value: new De("scriptTable", [{
+					value: new Ee("scriptTable", [{
 						name: "defaultLangSys",
 						type: "TABLE",
-						value: new De("defaultLangSys", [{
+						value: new Ee("defaultLangSys", [{
 							name: "lookupOrder",
 							type: "USHORT",
 							value: 0
@@ -7202,8 +7202,8 @@ var Hd = {
 							name: "reqFeatureIndex",
 							type: "USHORT",
 							value: r.reqFeatureIndex
-						}].concat(Oe("featureIndex", r.featureIndexes)))
-					}].concat(F("langSys", n.langSysRecords, function(e, t) {
+						}].concat(De("featureIndex", r.featureIndexes)))
+					}].concat(I("langSys", n.langSysRecords, function(e, t) {
 						let n = e.langSys;
 						return [{
 							name: "langSysTag" + t,
@@ -7212,7 +7212,7 @@ var Hd = {
 						}, {
 							name: "langSys" + t,
 							type: "TABLE",
-							value: new De("langSys", [{
+							value: new Ee("langSys", [{
 								name: "lookupOrder",
 								type: "USHORT",
 								value: 0
@@ -7220,15 +7220,15 @@ var Hd = {
 								name: "reqFeatureIndex",
 								type: "USHORT",
 								value: n.reqFeatureIndex
-							}].concat(Oe("featureIndex", n.featureIndexes)))
+							}].concat(De("featureIndex", n.featureIndexes)))
 						}];
 					})))
 				}];
 			}));
 		}
-		je.prototype = Object.create(De.prototype), je.prototype.constructor = je;
-		function Me(e) {
-			De.call(this, "featureListTable", F("featureRecord", e, function(e, t) {
+		Ae.prototype = Object.create(Ee.prototype), Ae.prototype.constructor = Ae;
+		function je(e) {
+			Ee.call(this, "featureListTable", I("featureRecord", e, function(e, t) {
 				let n = e.feature;
 				return [{
 					name: "featureTag" + t,
@@ -7237,19 +7237,19 @@ var Hd = {
 				}, {
 					name: "feature" + t,
 					type: "TABLE",
-					value: new De("featureTable", [{
+					value: new Ee("featureTable", [{
 						name: "featureParams",
 						type: "USHORT",
 						value: n.featureParams
-					}].concat(Oe("lookupListIndex", n.lookupListIndexes)))
+					}].concat(De("lookupListIndex", n.lookupListIndexes)))
 				}];
 			}));
 		}
-		Me.prototype = Object.create(De.prototype), Me.prototype.constructor = Me;
-		function Ne(e, t) {
-			De.call(this, "lookupListTable", ke("lookup", e, function(e) {
+		je.prototype = Object.create(Ee.prototype), je.prototype.constructor = je;
+		function Me(e, t) {
+			Ee.call(this, "lookupListTable", Oe("lookup", e, function(e) {
 				let n = t[e.lookupType];
-				return j.assert(!!n, "Unable to write GSUB lookup type " + e.lookupType + " tables."), new De("lookupTable", [{
+				return M.assert(!!n, "Unable to write GSUB lookup type " + e.lookupType + " tables."), new Ee("lookupTable", [{
 					name: "lookupType",
 					type: "USHORT",
 					value: e.lookupType
@@ -7257,12 +7257,12 @@ var Hd = {
 					name: "lookupFlag",
 					type: "USHORT",
 					value: e.lookupFlag
-				}].concat(ke("subtable", e.subtables, n)));
+				}].concat(Oe("subtable", e.subtables, n)));
 			}));
 		}
-		Ne.prototype = Object.create(De.prototype), Ne.prototype.constructor = Ne;
-		function Pe(e) {
-			e.format === 1 ? De.call(this, "classDefTable", [{
+		Me.prototype = Object.create(Ee.prototype), Me.prototype.constructor = Me;
+		function Ne(e) {
+			e.format === 1 ? Ee.call(this, "classDefTable", [{
 				name: "classFormat",
 				type: "USHORT",
 				value: 1
@@ -7270,11 +7270,11 @@ var Hd = {
 				name: "startGlyphID",
 				type: "USHORT",
 				value: e.startGlyph
-			}].concat(Oe("glyph", e.classes))) : e.format === 2 ? De.call(this, "classDefTable", [{
+			}].concat(De("glyph", e.classes))) : e.format === 2 ? Ee.call(this, "classDefTable", [{
 				name: "classFormat",
 				type: "USHORT",
 				value: 2
-			}].concat(F("rangeRecord", e.ranges, function(e, t) {
+			}].concat(I("rangeRecord", e.ranges, function(e, t) {
 				return [
 					{
 						name: "startGlyphID" + t,
@@ -7292,63 +7292,63 @@ var Hd = {
 						value: e.classId
 					}
 				];
-			}))) : j.assert(!1, "Class format must be 1 or 2.");
+			}))) : M.assert(!1, "Class format must be 1 or 2.");
 		}
-		Pe.prototype = Object.create(De.prototype), Pe.prototype.constructor = Pe;
-		var I = {
-			Table: De,
-			Record: De,
-			Coverage: Ae,
-			ClassDef: Pe,
-			ScriptList: je,
-			FeatureList: Me,
-			LookupList: Ne,
-			ushortList: Oe,
-			tableList: ke,
-			recordList: F
+		Ne.prototype = Object.create(Ee.prototype), Ne.prototype.constructor = Ne;
+		var L = {
+			Table: Ee,
+			Record: Ee,
+			Coverage: ke,
+			ClassDef: Ne,
+			ScriptList: Ae,
+			FeatureList: je,
+			LookupList: Me,
+			ushortList: De,
+			tableList: Oe,
+			recordList: I
 		};
-		function Fe(e, t) {
+		function Pe(e, t) {
 			return e.getUint8(t);
 		}
-		function Ie(e, t) {
+		function Fe(e, t) {
 			return e.getUint16(t, !1);
 		}
-		function Le(e, t) {
+		function Ie(e, t) {
 			return e.getInt16(t, !1);
 		}
-		function Re(e, t) {
+		function Le(e, t) {
 			return (e.getUint16(t) << 8) + e.getUint8(t + 2);
 		}
-		function ze(e, t) {
+		function Re(e, t) {
 			return e.getUint32(t, !1);
 		}
-		function Be(e, t) {
+		function ze(e, t) {
 			return e.getInt32(t, !1);
 		}
-		function Ve(e, t) {
+		function Be(e, t) {
 			return e.getInt16(t, !1) + e.getUint16(t + 2, !1) / 65535;
 		}
-		function He(e, t) {
+		function Ve(e, t) {
 			let n = "";
 			for (let r = t; r < t + 4; r += 1) n += String.fromCharCode(e.getInt8(r));
 			return n;
 		}
-		function Ue(e, t, n) {
+		function He(e, t, n) {
 			let r = 0;
 			for (let i = 0; i < n; i += 1) r <<= 8, r += e.getUint8(t + i);
 			return r;
 		}
-		function We(e, t, n) {
+		function Ue(e, t, n) {
 			let r = [];
 			for (let i = t; i < n; i += 1) r.push(e.getUint8(i));
 			return r;
 		}
-		function Ge(e) {
+		function We(e) {
 			let t = "";
 			for (let n = 0; n < e.length; n += 1) t += String.fromCharCode(e[n]);
 			return t;
 		}
-		var Ke = {
+		var Ge = {
 			byte: 1,
 			uShort: 2,
 			f2dot14: 2,
@@ -7358,7 +7358,7 @@ var Hd = {
 			fixed: 4,
 			longDateTime: 8,
 			tag: 4
-		}, qe = {
+		}, Ke = {
 			LONG_WORDS: 32768,
 			WORD_DELTA_COUNT_MASK: 32767,
 			SHARED_POINT_NUMBERS: 32768,
@@ -7375,80 +7375,80 @@ var Hd = {
 			INNER_INDEX_BIT_COUNT_MASK: 15,
 			MAP_ENTRY_SIZE_MASK: 48
 		};
-		function L(e, t) {
+		function R(e, t) {
 			this.data = e, this.offset = t, this.relativeOffset = 0;
 		}
-		L.prototype.parseByte = function() {
+		R.prototype.parseByte = function() {
 			let e = this.data.getUint8(this.offset + this.relativeOffset);
 			return this.relativeOffset += 1, e;
-		}, L.prototype.parseChar = function() {
+		}, R.prototype.parseChar = function() {
 			let e = this.data.getInt8(this.offset + this.relativeOffset);
 			return this.relativeOffset += 1, e;
-		}, L.prototype.parseCard8 = L.prototype.parseByte, L.prototype.parseUShort = function() {
+		}, R.prototype.parseCard8 = R.prototype.parseByte, R.prototype.parseUShort = function() {
 			let e = this.data.getUint16(this.offset + this.relativeOffset);
 			return this.relativeOffset += 2, e;
-		}, L.prototype.parseCard16 = L.prototype.parseUShort, L.prototype.parseSID = L.prototype.parseUShort, L.prototype.parseOffset16 = L.prototype.parseUShort, L.prototype.parseShort = function() {
+		}, R.prototype.parseCard16 = R.prototype.parseUShort, R.prototype.parseSID = R.prototype.parseUShort, R.prototype.parseOffset16 = R.prototype.parseUShort, R.prototype.parseShort = function() {
 			let e = this.data.getInt16(this.offset + this.relativeOffset);
 			return this.relativeOffset += 2, e;
-		}, L.prototype.parseF2Dot14 = function() {
+		}, R.prototype.parseF2Dot14 = function() {
 			let e = this.data.getInt16(this.offset + this.relativeOffset) / 16384;
 			return this.relativeOffset += 2, e;
-		}, L.prototype.parseUInt24 = function() {
-			let e = Re(this.data, this.offset + this.relativeOffset);
+		}, R.prototype.parseUInt24 = function() {
+			let e = Le(this.data, this.offset + this.relativeOffset);
 			return this.relativeOffset += 3, e;
-		}, L.prototype.parseULong = function() {
+		}, R.prototype.parseULong = function() {
+			let e = Re(this.data, this.offset + this.relativeOffset);
+			return this.relativeOffset += 4, e;
+		}, R.prototype.parseLong = function() {
 			let e = ze(this.data, this.offset + this.relativeOffset);
 			return this.relativeOffset += 4, e;
-		}, L.prototype.parseLong = function() {
+		}, R.prototype.parseOffset32 = R.prototype.parseULong, R.prototype.parseFixed = function() {
 			let e = Be(this.data, this.offset + this.relativeOffset);
 			return this.relativeOffset += 4, e;
-		}, L.prototype.parseOffset32 = L.prototype.parseULong, L.prototype.parseFixed = function() {
-			let e = Ve(this.data, this.offset + this.relativeOffset);
-			return this.relativeOffset += 4, e;
-		}, L.prototype.parseString = function(e) {
+		}, R.prototype.parseString = function(e) {
 			let t = this.data, n = this.offset + this.relativeOffset, r = "";
 			this.relativeOffset += e;
 			for (let i = 0; i < e; i++) r += String.fromCharCode(t.getUint8(n + i));
 			return r;
-		}, L.prototype.parseTag = function() {
+		}, R.prototype.parseTag = function() {
 			return this.parseString(4);
-		}, L.prototype.parseLongDateTime = function() {
-			let e = ze(this.data, this.offset + this.relativeOffset + 4);
+		}, R.prototype.parseLongDateTime = function() {
+			let e = Re(this.data, this.offset + this.relativeOffset + 4);
 			return e -= 2082844800, this.relativeOffset += 8, e;
-		}, L.prototype.parseVersion = function(e) {
-			let t = Ie(this.data, this.offset + this.relativeOffset), n = Ie(this.data, this.offset + this.relativeOffset + 2);
+		}, R.prototype.parseVersion = function(e) {
+			let t = Fe(this.data, this.offset + this.relativeOffset), n = Fe(this.data, this.offset + this.relativeOffset + 2);
 			return this.relativeOffset += 4, e === void 0 && (e = 4096), t + n / e / 10;
-		}, L.prototype.skip = function(e, t) {
-			t === void 0 && (t = 1), this.relativeOffset += Ke[e] * t;
-		}, L.prototype.parseULongList = function(e) {
+		}, R.prototype.skip = function(e, t) {
+			t === void 0 && (t = 1), this.relativeOffset += Ge[e] * t;
+		}, R.prototype.parseULongList = function(e) {
 			e === void 0 && (e = this.parseULong());
 			let t = Array(e), n = this.data, r = this.offset + this.relativeOffset;
 			for (let i = 0; i < e; i++) t[i] = n.getUint32(r), r += 4;
 			return this.relativeOffset += e * 4, t;
-		}, L.prototype.parseOffset16List = L.prototype.parseUShortList = function(e) {
+		}, R.prototype.parseOffset16List = R.prototype.parseUShortList = function(e) {
 			e === void 0 && (e = this.parseUShort());
 			let t = Array(e), n = this.data, r = this.offset + this.relativeOffset;
 			for (let i = 0; i < e; i++) t[i] = n.getUint16(r), r += 2;
 			return this.relativeOffset += e * 2, t;
-		}, L.prototype.parseShortList = function(e) {
+		}, R.prototype.parseShortList = function(e) {
 			let t = Array(e), n = this.data, r = this.offset + this.relativeOffset;
 			for (let i = 0; i < e; i++) t[i] = n.getInt16(r), r += 2;
 			return this.relativeOffset += e * 2, t;
-		}, L.prototype.parseByteList = function(e) {
+		}, R.prototype.parseByteList = function(e) {
 			let t = Array(e), n = this.data, r = this.offset + this.relativeOffset;
 			for (let i = 0; i < e; i++) t[i] = n.getUint8(r++);
 			return this.relativeOffset += e, t;
-		}, L.prototype.parseList = function(e, t) {
+		}, R.prototype.parseList = function(e, t) {
 			t || (t = e, e = this.parseUShort());
 			let n = Array(e);
 			for (let r = 0; r < e; r++) n[r] = t.call(this);
 			return n;
-		}, L.prototype.parseList32 = function(e, t) {
+		}, R.prototype.parseList32 = function(e, t) {
 			t || (t = e, e = this.parseULong());
 			let n = Array(e);
 			for (let r = 0; r < e; r++) n[r] = t.call(this);
 			return n;
-		}, L.prototype.parseRecordList = function(e, t) {
+		}, R.prototype.parseRecordList = function(e, t) {
 			t || (t = e, e = this.parseUShort());
 			let n = Array(e), r = Object.keys(t);
 			for (let i = 0; i < e; i++) {
@@ -7460,7 +7460,7 @@ var Hd = {
 				n[i] = e;
 			}
 			return n;
-		}, L.prototype.parseRecordList32 = function(e, t) {
+		}, R.prototype.parseRecordList32 = function(e, t) {
 			t || (t = e, e = this.parseULong());
 			let n = Array(e), r = Object.keys(t);
 			for (let i = 0; i < e; i++) {
@@ -7472,7 +7472,7 @@ var Hd = {
 				n[i] = e;
 			}
 			return n;
-		}, L.prototype.parseTupleRecords = function(e, t) {
+		}, R.prototype.parseTupleRecords = function(e, t) {
 			let n = [];
 			for (let r = 0; r < e; r++) {
 				let e = [];
@@ -7480,7 +7480,7 @@ var Hd = {
 				n.push(e);
 			}
 			return n;
-		}, L.prototype.parseStruct = function(e) {
+		}, R.prototype.parseStruct = function(e) {
 			if (typeof e == "function") return e.call(this);
 			{
 				let t = Object.keys(e), n = {};
@@ -7490,21 +7490,21 @@ var Hd = {
 				}
 				return n;
 			}
-		}, L.prototype.parseValueRecord = function(e) {
+		}, R.prototype.parseValueRecord = function(e) {
 			if (e === void 0 && (e = this.parseUShort()), e === 0) return;
 			let t = {};
 			return e & 1 && (t.xPlacement = this.parseShort()), e & 2 && (t.yPlacement = this.parseShort()), e & 4 && (t.xAdvance = this.parseShort()), e & 8 && (t.yAdvance = this.parseShort()), e & 16 && (t.xPlaDevice = void 0, this.parseShort()), e & 32 && (t.yPlaDevice = void 0, this.parseShort()), e & 64 && (t.xAdvDevice = void 0, this.parseShort()), e & 128 && (t.yAdvDevice = void 0, this.parseShort()), t;
-		}, L.prototype.parseValueRecordList = function() {
+		}, R.prototype.parseValueRecordList = function() {
 			let e = this.parseUShort(), t = this.parseUShort(), n = Array(t);
 			for (let r = 0; r < t; r++) n[r] = this.parseValueRecord(e);
 			return n;
-		}, L.prototype.parsePointer = function(e) {
+		}, R.prototype.parsePointer = function(e) {
 			let t = this.parseOffset16();
-			if (t > 0) return new L(this.data, this.offset + t).parseStruct(e);
-		}, L.prototype.parsePointer32 = function(e) {
+			if (t > 0) return new R(this.data, this.offset + t).parseStruct(e);
+		}, R.prototype.parsePointer32 = function(e) {
 			let t = this.parseOffset32();
-			if (t > 0) return new L(this.data, this.offset + t).parseStruct(e);
-		}, L.prototype.parseListOfLists = function(e) {
+			if (t > 0) return new R(this.data, this.offset + t).parseStruct(e);
+		}, R.prototype.parseListOfLists = function(e) {
 			let t = this.parseOffset16List(), n = t.length, r = this.relativeOffset, i = Array(n);
 			for (let r = 0; r < n; r++) {
 				let n = t[r];
@@ -7519,7 +7519,7 @@ var Hd = {
 				} else i[r] = this.parseUShortList();
 			}
 			return this.relativeOffset = r, i;
-		}, L.prototype.parseCoverage = function() {
+		}, R.prototype.parseCoverage = function() {
 			let e = this.offset + this.relativeOffset, t = this.parseUShort(), n = this.parseUShort();
 			if (t === 1) return {
 				format: 1,
@@ -7538,7 +7538,7 @@ var Hd = {
 				};
 			}
 			throw Error("0x" + e.toString(16) + ": Coverage format must be 1 or 2.");
-		}, L.prototype.parseClassDef = function() {
+		}, R.prototype.parseClassDef = function() {
 			let e = this.offset + this.relativeOffset, t = this.parseUShort();
 			return t === 1 ? {
 				format: 1,
@@ -7547,84 +7547,84 @@ var Hd = {
 			} : t === 2 ? {
 				format: 2,
 				ranges: this.parseRecordList({
-					start: L.uShort,
-					end: L.uShort,
-					classId: L.uShort
+					start: R.uShort,
+					end: R.uShort,
+					classId: R.uShort
 				})
 			} : (console.warn(`0x${e.toString(16)}: This font file uses an invalid ClassDef format of ${t}. It might be corrupted and should be reacquired if it doesn't display as intended.`), { format: t });
-		}, L.list = function(e, t) {
+		}, R.list = function(e, t) {
 			return function() {
 				return this.parseList(e, t);
 			};
-		}, L.list32 = function(e, t) {
+		}, R.list32 = function(e, t) {
 			return function() {
 				return this.parseList32(e, t);
 			};
-		}, L.recordList = function(e, t) {
+		}, R.recordList = function(e, t) {
 			return function() {
 				return this.parseRecordList(e, t);
 			};
-		}, L.recordList32 = function(e, t) {
+		}, R.recordList32 = function(e, t) {
 			return function() {
 				return this.parseRecordList32(e, t);
 			};
-		}, L.pointer = function(e) {
+		}, R.pointer = function(e) {
 			return function() {
 				return this.parsePointer(e);
 			};
-		}, L.pointer32 = function(e) {
+		}, R.pointer32 = function(e) {
 			return function() {
 				return this.parsePointer32(e);
 			};
-		}, L.tag = L.prototype.parseTag, L.byte = L.prototype.parseByte, L.uShort = L.offset16 = L.prototype.parseUShort, L.uShortList = L.prototype.parseUShortList, L.uInt24 = L.prototype.parseUInt24, L.uLong = L.offset32 = L.prototype.parseULong, L.uLongList = L.prototype.parseULongList, L.fixed = L.prototype.parseFixed, L.f2Dot14 = L.prototype.parseF2Dot14, L.struct = L.prototype.parseStruct, L.coverage = L.prototype.parseCoverage, L.classDef = L.prototype.parseClassDef;
-		var Je = {
-			reserved: L.uShort,
-			reqFeatureIndex: L.uShort,
-			featureIndexes: L.uShortList
+		}, R.tag = R.prototype.parseTag, R.byte = R.prototype.parseByte, R.uShort = R.offset16 = R.prototype.parseUShort, R.uShortList = R.prototype.parseUShortList, R.uInt24 = R.prototype.parseUInt24, R.uLong = R.offset32 = R.prototype.parseULong, R.uLongList = R.prototype.parseULongList, R.fixed = R.prototype.parseFixed, R.f2Dot14 = R.prototype.parseF2Dot14, R.struct = R.prototype.parseStruct, R.coverage = R.prototype.parseCoverage, R.classDef = R.prototype.parseClassDef;
+		var qe = {
+			reserved: R.uShort,
+			reqFeatureIndex: R.uShort,
+			featureIndexes: R.uShortList
 		};
-		L.prototype.parseScriptList = function() {
-			return this.parsePointer(L.recordList({
-				tag: L.tag,
-				script: L.pointer({
-					defaultLangSys: L.pointer(Je),
-					langSysRecords: L.recordList({
-						tag: L.tag,
-						langSys: L.pointer(Je)
+		R.prototype.parseScriptList = function() {
+			return this.parsePointer(R.recordList({
+				tag: R.tag,
+				script: R.pointer({
+					defaultLangSys: R.pointer(qe),
+					langSysRecords: R.recordList({
+						tag: R.tag,
+						langSys: R.pointer(qe)
 					})
 				})
 			})) || [];
-		}, L.prototype.parseFeatureList = function() {
-			return this.parsePointer(L.recordList({
-				tag: L.tag,
-				feature: L.pointer({
-					featureParams: L.offset16,
-					lookupListIndexes: L.uShortList
+		}, R.prototype.parseFeatureList = function() {
+			return this.parsePointer(R.recordList({
+				tag: R.tag,
+				feature: R.pointer({
+					featureParams: R.offset16,
+					lookupListIndexes: R.uShortList
 				})
 			})) || [];
-		}, L.prototype.parseLookupList = function(e) {
-			return this.parsePointer(L.list(L.pointer(function() {
+		}, R.prototype.parseLookupList = function(e) {
+			return this.parsePointer(R.list(R.pointer(function() {
 				let t = this.parseUShort();
-				j.argument(1 <= t && t <= 9, "GPOS/GSUB lookup type " + t + " unknown.");
+				M.argument(1 <= t && t <= 9, "GPOS/GSUB lookup type " + t + " unknown.");
 				let n = this.parseUShort(), r = n & 16;
 				return {
 					lookupType: t,
 					lookupFlag: n,
-					subtables: this.parseList(L.pointer(e[t])),
+					subtables: this.parseList(R.pointer(e[t])),
 					markFilteringSet: r ? this.parseUShort() : void 0
 				};
 			}))) || [];
-		}, L.prototype.parseFeatureVariationsList = function() {
+		}, R.prototype.parseFeatureVariationsList = function() {
 			return this.parsePointer32(function() {
 				let e = this.parseUShort(), t = this.parseUShort();
-				return j.argument(e === 1 && t < 1, "GPOS/GSUB feature variations table unknown."), this.parseRecordList32({
-					conditionSetOffset: L.offset32,
-					featureTableSubstitutionOffset: L.offset32
+				return M.argument(e === 1 && t < 1, "GPOS/GSUB feature variations table unknown."), this.parseRecordList32({
+					conditionSetOffset: R.offset32,
+					featureTableSubstitutionOffset: R.offset32
 				});
 			}) || [];
-		}, L.prototype.parseVariationStore = function() {
+		}, R.prototype.parseVariationStore = function() {
 			let e = this.relativeOffset, t = this.parseUShort(), n = { itemVariationStore: this.parseItemVariationStore() };
 			return this.relativeOffset = e + t + 2, n;
-		}, L.prototype.parseItemVariationStore = function() {
+		}, R.prototype.parseItemVariationStore = function() {
 			let e = this.relativeOffset, t = {
 				format: this.parseUShort(),
 				variationRegions: [],
@@ -7636,20 +7636,20 @@ var Hd = {
 				this.relativeOffset = e + r, t.itemVariationSubtables.push(this.parseItemVariationSubtable());
 			}
 			return t;
-		}, L.prototype.parseVariationRegionList = function() {
+		}, R.prototype.parseVariationRegionList = function() {
 			let e = this.parseUShort(), t = this.parseUShort();
-			return this.parseRecordList(t, { regionAxes: L.recordList(e, {
-				startCoord: L.f2Dot14,
-				peakCoord: L.f2Dot14,
-				endCoord: L.f2Dot14
+			return this.parseRecordList(t, { regionAxes: R.recordList(e, {
+				startCoord: R.f2Dot14,
+				peakCoord: R.f2Dot14,
+				endCoord: R.f2Dot14
 			}) });
-		}, L.prototype.parseItemVariationSubtable = function() {
+		}, R.prototype.parseItemVariationSubtable = function() {
 			let e = this.parseUShort(), t = this.parseUShort(), n = this.parseUShortList(), r = n.length;
 			return {
 				regionIndexes: n,
 				deltaSets: e && r ? this.parseDeltaSets(e, t, r) : []
 			};
-		}, L.prototype.parseDeltaSetIndexMap = function() {
+		}, R.prototype.parseDeltaSetIndexMap = function() {
 			let e = this.parseByte(), t = this.parseByte(), n = [], r = 0;
 			switch (e) {
 				case 0:
@@ -7664,7 +7664,7 @@ var Hd = {
 				format: e,
 				entryFormat: t
 			};
-			let i = (t & qe.INNER_INDEX_BIT_COUNT_MASK) + 1, a = ((t & qe.MAP_ENTRY_SIZE_MASK) >> 4) + 1;
+			let i = (t & Ke.INNER_INDEX_BIT_COUNT_MASK) + 1, a = ((t & Ke.MAP_ENTRY_SIZE_MASK) >> 4) + 1;
 			for (let e = 0; e < r; e++) {
 				let e;
 				if (a === 1) e = this.parseByte();
@@ -7683,22 +7683,22 @@ var Hd = {
 				entryFormat: t,
 				map: n
 			};
-		}, L.prototype.parseDeltaSets = function(e, t, n) {
-			let r = Array.from({ length: e }, () => []), i = t & qe.LONG_WORDS, a = t & qe.WORD_DELTA_COUNT_MASK;
+		}, R.prototype.parseDeltaSets = function(e, t, n) {
+			let r = Array.from({ length: e }, () => []), i = t & Ke.LONG_WORDS, a = t & Ke.WORD_DELTA_COUNT_MASK;
 			if (a > n) throw Error("wordCount must be less than or equal to regionIndexCount");
 			let o = (i ? this.parseLong : this.parseShort).bind(this), s = (i ? this.parseShort : this.parseChar).bind(this);
 			for (let t = 0; t < e; t++) for (let e = 0; e < n; e++) e < a ? r[t].push(o()) : r[t].push(s());
 			return r;
-		}, L.prototype.parseTupleVariationStoreList = function(e, t, n) {
+		}, R.prototype.parseTupleVariationStoreList = function(e, t, n) {
 			let r = this.parseUShort(), i = this.parseUShort() & 1, a = this.parseOffset32(), o = (i ? this.parseULong : this.parseUShort).bind(this), s = {}, c = o();
 			i || (c *= 2);
 			let l;
 			for (let u = 0; u < r; u++) l = o(), i || (l *= 2), s[u] = l - c ? this.parseTupleVariationStore(a + c, e, t, n, u) : void 0, c = l;
 			return s;
-		}, L.prototype.parseTupleVariationStore = function(e, t, n, r, i) {
+		}, R.prototype.parseTupleVariationStore = function(e, t, n, r, i) {
 			let a = this.relativeOffset;
 			this.relativeOffset = e, n === "cvar" && (this.relativeOffset += 4);
-			let o = this.parseUShort(), s = !!(o & qe.SHARED_POINT_NUMBERS), c = o & qe.COUNT_MASK, l = this.parseOffset16(), u = [], d = [];
+			let o = this.parseUShort(), s = !!(o & Ke.SHARED_POINT_NUMBERS), c = o & Ke.COUNT_MASK, l = this.parseOffset16(), u = [], d = [];
 			for (let e = 0; e < c; e++) {
 				let e = this.parseTupleVariationHeader(t, n);
 				u.push(e);
@@ -7734,8 +7734,8 @@ var Hd = {
 			this.relativeOffset = a;
 			let p = { headers: u };
 			return p.sharedPoints = d, p;
-		}, L.prototype.parseTupleVariationHeader = function(e, t) {
-			let n = this.parseUShort(), r = this.parseUShort(), i = !!(r & qe.EMBEDDED_PEAK_TUPLE), a = !!(r & qe.INTERMEDIATE_REGION), o = !!(r & qe.PRIVATE_POINT_NUMBERS), s = i ? void 0 : r & qe.TUPLE_INDEX_MASK, c = {
+		}, R.prototype.parseTupleVariationHeader = function(e, t) {
+			let n = this.parseUShort(), r = this.parseUShort(), i = !!(r & Ke.EMBEDDED_PEAK_TUPLE), a = !!(r & Ke.INTERMEDIATE_REGION), o = !!(r & Ke.PRIVATE_POINT_NUMBERS), s = i ? void 0 : r & Ke.TUPLE_INDEX_MASK, c = {
 				variationDataSize: n,
 				peakTuple: i ? this.parseTupleRecords(1, e)[0] : void 0,
 				intermediateStartTuple: a ? this.parseTupleRecords(1, e)[0] : void 0,
@@ -7747,44 +7747,44 @@ var Hd = {
 				}
 			};
 			return t === "gvar" && (c.sharedTupleRecordsIndex = s), c;
-		}, L.prototype.parsePackedPointNumbers = function() {
+		}, R.prototype.parsePackedPointNumbers = function() {
 			let e = this.parseByte(), t = [], n = e;
 			if (e >= 128) {
 				let t = this.parseByte();
-				n = (e & qe.POINT_RUN_COUNT_MASK) << 8 | t;
+				n = (e & Ke.POINT_RUN_COUNT_MASK) << 8 | t;
 			}
 			let r = 0;
 			for (; t.length < n;) {
-				let e = this.parseByte(), i = !!(e & qe.POINTS_ARE_WORDS), a = (e & qe.POINT_RUN_COUNT_MASK) + 1;
+				let e = this.parseByte(), i = !!(e & Ke.POINTS_ARE_WORDS), a = (e & Ke.POINT_RUN_COUNT_MASK) + 1;
 				for (let e = 0; e < a && t.length < n; e++) {
 					let e;
 					e = i ? this.parseUShort() : this.parseByte(), r += e, t.push(r);
 				}
 			}
 			return t;
-		}, L.prototype.parsePackedDeltas = function(e) {
+		}, R.prototype.parsePackedDeltas = function(e) {
 			let t = [];
 			for (; t.length < e;) {
-				let n = this.parseByte(), r = !!(n & qe.DELTAS_ARE_ZERO), i = !!(n & qe.DELTAS_ARE_WORDS), a = (n & qe.DELTA_RUN_COUNT_MASK) + 1;
+				let n = this.parseByte(), r = !!(n & Ke.DELTAS_ARE_ZERO), i = !!(n & Ke.DELTAS_ARE_WORDS), a = (n & Ke.DELTA_RUN_COUNT_MASK) + 1;
 				for (let n = 0; n < a && t.length < e; n++) r ? t.push(0) : i ? t.push(this.parseShort()) : t.push(this.parseChar());
 			}
 			return t;
 		};
-		var R = {
-			getByte: Fe,
-			getCard8: Fe,
-			getUShort: Ie,
-			getCard16: Ie,
-			getShort: Le,
-			getUInt24: Re,
-			getULong: ze,
-			getFixed: Ve,
-			getTag: He,
-			getOffset: Ue,
-			getBytes: We,
-			bytesToString: Ge,
-			Parser: L
-		}, Ye = [
+		var z = {
+			getByte: Pe,
+			getCard8: Pe,
+			getUShort: Fe,
+			getCard16: Fe,
+			getShort: Ie,
+			getUInt24: Le,
+			getULong: Re,
+			getFixed: Be,
+			getTag: Ve,
+			getOffset: He,
+			getBytes: Ue,
+			bytesToString: We,
+			Parser: R
+		}, Je = [
 			"copyright",
 			"fontFamily",
 			"fontSubfamily",
@@ -7808,7 +7808,7 @@ var Hd = {
 			"postScriptFindFontName",
 			"wwsFamily",
 			"wwsSubfamily"
-		], Xe = {
+		], Ye = {
 			0: "en",
 			1: "fr",
 			2: "de",
@@ -7928,7 +7928,7 @@ var Hd = {
 			149: "kl",
 			150: "az",
 			151: "nn"
-		}, Ze = {
+		}, Xe = {
 			0: 0,
 			1: 0,
 			2: 0,
@@ -8048,7 +8048,7 @@ var Hd = {
 			149: 0,
 			150: 0,
 			151: 0
-		}, Qe = {
+		}, Ze = {
 			1078: "af",
 			1052: "sq",
 			1156: "gsw",
@@ -8255,17 +8255,17 @@ var Hd = {
 			1144: "ii",
 			1130: "yo"
 		};
-		function $e(e, t, n) {
+		function Qe(e, t, n) {
 			switch (e) {
 				case 0:
 					if (t === 65535) return "und";
 					if (n) return n[t];
 					break;
-				case 1: return Xe[t];
-				case 3: return Qe[t];
+				case 1: return Ye[t];
+				case 3: return Ze[t];
 			}
 		}
-		var et = "utf-16", tt = {
+		var $e = "utf-16", et = {
 			0: "macintosh",
 			1: "x-mac-japanese",
 			2: "x-mac-chinesetrad",
@@ -8295,7 +8295,7 @@ var Hd = {
 			29: "x-mac-ce",
 			30: "x-mac-vietnamese",
 			31: "x-mac-extarabic"
-		}, nt = {
+		}, tt = {
 			15: "x-mac-icelandic",
 			17: "x-mac-turkish",
 			18: "x-mac-croatian",
@@ -8312,31 +8312,31 @@ var Hd = {
 			143: "x-mac-inuit",
 			146: "x-mac-gaelic"
 		};
-		function rt(e, t, n) {
+		function nt(e, t, n) {
 			switch (e) {
-				case 0: return et;
-				case 1: return nt[n] || tt[t];
+				case 0: return $e;
+				case 1: return tt[n] || et[t];
 				case 3:
-					if (t === 1 || t === 10) return et;
+					if (t === 1 || t === 10) return $e;
 					break;
 			}
 		}
-		var it = {
+		var rt = {
 			0: "unicode",
 			1: "macintosh",
 			2: "reserved",
 			3: "windows"
 		};
-		function at(e) {
-			return it[e];
+		function it(e) {
+			return rt[e];
 		}
-		function ot(e, t, n) {
-			let r = {}, i = new R.Parser(e, t), a = i.parseUShort(), o = i.parseUShort(), s = i.offset + i.parseUShort();
+		function at(e, t, n) {
+			let r = {}, i = new z.Parser(e, t), a = i.parseUShort(), o = i.parseUShort(), s = i.offset + i.parseUShort();
 			for (let t = 0; t < o; t++) {
-				let t = i.parseUShort(), a = i.parseUShort(), o = i.parseUShort(), c = i.parseUShort(), l = Ye[c] || c, u = i.parseUShort(), d = i.parseUShort(), f = $e(t, o, n), p = rt(t, a, o), m = at(t);
+				let t = i.parseUShort(), a = i.parseUShort(), o = i.parseUShort(), c = i.parseUShort(), l = Je[c] || c, u = i.parseUShort(), d = i.parseUShort(), f = Qe(t, o, n), p = nt(t, a, o), m = it(t);
 				if (p !== void 0 && f !== void 0 && m !== void 0) {
 					let t;
-					if (t = p === et ? _e.UTF16(e, s + d, u) : _e.MACSTRING(e, s + d, u, p), t) {
+					if (t = p === $e ? ge.UTF16(e, s + d, u) : ge.MACSTRING(e, s + d, u, p), t) {
 						let e = r[m];
 						e === void 0 && (e = r[m] = {});
 						let n = e[l];
@@ -8346,13 +8346,13 @@ var Hd = {
 			}
 			return a === 1 && i.parseUShort(), r;
 		}
-		function st(e) {
+		function ot(e) {
 			let t = {};
 			for (let n in e) t[e[n]] = parseInt(n);
 			return t;
 		}
-		function ct(e, t, n, r, i, a) {
-			return new I.Record("NameRecord", [
+		function st(e, t, n, r, i, a) {
+			return new L.Record("NameRecord", [
 				{
 					name: "platformID",
 					type: "USHORT",
@@ -8385,7 +8385,7 @@ var Hd = {
 				}
 			]);
 		}
-		function lt(e, t) {
+		function ct(e, t) {
 			let n = e.length, r = t.length - n + 1;
 			loop: for (let i = 0; i < r; i++) for (; i < r; i++) {
 				for (let r = 0; r < n; r++) if (t[i + r] !== e[r]) continue loop;
@@ -8393,8 +8393,8 @@ var Hd = {
 			}
 			return -1;
 		}
-		function ut(e, t) {
-			let n = lt(e, t);
+		function lt(e, t) {
+			let n = ct(e, t);
 			if (n < 0) {
 				n = t.length;
 				let r = 0, i = e.length;
@@ -8402,10 +8402,10 @@ var Hd = {
 			}
 			return n;
 		}
-		function dt(e, t) {
-			let n = st(it), r = st(Xe), i = st(Qe), a = [], o = [];
+		function ut(e, t) {
+			let n = ot(rt), r = ot(Ye), i = ot(Ze), a = [], o = [];
 			for (let s in e) {
-				let c, l = [], u = {}, d = st(Ye), f = n[s];
+				let c, l = [], u = {}, d = ot(Je), f = n[s];
 				for (let t in e[s]) {
 					let n = d[t];
 					if (n === void 0 && (n = t), c = parseInt(n), isNaN(c)) throw Error("Name table entry \"" + t + "\" does not exist, see nameTableNames for complete list.");
@@ -8417,17 +8417,17 @@ var Hd = {
 					for (let e in n) {
 						let s = n[e];
 						if (f === 1 || f === 0) {
-							let n = r[e], i = Ze[n], l = rt(f, i, n), u = M.MACSTRING(s, l);
-							if (f === 0 && (n = t.indexOf(e), n < 0 && (n = t.length, t.push(e)), i = 4, u = M.UTF16(s)), u !== void 0) {
-								let e = ut(u, o);
-								a.push(ct(f, i, n, c, u.length, e));
+							let n = r[e], i = Xe[n], l = nt(f, i, n), u = N.MACSTRING(s, l);
+							if (f === 0 && (n = t.indexOf(e), n < 0 && (n = t.length, t.push(e)), i = 4, u = N.UTF16(s)), u !== void 0) {
+								let e = lt(u, o);
+								a.push(st(f, i, n, c, u.length, e));
 							}
 						}
 						if (f === 3) {
 							let t = i[e];
 							if (t !== void 0) {
-								let e = M.UTF16(s), n = ut(e, o);
-								a.push(ct(3, 1, t, c, e.length, n));
+								let e = N.UTF16(s), n = lt(e, o);
+								a.push(st(3, 1, t, c, e.length, n));
 							}
 						}
 					}
@@ -8436,7 +8436,7 @@ var Hd = {
 			a.sort(function(e, t) {
 				return e.platformID - t.platformID || e.encodingID - t.encodingID || e.languageID - t.languageID || e.nameID - t.nameID;
 			});
-			let s = new I.Table("name", [
+			let s = new L.Table("name", [
 				{
 					name: "format",
 					type: "USHORT",
@@ -8464,25 +8464,25 @@ var Hd = {
 				value: o
 			}), s;
 		}
-		function ft(e, t, n = []) {
-			if (t < 256 && t in Ye) {
+		function dt(e, t, n = []) {
+			if (t < 256 && t in Je) {
 				if (n.length && !n.includes(parseInt(t))) return;
-				t = Ye[t];
+				t = Je[t];
 			}
 			for (let n in e) for (let r in e[n]) if (r === t || parseInt(r) === t) return e[n][r];
 		}
-		var pt = {
-			parse: ot,
-			make: dt,
-			getNameByID: ft
+		var ft = {
+			parse: at,
+			make: ut,
+			getNameByID: dt
 		};
-		function mt(e, t, n, r) {
+		function pt(e, t, n, r) {
 			e.length = t.parseUShort(), e.language = t.parseUShort() - 1;
-			let i = t.parseByteList(e.length), a = Object.assign({}, i), o = ve[rt(n, r, e.language)];
+			let i = t.parseByteList(e.length), a = Object.assign({}, i), o = _e[nt(n, r, e.language)];
 			for (let e = 0; e < o.length; e++) a[o.charCodeAt(e)] = i[128 + e];
 			e.glyphIndexMap = a;
 		}
-		function ht(e, t, n) {
+		function mt(e, t, n) {
 			t.parseUShort(), e.length = t.parseULong(), e.language = t.parseULong();
 			let r;
 			e.groupCount = r = t.parseULong(), e.glyphIndexMap = {};
@@ -8491,17 +8491,17 @@ var Hd = {
 				for (let t = r; t <= i; t += 1) e.glyphIndexMap[t] = a, n === 12 && a++;
 			}
 		}
-		function gt(e, t, n, r, i) {
+		function ht(e, t, n, r, i) {
 			e.length = t.parseUShort(), e.language = t.parseUShort();
 			let a;
 			e.segCount = a = t.parseUShort() >> 1, t.skip("uShort", 3), e.glyphIndexMap = {};
-			let o = new R.Parser(n, r + i + 14), s = new R.Parser(n, r + i + 16 + a * 2), c = new R.Parser(n, r + i + 16 + a * 4), l = new R.Parser(n, r + i + 16 + a * 6), u = r + i + 16 + a * 8;
+			let o = new z.Parser(n, r + i + 14), s = new z.Parser(n, r + i + 16 + a * 2), c = new z.Parser(n, r + i + 16 + a * 4), l = new z.Parser(n, r + i + 16 + a * 6), u = r + i + 16 + a * 8;
 			for (let t = 0; t < a - 1; t += 1) {
 				let t, r = o.parseUShort(), i = s.parseUShort(), a = c.parseShort(), d = l.parseUShort();
-				for (let o = i; o <= r; o += 1) d === 0 ? t = o + a & 65535 : (u = l.offset + l.relativeOffset - 2, u += d, u += (o - i) * 2, t = R.getUShort(n, u), t !== 0 && (t = t + a & 65535)), e.glyphIndexMap[o] = t;
+				for (let o = i; o <= r; o += 1) d === 0 ? t = o + a & 65535 : (u = l.offset + l.relativeOffset - 2, u += d, u += (o - i) * 2, t = z.getUShort(n, u), t !== 0 && (t = t + a & 65535)), e.glyphIndexMap[o] = t;
 			}
 		}
-		function _t(e, t) {
+		function gt(e, t) {
 			let n = {};
 			t.skip("uLong");
 			let r = t.parseULong();
@@ -8523,9 +8523,9 @@ var Hd = {
 			}
 			e.varSelectorList = n;
 		}
-		function vt(e, t) {
+		function _t(e, t) {
 			let n = {};
-			n.version = R.getUShort(e, t), j.argument(n.version === 0, "cmap table version should be 0."), n.numTables = R.getUShort(e, t + 2);
+			n.version = z.getUShort(e, t), M.argument(n.version === 0, "cmap table version should be 0."), n.numTables = z.getUShort(e, t + 2);
 			let r = null, i = -1, a = -1, o = null, s = null, c = [
 				0,
 				1,
@@ -8538,22 +8538,22 @@ var Hd = {
 				1,
 				10
 			];
-			for (let u = n.numTables - 1; u >= 0; --u) if (o = R.getUShort(e, t + 4 + u * 8), s = R.getUShort(e, t + 4 + u * 8 + 2), o === 3 && l.includes(s) || o === 0 && c.includes(s) || o === 1 && s === 0) {
+			for (let u = n.numTables - 1; u >= 0; --u) if (o = z.getUShort(e, t + 4 + u * 8), s = z.getUShort(e, t + 4 + u * 8 + 2), o === 3 && l.includes(s) || o === 0 && c.includes(s) || o === 1 && s === 0) {
 				if (a > 0) continue;
-				if (a = R.getULong(e, t + 4 + u * 8 + 4), r) break;
+				if (a = z.getULong(e, t + 4 + u * 8 + 4), r) break;
 			} else if (o === 0 && s === 5) {
-				if (i = R.getULong(e, t + 4 + u * 8 + 4), r = new R.Parser(e, t + i), r.parseUShort() !== 14) i = -1, r = null;
+				if (i = z.getULong(e, t + 4 + u * 8 + 4), r = new z.Parser(e, t + i), r.parseUShort() !== 14) i = -1, r = null;
 				else if (a > 0) break;
 			}
 			if (a === -1) throw Error("No valid cmap sub-tables found.");
-			let u = new R.Parser(e, t + a);
-			if (n.format = u.parseUShort(), n.format === 0) mt(n, u, o, s);
-			else if (n.format === 12 || n.format === 13) ht(n, u, n.format);
-			else if (n.format === 4) gt(n, u, e, t, a);
+			let u = new z.Parser(e, t + a);
+			if (n.format = u.parseUShort(), n.format === 0) pt(n, u, o, s);
+			else if (n.format === 12 || n.format === 13) mt(n, u, n.format);
+			else if (n.format === 4) ht(n, u, e, t, a);
 			else throw Error("Only format 0 (platformId 1, encodingId 0), 4, 12 and 14 cmap tables are supported (found format " + n.format + ", platformId " + o + ", encodingId " + s + ").");
-			return r && _t(n, r), n;
+			return r && gt(n, r), n;
 		}
-		function yt(e, t, n) {
+		function vt(e, t, n) {
 			e.segments.push({
 				end: t,
 				start: t,
@@ -8562,7 +8562,7 @@ var Hd = {
 				glyphIndex: n
 			});
 		}
-		function bt(e) {
+		function yt(e) {
 			e.segments.push({
 				end: 65535,
 				start: 65535,
@@ -8570,7 +8570,7 @@ var Hd = {
 				offset: 0
 			});
 		}
-		function xt(e) {
+		function bt(e) {
 			if (e.length === 0) return e;
 			let t = [e[0]];
 			for (let n = 1; n < e.length; n++) {
@@ -8579,7 +8579,7 @@ var Hd = {
 			}
 			return t;
 		}
-		function St(e) {
+		function xt(e) {
 			let t = !0, n;
 			for (n = e.length - 1; n > 0; --n) if (e.get(n).unicode > 65535) {
 				t = !1;
@@ -8653,14 +8653,14 @@ var Hd = {
 				type: "USHORT",
 				value: 0
 			});
-			let i = new I.Table("cmap", r);
+			let i = new L.Table("cmap", r);
 			for (i.segments = [], n = 0; n < e.length; n += 1) {
 				let t = e.get(n);
-				for (let e = 0; e < t.unicodes.length; e += 1) yt(i, t.unicodes[e], n);
+				for (let e = 0; e < t.unicodes.length; e += 1) vt(i, t.unicodes[e], n);
 			}
 			i.segments.sort(function(e, t) {
 				return e.start - t.start;
-			}), i.segments = xt(i.segments), bt(i);
+			}), i.segments = bt(i.segments), yt(i);
 			let a = i.segments.length, o = 0, s = [], c = [], l = [], u = [], d = [], f = [];
 			for (n = 0; n < a; n += 1) {
 				let e = i.segments[n];
@@ -8736,14 +8736,14 @@ var Hd = {
 			}
 			return i;
 		}
-		var Ct = {
-			parse: vt,
-			make: St
-		}, wt = /* @__PURE__ */ ".notdef,space,exclam,quotedbl,numbersign,dollar,percent,ampersand,quoteright,parenleft,parenright,asterisk,plus,comma,hyphen,period,slash,zero,one,two,three,four,five,six,seven,eight,nine,colon,semicolon,less,equal,greater,question,at,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,bracketleft,backslash,bracketright,asciicircum,underscore,quoteleft,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,braceleft,bar,braceright,asciitilde,exclamdown,cent,sterling,fraction,yen,florin,section,currency,quotesingle,quotedblleft,guillemotleft,guilsinglleft,guilsinglright,fi,fl,endash,dagger,daggerdbl,periodcentered,paragraph,bullet,quotesinglbase,quotedblbase,quotedblright,guillemotright,ellipsis,perthousand,questiondown,grave,acute,circumflex,tilde,macron,breve,dotaccent,dieresis,ring,cedilla,hungarumlaut,ogonek,caron,emdash,AE,ordfeminine,Lslash,Oslash,OE,ordmasculine,ae,dotlessi,lslash,oslash,oe,germandbls,onesuperior,logicalnot,mu,trademark,Eth,onehalf,plusminus,Thorn,onequarter,divide,brokenbar,degree,thorn,threequarters,twosuperior,registered,minus,eth,multiply,threesuperior,copyright,Aacute,Acircumflex,Adieresis,Agrave,Aring,Atilde,Ccedilla,Eacute,Ecircumflex,Edieresis,Egrave,Iacute,Icircumflex,Idieresis,Igrave,Ntilde,Oacute,Ocircumflex,Odieresis,Ograve,Otilde,Scaron,Uacute,Ucircumflex,Udieresis,Ugrave,Yacute,Ydieresis,Zcaron,aacute,acircumflex,adieresis,agrave,aring,atilde,ccedilla,eacute,ecircumflex,edieresis,egrave,iacute,icircumflex,idieresis,igrave,ntilde,oacute,ocircumflex,odieresis,ograve,otilde,scaron,uacute,ucircumflex,udieresis,ugrave,yacute,ydieresis,zcaron,exclamsmall,Hungarumlautsmall,dollaroldstyle,dollarsuperior,ampersandsmall,Acutesmall,parenleftsuperior,parenrightsuperior,266 ff,onedotenleader,zerooldstyle,oneoldstyle,twooldstyle,threeoldstyle,fouroldstyle,fiveoldstyle,sixoldstyle,sevenoldstyle,eightoldstyle,nineoldstyle,commasuperior,threequartersemdash,periodsuperior,questionsmall,asuperior,bsuperior,centsuperior,dsuperior,esuperior,isuperior,lsuperior,msuperior,nsuperior,osuperior,rsuperior,ssuperior,tsuperior,ff,ffi,ffl,parenleftinferior,parenrightinferior,Circumflexsmall,hyphensuperior,Gravesmall,Asmall,Bsmall,Csmall,Dsmall,Esmall,Fsmall,Gsmall,Hsmall,Ismall,Jsmall,Ksmall,Lsmall,Msmall,Nsmall,Osmall,Psmall,Qsmall,Rsmall,Ssmall,Tsmall,Usmall,Vsmall,Wsmall,Xsmall,Ysmall,Zsmall,colonmonetary,onefitted,rupiah,Tildesmall,exclamdownsmall,centoldstyle,Lslashsmall,Scaronsmall,Zcaronsmall,Dieresissmall,Brevesmall,Caronsmall,Dotaccentsmall,Macronsmall,figuredash,hypheninferior,Ogoneksmall,Ringsmall,Cedillasmall,questiondownsmall,oneeighth,threeeighths,fiveeighths,seveneighths,onethird,twothirds,zerosuperior,foursuperior,fivesuperior,sixsuperior,sevensuperior,eightsuperior,ninesuperior,zeroinferior,oneinferior,twoinferior,threeinferior,fourinferior,fiveinferior,sixinferior,seveninferior,eightinferior,nineinferior,centinferior,dollarinferior,periodinferior,commainferior,Agravesmall,Aacutesmall,Acircumflexsmall,Atildesmall,Adieresissmall,Aringsmall,AEsmall,Ccedillasmall,Egravesmall,Eacutesmall,Ecircumflexsmall,Edieresissmall,Igravesmall,Iacutesmall,Icircumflexsmall,Idieresissmall,Ethsmall,Ntildesmall,Ogravesmall,Oacutesmall,Ocircumflexsmall,Otildesmall,Odieresissmall,OEsmall,Oslashsmall,Ugravesmall,Uacutesmall,Ucircumflexsmall,Udieresissmall,Yacutesmall,Thornsmall,Ydieresissmall,001.000,001.001,001.002,001.003,Black,Bold,Book,Light,Medium,Regular,Roman,Semibold".split(","), Tt = /* @__PURE__ */ ".notdef,space,exclam,quotedbl,numbersign,dollar,percent,ampersand,quoteright,parenleft,parenright,asterisk,plus,comma,hyphen,period,slash,zero,one,two,three,four,five,six,seven,eight,nine,colon,semicolon,less,equal,greater,question,at,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,bracketleft,backslash,bracketright,asciicircum,underscore,quoteleft,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,braceleft,bar,braceright,asciitilde,exclamdown,cent,sterling,fraction,yen,florin,section,currency,quotesingle,quotedblleft,guillemotleft,guilsinglleft,guilsinglright,fi,fl,endash,dagger,daggerdbl,periodcentered,paragraph,bullet,quotesinglbase,quotedblbase,quotedblright,guillemotright,ellipsis,perthousand,questiondown,grave,acute,circumflex,tilde,macron,breve,dotaccent,dieresis,ring,cedilla,hungarumlaut,ogonek,caron,emdash,AE,ordfeminine,Lslash,Oslash,OE,ordmasculine,ae,dotlessi,lslash,oslash,oe,germandbls,onesuperior,logicalnot,mu,trademark,Eth,onehalf,plusminus,Thorn,onequarter,divide,brokenbar,degree,thorn,threequarters,twosuperior,registered,minus,eth,multiply,threesuperior,copyright,Aacute,Acircumflex,Adieresis,Agrave,Aring,Atilde,Ccedilla,Eacute,Ecircumflex,Edieresis,Egrave,Iacute,Icircumflex,Idieresis,Igrave,Ntilde,Oacute,Ocircumflex,Odieresis,Ograve,Otilde,Scaron,Uacute,Ucircumflex,Udieresis,Ugrave,Yacute,Ydieresis,Zcaron,aacute,acircumflex,adieresis,agrave,aring,atilde,ccedilla,eacute,ecircumflex,edieresis,egrave,iacute,icircumflex,idieresis,igrave,ntilde,oacute,ocircumflex,odieresis,ograve,otilde,scaron,uacute,ucircumflex,udieresis,ugrave,yacute,ydieresis,zcaron".split(","), Et = /* @__PURE__ */ ".notdef,space,exclamsmall,Hungarumlautsmall,dollaroldstyle,dollarsuperior,ampersandsmall,Acutesmall,parenleftsuperior,parenrightsuperior,twodotenleader,onedotenleader,comma,hyphen,period,fraction,zerooldstyle,oneoldstyle,twooldstyle,threeoldstyle,fouroldstyle,fiveoldstyle,sixoldstyle,sevenoldstyle,eightoldstyle,nineoldstyle,colon,semicolon,commasuperior,threequartersemdash,periodsuperior,questionsmall,asuperior,bsuperior,centsuperior,dsuperior,esuperior,isuperior,lsuperior,msuperior,nsuperior,osuperior,rsuperior,ssuperior,tsuperior,ff,fi,fl,ffi,ffl,parenleftinferior,parenrightinferior,Circumflexsmall,hyphensuperior,Gravesmall,Asmall,Bsmall,Csmall,Dsmall,Esmall,Fsmall,Gsmall,Hsmall,Ismall,Jsmall,Ksmall,Lsmall,Msmall,Nsmall,Osmall,Psmall,Qsmall,Rsmall,Ssmall,Tsmall,Usmall,Vsmall,Wsmall,Xsmall,Ysmall,Zsmall,colonmonetary,onefitted,rupiah,Tildesmall,exclamdownsmall,centoldstyle,Lslashsmall,Scaronsmall,Zcaronsmall,Dieresissmall,Brevesmall,Caronsmall,Dotaccentsmall,Macronsmall,figuredash,hypheninferior,Ogoneksmall,Ringsmall,Cedillasmall,onequarter,onehalf,threequarters,questiondownsmall,oneeighth,threeeighths,fiveeighths,seveneighths,onethird,twothirds,zerosuperior,onesuperior,twosuperior,threesuperior,foursuperior,fivesuperior,sixsuperior,sevensuperior,eightsuperior,ninesuperior,zeroinferior,oneinferior,twoinferior,threeinferior,fourinferior,fiveinferior,sixinferior,seveninferior,eightinferior,nineinferior,centinferior,dollarinferior,periodinferior,commainferior,Agravesmall,Aacutesmall,Acircumflexsmall,Atildesmall,Adieresissmall,Aringsmall,AEsmall,Ccedillasmall,Egravesmall,Eacutesmall,Ecircumflexsmall,Edieresissmall,Igravesmall,Iacutesmall,Icircumflexsmall,Idieresissmall,Ethsmall,Ntildesmall,Ogravesmall,Oacutesmall,Ocircumflexsmall,Otildesmall,Odieresissmall,OEsmall,Oslashsmall,Ugravesmall,Uacutesmall,Ucircumflexsmall,Udieresissmall,Yacutesmall,Thornsmall,Ydieresissmall".split(","), Dt = /* @__PURE__ */ ".notdef,space,dollaroldstyle,dollarsuperior,parenleftsuperior,parenrightsuperior,twodotenleader,onedotenleader,comma,hyphen,period,fraction,zerooldstyle,oneoldstyle,twooldstyle,threeoldstyle,fouroldstyle,fiveoldstyle,sixoldstyle,sevenoldstyle,eightoldstyle,nineoldstyle,colon,semicolon,commasuperior,threequartersemdash,periodsuperior,asuperior,bsuperior,centsuperior,dsuperior,esuperior,isuperior,lsuperior,msuperior,nsuperior,osuperior,rsuperior,ssuperior,tsuperior,ff,fi,fl,ffi,ffl,parenleftinferior,parenrightinferior,hyphensuperior,colonmonetary,onefitted,rupiah,centoldstyle,figuredash,hypheninferior,onequarter,onehalf,threequarters,oneeighth,threeeighths,fiveeighths,seveneighths,onethird,twothirds,zerosuperior,onesuperior,twosuperior,threesuperior,foursuperior,fivesuperior,sixsuperior,sevensuperior,eightsuperior,ninesuperior,zeroinferior,oneinferior,twoinferior,threeinferior,fourinferior,fiveinferior,sixinferior,seveninferior,eightinferior,nineinferior,centinferior,dollarinferior,periodinferior,commainferior".split(","), Ot = /* @__PURE__ */ "................................space.exclam.quotedbl.numbersign.dollar.percent.ampersand.quoteright.parenleft.parenright.asterisk.plus.comma.hyphen.period.slash.zero.one.two.three.four.five.six.seven.eight.nine.colon.semicolon.less.equal.greater.question.at.A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S.T.U.V.W.X.Y.Z.bracketleft.backslash.bracketright.asciicircum.underscore.quoteleft.a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.u.v.w.x.y.z.braceleft.bar.braceright.asciitilde...................................exclamdown.cent.sterling.fraction.yen.florin.section.currency.quotesingle.quotedblleft.guillemotleft.guilsinglleft.guilsinglright.fi.fl..endash.dagger.daggerdbl.periodcentered..paragraph.bullet.quotesinglbase.quotedblbase.quotedblright.guillemotright.ellipsis.perthousand..questiondown..grave.acute.circumflex.tilde.macron.breve.dotaccent.dieresis..ring.cedilla..hungarumlaut.ogonek.caron.emdash.................AE..ordfeminine.....Lslash.Oslash.OE.ordmasculine......ae....dotlessi...lslash.oslash.oe.germandbls".split("."), kt = /* @__PURE__ */ "................................space.exclamsmall.Hungarumlautsmall..dollaroldstyle.dollarsuperior.ampersandsmall.Acutesmall.parenleftsuperior.parenrightsuperior.twodotenleader.onedotenleader.comma.hyphen.period.fraction.zerooldstyle.oneoldstyle.twooldstyle.threeoldstyle.fouroldstyle.fiveoldstyle.sixoldstyle.sevenoldstyle.eightoldstyle.nineoldstyle.colon.semicolon.commasuperior.threequartersemdash.periodsuperior.questionsmall..asuperior.bsuperior.centsuperior.dsuperior.esuperior...isuperior...lsuperior.msuperior.nsuperior.osuperior...rsuperior.ssuperior.tsuperior..ff.fi.fl.ffi.ffl.parenleftinferior..parenrightinferior.Circumflexsmall.hyphensuperior.Gravesmall.Asmall.Bsmall.Csmall.Dsmall.Esmall.Fsmall.Gsmall.Hsmall.Ismall.Jsmall.Ksmall.Lsmall.Msmall.Nsmall.Osmall.Psmall.Qsmall.Rsmall.Ssmall.Tsmall.Usmall.Vsmall.Wsmall.Xsmall.Ysmall.Zsmall.colonmonetary.onefitted.rupiah.Tildesmall...................................exclamdownsmall.centoldstyle.Lslashsmall...Scaronsmall.Zcaronsmall.Dieresissmall.Brevesmall.Caronsmall..Dotaccentsmall...Macronsmall...figuredash.hypheninferior...Ogoneksmall.Ringsmall.Cedillasmall....onequarter.onehalf.threequarters.questiondownsmall.oneeighth.threeeighths.fiveeighths.seveneighths.onethird.twothirds...zerosuperior.onesuperior.twosuperior.threesuperior.foursuperior.fivesuperior.sixsuperior.sevensuperior.eightsuperior.ninesuperior.zeroinferior.oneinferior.twoinferior.threeinferior.fourinferior.fiveinferior.sixinferior.seveninferior.eightinferior.nineinferior.centinferior.dollarinferior.periodinferior.commainferior.Agravesmall.Aacutesmall.Acircumflexsmall.Atildesmall.Adieresissmall.Aringsmall.AEsmall.Ccedillasmall.Egravesmall.Eacutesmall.Ecircumflexsmall.Edieresissmall.Igravesmall.Iacutesmall.Icircumflexsmall.Idieresissmall.Ethsmall.Ntildesmall.Ogravesmall.Oacutesmall.Ocircumflexsmall.Otildesmall.Odieresissmall.OEsmall.Oslashsmall.Ugravesmall.Uacutesmall.Ucircumflexsmall.Udieresissmall.Yacutesmall.Thornsmall.Ydieresissmall".split("."), At = /* @__PURE__ */ ".notdef,.null,nonmarkingreturn,space,exclam,quotedbl,numbersign,dollar,percent,ampersand,quotesingle,parenleft,parenright,asterisk,plus,comma,hyphen,period,slash,zero,one,two,three,four,five,six,seven,eight,nine,colon,semicolon,less,equal,greater,question,at,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,bracketleft,backslash,bracketright,asciicircum,underscore,grave,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,braceleft,bar,braceright,asciitilde,Adieresis,Aring,Ccedilla,Eacute,Ntilde,Odieresis,Udieresis,aacute,agrave,acircumflex,adieresis,atilde,aring,ccedilla,eacute,egrave,ecircumflex,edieresis,iacute,igrave,icircumflex,idieresis,ntilde,oacute,ograve,ocircumflex,odieresis,otilde,uacute,ugrave,ucircumflex,udieresis,dagger,degree,cent,sterling,section,bullet,paragraph,germandbls,registered,copyright,trademark,acute,dieresis,notequal,AE,Oslash,infinity,plusminus,lessequal,greaterequal,yen,mu,partialdiff,summation,product,pi,integral,ordfeminine,ordmasculine,Omega,ae,oslash,questiondown,exclamdown,logicalnot,radical,florin,approxequal,Delta,guillemotleft,guillemotright,ellipsis,nonbreakingspace,Agrave,Atilde,Otilde,OE,oe,endash,emdash,quotedblleft,quotedblright,quoteleft,quoteright,divide,lozenge,ydieresis,Ydieresis,fraction,currency,guilsinglleft,guilsinglright,fi,fl,daggerdbl,periodcentered,quotesinglbase,quotedblbase,perthousand,Acircumflex,Ecircumflex,Aacute,Edieresis,Egrave,Iacute,Icircumflex,Idieresis,Igrave,Oacute,Ocircumflex,apple,Ograve,Uacute,Ucircumflex,Ugrave,dotlessi,circumflex,tilde,macron,breve,dotaccent,ring,cedilla,hungarumlaut,ogonek,caron,Lslash,lslash,Scaron,scaron,Zcaron,zcaron,brokenbar,Eth,eth,Yacute,yacute,Thorn,thorn,minus,multiply,onesuperior,twosuperior,threesuperior,onehalf,onequarter,threequarters,franc,Gbreve,gbreve,Idotaccent,Scedilla,scedilla,Cacute,cacute,Ccaron,ccaron,dcroat".split(",");
-		function jt(e) {
+		var St = {
+			parse: _t,
+			make: xt
+		}, Ct = /* @__PURE__ */ ".notdef,space,exclam,quotedbl,numbersign,dollar,percent,ampersand,quoteright,parenleft,parenright,asterisk,plus,comma,hyphen,period,slash,zero,one,two,three,four,five,six,seven,eight,nine,colon,semicolon,less,equal,greater,question,at,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,bracketleft,backslash,bracketright,asciicircum,underscore,quoteleft,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,braceleft,bar,braceright,asciitilde,exclamdown,cent,sterling,fraction,yen,florin,section,currency,quotesingle,quotedblleft,guillemotleft,guilsinglleft,guilsinglright,fi,fl,endash,dagger,daggerdbl,periodcentered,paragraph,bullet,quotesinglbase,quotedblbase,quotedblright,guillemotright,ellipsis,perthousand,questiondown,grave,acute,circumflex,tilde,macron,breve,dotaccent,dieresis,ring,cedilla,hungarumlaut,ogonek,caron,emdash,AE,ordfeminine,Lslash,Oslash,OE,ordmasculine,ae,dotlessi,lslash,oslash,oe,germandbls,onesuperior,logicalnot,mu,trademark,Eth,onehalf,plusminus,Thorn,onequarter,divide,brokenbar,degree,thorn,threequarters,twosuperior,registered,minus,eth,multiply,threesuperior,copyright,Aacute,Acircumflex,Adieresis,Agrave,Aring,Atilde,Ccedilla,Eacute,Ecircumflex,Edieresis,Egrave,Iacute,Icircumflex,Idieresis,Igrave,Ntilde,Oacute,Ocircumflex,Odieresis,Ograve,Otilde,Scaron,Uacute,Ucircumflex,Udieresis,Ugrave,Yacute,Ydieresis,Zcaron,aacute,acircumflex,adieresis,agrave,aring,atilde,ccedilla,eacute,ecircumflex,edieresis,egrave,iacute,icircumflex,idieresis,igrave,ntilde,oacute,ocircumflex,odieresis,ograve,otilde,scaron,uacute,ucircumflex,udieresis,ugrave,yacute,ydieresis,zcaron,exclamsmall,Hungarumlautsmall,dollaroldstyle,dollarsuperior,ampersandsmall,Acutesmall,parenleftsuperior,parenrightsuperior,266 ff,onedotenleader,zerooldstyle,oneoldstyle,twooldstyle,threeoldstyle,fouroldstyle,fiveoldstyle,sixoldstyle,sevenoldstyle,eightoldstyle,nineoldstyle,commasuperior,threequartersemdash,periodsuperior,questionsmall,asuperior,bsuperior,centsuperior,dsuperior,esuperior,isuperior,lsuperior,msuperior,nsuperior,osuperior,rsuperior,ssuperior,tsuperior,ff,ffi,ffl,parenleftinferior,parenrightinferior,Circumflexsmall,hyphensuperior,Gravesmall,Asmall,Bsmall,Csmall,Dsmall,Esmall,Fsmall,Gsmall,Hsmall,Ismall,Jsmall,Ksmall,Lsmall,Msmall,Nsmall,Osmall,Psmall,Qsmall,Rsmall,Ssmall,Tsmall,Usmall,Vsmall,Wsmall,Xsmall,Ysmall,Zsmall,colonmonetary,onefitted,rupiah,Tildesmall,exclamdownsmall,centoldstyle,Lslashsmall,Scaronsmall,Zcaronsmall,Dieresissmall,Brevesmall,Caronsmall,Dotaccentsmall,Macronsmall,figuredash,hypheninferior,Ogoneksmall,Ringsmall,Cedillasmall,questiondownsmall,oneeighth,threeeighths,fiveeighths,seveneighths,onethird,twothirds,zerosuperior,foursuperior,fivesuperior,sixsuperior,sevensuperior,eightsuperior,ninesuperior,zeroinferior,oneinferior,twoinferior,threeinferior,fourinferior,fiveinferior,sixinferior,seveninferior,eightinferior,nineinferior,centinferior,dollarinferior,periodinferior,commainferior,Agravesmall,Aacutesmall,Acircumflexsmall,Atildesmall,Adieresissmall,Aringsmall,AEsmall,Ccedillasmall,Egravesmall,Eacutesmall,Ecircumflexsmall,Edieresissmall,Igravesmall,Iacutesmall,Icircumflexsmall,Idieresissmall,Ethsmall,Ntildesmall,Ogravesmall,Oacutesmall,Ocircumflexsmall,Otildesmall,Odieresissmall,OEsmall,Oslashsmall,Ugravesmall,Uacutesmall,Ucircumflexsmall,Udieresissmall,Yacutesmall,Thornsmall,Ydieresissmall,001.000,001.001,001.002,001.003,Black,Bold,Book,Light,Medium,Regular,Roman,Semibold".split(","), wt = /* @__PURE__ */ ".notdef,space,exclam,quotedbl,numbersign,dollar,percent,ampersand,quoteright,parenleft,parenright,asterisk,plus,comma,hyphen,period,slash,zero,one,two,three,four,five,six,seven,eight,nine,colon,semicolon,less,equal,greater,question,at,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,bracketleft,backslash,bracketright,asciicircum,underscore,quoteleft,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,braceleft,bar,braceright,asciitilde,exclamdown,cent,sterling,fraction,yen,florin,section,currency,quotesingle,quotedblleft,guillemotleft,guilsinglleft,guilsinglright,fi,fl,endash,dagger,daggerdbl,periodcentered,paragraph,bullet,quotesinglbase,quotedblbase,quotedblright,guillemotright,ellipsis,perthousand,questiondown,grave,acute,circumflex,tilde,macron,breve,dotaccent,dieresis,ring,cedilla,hungarumlaut,ogonek,caron,emdash,AE,ordfeminine,Lslash,Oslash,OE,ordmasculine,ae,dotlessi,lslash,oslash,oe,germandbls,onesuperior,logicalnot,mu,trademark,Eth,onehalf,plusminus,Thorn,onequarter,divide,brokenbar,degree,thorn,threequarters,twosuperior,registered,minus,eth,multiply,threesuperior,copyright,Aacute,Acircumflex,Adieresis,Agrave,Aring,Atilde,Ccedilla,Eacute,Ecircumflex,Edieresis,Egrave,Iacute,Icircumflex,Idieresis,Igrave,Ntilde,Oacute,Ocircumflex,Odieresis,Ograve,Otilde,Scaron,Uacute,Ucircumflex,Udieresis,Ugrave,Yacute,Ydieresis,Zcaron,aacute,acircumflex,adieresis,agrave,aring,atilde,ccedilla,eacute,ecircumflex,edieresis,egrave,iacute,icircumflex,idieresis,igrave,ntilde,oacute,ocircumflex,odieresis,ograve,otilde,scaron,uacute,ucircumflex,udieresis,ugrave,yacute,ydieresis,zcaron".split(","), Tt = /* @__PURE__ */ ".notdef,space,exclamsmall,Hungarumlautsmall,dollaroldstyle,dollarsuperior,ampersandsmall,Acutesmall,parenleftsuperior,parenrightsuperior,twodotenleader,onedotenleader,comma,hyphen,period,fraction,zerooldstyle,oneoldstyle,twooldstyle,threeoldstyle,fouroldstyle,fiveoldstyle,sixoldstyle,sevenoldstyle,eightoldstyle,nineoldstyle,colon,semicolon,commasuperior,threequartersemdash,periodsuperior,questionsmall,asuperior,bsuperior,centsuperior,dsuperior,esuperior,isuperior,lsuperior,msuperior,nsuperior,osuperior,rsuperior,ssuperior,tsuperior,ff,fi,fl,ffi,ffl,parenleftinferior,parenrightinferior,Circumflexsmall,hyphensuperior,Gravesmall,Asmall,Bsmall,Csmall,Dsmall,Esmall,Fsmall,Gsmall,Hsmall,Ismall,Jsmall,Ksmall,Lsmall,Msmall,Nsmall,Osmall,Psmall,Qsmall,Rsmall,Ssmall,Tsmall,Usmall,Vsmall,Wsmall,Xsmall,Ysmall,Zsmall,colonmonetary,onefitted,rupiah,Tildesmall,exclamdownsmall,centoldstyle,Lslashsmall,Scaronsmall,Zcaronsmall,Dieresissmall,Brevesmall,Caronsmall,Dotaccentsmall,Macronsmall,figuredash,hypheninferior,Ogoneksmall,Ringsmall,Cedillasmall,onequarter,onehalf,threequarters,questiondownsmall,oneeighth,threeeighths,fiveeighths,seveneighths,onethird,twothirds,zerosuperior,onesuperior,twosuperior,threesuperior,foursuperior,fivesuperior,sixsuperior,sevensuperior,eightsuperior,ninesuperior,zeroinferior,oneinferior,twoinferior,threeinferior,fourinferior,fiveinferior,sixinferior,seveninferior,eightinferior,nineinferior,centinferior,dollarinferior,periodinferior,commainferior,Agravesmall,Aacutesmall,Acircumflexsmall,Atildesmall,Adieresissmall,Aringsmall,AEsmall,Ccedillasmall,Egravesmall,Eacutesmall,Ecircumflexsmall,Edieresissmall,Igravesmall,Iacutesmall,Icircumflexsmall,Idieresissmall,Ethsmall,Ntildesmall,Ogravesmall,Oacutesmall,Ocircumflexsmall,Otildesmall,Odieresissmall,OEsmall,Oslashsmall,Ugravesmall,Uacutesmall,Ucircumflexsmall,Udieresissmall,Yacutesmall,Thornsmall,Ydieresissmall".split(","), Et = /* @__PURE__ */ ".notdef,space,dollaroldstyle,dollarsuperior,parenleftsuperior,parenrightsuperior,twodotenleader,onedotenleader,comma,hyphen,period,fraction,zerooldstyle,oneoldstyle,twooldstyle,threeoldstyle,fouroldstyle,fiveoldstyle,sixoldstyle,sevenoldstyle,eightoldstyle,nineoldstyle,colon,semicolon,commasuperior,threequartersemdash,periodsuperior,asuperior,bsuperior,centsuperior,dsuperior,esuperior,isuperior,lsuperior,msuperior,nsuperior,osuperior,rsuperior,ssuperior,tsuperior,ff,fi,fl,ffi,ffl,parenleftinferior,parenrightinferior,hyphensuperior,colonmonetary,onefitted,rupiah,centoldstyle,figuredash,hypheninferior,onequarter,onehalf,threequarters,oneeighth,threeeighths,fiveeighths,seveneighths,onethird,twothirds,zerosuperior,onesuperior,twosuperior,threesuperior,foursuperior,fivesuperior,sixsuperior,sevensuperior,eightsuperior,ninesuperior,zeroinferior,oneinferior,twoinferior,threeinferior,fourinferior,fiveinferior,sixinferior,seveninferior,eightinferior,nineinferior,centinferior,dollarinferior,periodinferior,commainferior".split(","), Dt = /* @__PURE__ */ "................................space.exclam.quotedbl.numbersign.dollar.percent.ampersand.quoteright.parenleft.parenright.asterisk.plus.comma.hyphen.period.slash.zero.one.two.three.four.five.six.seven.eight.nine.colon.semicolon.less.equal.greater.question.at.A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S.T.U.V.W.X.Y.Z.bracketleft.backslash.bracketright.asciicircum.underscore.quoteleft.a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.u.v.w.x.y.z.braceleft.bar.braceright.asciitilde...................................exclamdown.cent.sterling.fraction.yen.florin.section.currency.quotesingle.quotedblleft.guillemotleft.guilsinglleft.guilsinglright.fi.fl..endash.dagger.daggerdbl.periodcentered..paragraph.bullet.quotesinglbase.quotedblbase.quotedblright.guillemotright.ellipsis.perthousand..questiondown..grave.acute.circumflex.tilde.macron.breve.dotaccent.dieresis..ring.cedilla..hungarumlaut.ogonek.caron.emdash.................AE..ordfeminine.....Lslash.Oslash.OE.ordmasculine......ae....dotlessi...lslash.oslash.oe.germandbls".split("."), Ot = /* @__PURE__ */ "................................space.exclamsmall.Hungarumlautsmall..dollaroldstyle.dollarsuperior.ampersandsmall.Acutesmall.parenleftsuperior.parenrightsuperior.twodotenleader.onedotenleader.comma.hyphen.period.fraction.zerooldstyle.oneoldstyle.twooldstyle.threeoldstyle.fouroldstyle.fiveoldstyle.sixoldstyle.sevenoldstyle.eightoldstyle.nineoldstyle.colon.semicolon.commasuperior.threequartersemdash.periodsuperior.questionsmall..asuperior.bsuperior.centsuperior.dsuperior.esuperior...isuperior...lsuperior.msuperior.nsuperior.osuperior...rsuperior.ssuperior.tsuperior..ff.fi.fl.ffi.ffl.parenleftinferior..parenrightinferior.Circumflexsmall.hyphensuperior.Gravesmall.Asmall.Bsmall.Csmall.Dsmall.Esmall.Fsmall.Gsmall.Hsmall.Ismall.Jsmall.Ksmall.Lsmall.Msmall.Nsmall.Osmall.Psmall.Qsmall.Rsmall.Ssmall.Tsmall.Usmall.Vsmall.Wsmall.Xsmall.Ysmall.Zsmall.colonmonetary.onefitted.rupiah.Tildesmall...................................exclamdownsmall.centoldstyle.Lslashsmall...Scaronsmall.Zcaronsmall.Dieresissmall.Brevesmall.Caronsmall..Dotaccentsmall...Macronsmall...figuredash.hypheninferior...Ogoneksmall.Ringsmall.Cedillasmall....onequarter.onehalf.threequarters.questiondownsmall.oneeighth.threeeighths.fiveeighths.seveneighths.onethird.twothirds...zerosuperior.onesuperior.twosuperior.threesuperior.foursuperior.fivesuperior.sixsuperior.sevensuperior.eightsuperior.ninesuperior.zeroinferior.oneinferior.twoinferior.threeinferior.fourinferior.fiveinferior.sixinferior.seveninferior.eightinferior.nineinferior.centinferior.dollarinferior.periodinferior.commainferior.Agravesmall.Aacutesmall.Acircumflexsmall.Atildesmall.Adieresissmall.Aringsmall.AEsmall.Ccedillasmall.Egravesmall.Eacutesmall.Ecircumflexsmall.Edieresissmall.Igravesmall.Iacutesmall.Icircumflexsmall.Idieresissmall.Ethsmall.Ntildesmall.Ogravesmall.Oacutesmall.Ocircumflexsmall.Otildesmall.Odieresissmall.OEsmall.Oslashsmall.Ugravesmall.Uacutesmall.Ucircumflexsmall.Udieresissmall.Yacutesmall.Thornsmall.Ydieresissmall".split("."), kt = /* @__PURE__ */ ".notdef,.null,nonmarkingreturn,space,exclam,quotedbl,numbersign,dollar,percent,ampersand,quotesingle,parenleft,parenright,asterisk,plus,comma,hyphen,period,slash,zero,one,two,three,four,five,six,seven,eight,nine,colon,semicolon,less,equal,greater,question,at,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,bracketleft,backslash,bracketright,asciicircum,underscore,grave,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,braceleft,bar,braceright,asciitilde,Adieresis,Aring,Ccedilla,Eacute,Ntilde,Odieresis,Udieresis,aacute,agrave,acircumflex,adieresis,atilde,aring,ccedilla,eacute,egrave,ecircumflex,edieresis,iacute,igrave,icircumflex,idieresis,ntilde,oacute,ograve,ocircumflex,odieresis,otilde,uacute,ugrave,ucircumflex,udieresis,dagger,degree,cent,sterling,section,bullet,paragraph,germandbls,registered,copyright,trademark,acute,dieresis,notequal,AE,Oslash,infinity,plusminus,lessequal,greaterequal,yen,mu,partialdiff,summation,product,pi,integral,ordfeminine,ordmasculine,Omega,ae,oslash,questiondown,exclamdown,logicalnot,radical,florin,approxequal,Delta,guillemotleft,guillemotright,ellipsis,nonbreakingspace,Agrave,Atilde,Otilde,OE,oe,endash,emdash,quotedblleft,quotedblright,quoteleft,quoteright,divide,lozenge,ydieresis,Ydieresis,fraction,currency,guilsinglleft,guilsinglright,fi,fl,daggerdbl,periodcentered,quotesinglbase,quotedblbase,perthousand,Acircumflex,Ecircumflex,Aacute,Edieresis,Egrave,Iacute,Icircumflex,Idieresis,Igrave,Oacute,Ocircumflex,apple,Ograve,Uacute,Ucircumflex,Ugrave,dotlessi,circumflex,tilde,macron,breve,dotaccent,ring,cedilla,hungarumlaut,ogonek,caron,Lslash,lslash,Scaron,scaron,Zcaron,zcaron,brokenbar,Eth,eth,Yacute,yacute,Thorn,thorn,minus,multiply,onesuperior,twosuperior,threesuperior,onehalf,onequarter,threequarters,franc,Gbreve,gbreve,Idotaccent,Scedilla,scedilla,Cacute,cacute,Ccaron,ccaron,dcroat".split(",");
+		function At(e) {
 			this.font = e;
 		}
-		jt.prototype.charToGlyphIndex = function(e) {
+		At.prototype.charToGlyphIndex = function(e) {
 			let t = e.codePointAt(0), n = this.font.glyphs;
 			if (n) for (let e = 0; e < n.length; e += 1) {
 				let r = n.get(e);
@@ -8751,31 +8751,31 @@ var Hd = {
 			}
 			return null;
 		};
-		function Mt(e) {
+		function jt(e) {
 			this.cmap = e;
 		}
-		Mt.prototype.charToGlyphIndex = function(e) {
+		jt.prototype.charToGlyphIndex = function(e) {
 			return this.cmap.glyphIndexMap[e.codePointAt(0)] || 0;
 		};
-		function Nt(e, t) {
+		function Mt(e, t) {
 			this.encoding = e, this.charset = t;
 		}
-		Nt.prototype.charToGlyphIndex = function(e) {
+		Mt.prototype.charToGlyphIndex = function(e) {
 			let t = e.codePointAt(0), n = this.encoding[t];
 			return this.charset.indexOf(n);
 		};
-		function Pt(e) {
+		function Nt(e) {
 			switch (e.version) {
 				case 1:
-					this.names = At.slice();
+					this.names = kt.slice();
 					break;
 				case 2:
 					this.names = Array(e.numberOfGlyphs);
-					for (let t = 0; t < e.numberOfGlyphs; t++) e.glyphNameIndex[t] < At.length ? this.names[t] = At[e.glyphNameIndex[t]] : this.names[t] = e.names[e.glyphNameIndex[t] - At.length];
+					for (let t = 0; t < e.numberOfGlyphs; t++) e.glyphNameIndex[t] < kt.length ? this.names[t] = kt[e.glyphNameIndex[t]] : this.names[t] = e.names[e.glyphNameIndex[t] - kt.length];
 					break;
 				case 2.5:
 					this.names = Array(e.numberOfGlyphs);
-					for (let t = 0; t < e.numberOfGlyphs; t++) this.names[t] = At[t + e.glyphNameIndex[t]];
+					for (let t = 0; t < e.numberOfGlyphs; t++) this.names[t] = kt[t + e.glyphNameIndex[t]];
 					break;
 				case 3:
 					this.names = [];
@@ -8785,12 +8785,12 @@ var Hd = {
 					break;
 			}
 		}
-		Pt.prototype.nameToGlyphIndex = function(e) {
+		Nt.prototype.nameToGlyphIndex = function(e) {
 			return this.names.indexOf(e);
-		}, Pt.prototype.glyphIndexToName = function(e) {
+		}, Nt.prototype.glyphIndexToName = function(e) {
 			return this.names[e];
 		};
-		function Ft(e) {
+		function Pt(e) {
 			let t, n = e.tables.cmap.glyphIndexMap, r = Object.keys(n);
 			for (let i = 0; i < r.length; i += 1) {
 				let a = r[i], o = n[a];
@@ -8798,7 +8798,7 @@ var Hd = {
 			}
 			for (let n = 0; n < e.glyphs.length; n += 1) t = e.glyphs.get(n), e.cffEncoding ? t.name = e.cffEncoding.charset[n] : e.glyphNames.names && (t.name = e.glyphNames.glyphIndexToName(n));
 		}
-		function It(e) {
+		function Ft(e) {
 			e._IndexToUnicodeMap = {};
 			let t = e.tables.cmap.glyphIndexMap, n = Object.keys(t);
 			for (let r = 0; r < n.length; r += 1) {
@@ -8806,15 +8806,15 @@ var Hd = {
 				e._IndexToUnicodeMap[a] === void 0 ? e._IndexToUnicodeMap[a] = { unicodes: [parseInt(i)] } : e._IndexToUnicodeMap[a].unicodes.push(parseInt(i));
 			}
 		}
-		function Lt(e, t) {
-			t.lowMemory ? It(e) : Ft(e);
+		function It(e, t) {
+			t.lowMemory ? Ft(e) : Pt(e);
 		}
-		function Rt(e, t, n, r, i) {
+		function Lt(e, t, n, r, i) {
 			e.beginPath(), e.moveTo(t, n), e.lineTo(r, i), e.stroke();
 		}
-		var zt = { line: Rt };
-		function Bt(e, t) {
-			let n = new L(e, t), r = n.parseShort();
+		var Rt = { line: Lt };
+		function zt(e, t) {
+			let n = new R(e, t), r = n.parseShort();
 			r !== 0 && console.warn("Only CPALv0 is currently fully supported.");
 			let i = n.parseShort(), a = n.parseShort(), o = n.parseShort(), s = n.parseOffset32(), c = n.parseUShortList(a);
 			n.relativeOffset = s;
@@ -8826,8 +8826,8 @@ var Hd = {
 				colorRecordIndices: c
 			};
 		}
-		function Vt({ version: e = 0, numPaletteEntries: t = 0, colorRecords: n = [], colorRecordIndices: r = [0] }) {
-			return j.argument(e === 0, "Only CPALv0 are supported."), j.argument(n.length, "No colorRecords given."), j.argument(r.length, "No colorRecordIndices given."), r.length > 1 && j.argument(t, "Can't infer numPaletteEntries on multiple colorRecordIndices"), new I.Table("CPAL", [
+		function Bt({ version: e = 0, numPaletteEntries: t = 0, colorRecords: n = [], colorRecordIndices: r = [0] }) {
+			return M.argument(e === 0, "Only CPALv0 are supported."), M.argument(n.length, "No colorRecords given."), M.argument(r.length, "No colorRecordIndices given."), r.length > 1 && M.argument(t, "Can't infer numPaletteEntries on multiple colorRecordIndices"), new L.Table("CPAL", [
 				{
 					name: "version",
 					type: "USHORT",
@@ -8865,7 +8865,7 @@ var Hd = {
 				}))
 			]);
 		}
-		function Ht(e) {
+		function Vt(e) {
 			var t = (e & 4278190080) >> 24, n = (e & 16711680) >> 16, r = (e & 65280) >> 8, i = e & 255;
 			return t = t + 256 & 255, n = n + 256 & 255, r = r + 256 & 255, i = (i + 256 & 255) / 255, {
 				b: t,
@@ -8874,7 +8874,7 @@ var Hd = {
 				a: i
 			};
 		}
-		function Ut(e, t, n = 0, r = "hexa") {
+		function Ht(e, t, n = 0, r = "hexa") {
 			if (t == 65535) return "currentColor";
 			let i = e && e.tables && e.tables.cpal;
 			if (!i) return "currentColor";
@@ -8882,13 +8882,13 @@ var Hd = {
 			if (t > i.numPaletteEntries) throw Error(`Color index out of range (numPaletteEntries: ${i.numPaletteEntries}, index: ${t})`);
 			let a = i.colorRecordIndices[n] + t;
 			if (a > i.colorRecords) throw Error(`Color index out of range (colorRecords.length: ${i.colorRecords.length}, lookupIndex: ${a})`);
-			let o = Ht(i.colorRecords[a]);
-			return r === "bgra" ? o : Yt(o, r);
+			let o = Vt(i.colorRecords[a]);
+			return r === "bgra" ? o : Jt(o, r);
 		}
-		function Wt(e) {
+		function Ut(e) {
 			return ("0" + parseInt(e).toString(16)).slice(-2);
 		}
-		function Gt(e) {
+		function Wt(e) {
 			let t = e.r / 255, n = e.g / 255, r = e.b / 255, i = Math.max(t, n, r), a = Math.min(t, n, r), o, s, c = (i + a) / 2;
 			if (i === a) o = s = 0;
 			else {
@@ -8912,7 +8912,7 @@ var Hd = {
 				l: c * 100
 			};
 		}
-		function Kt(e) {
+		function Gt(e) {
 			let { h: t, s: n, l: r, a: i } = e;
 			t %= 360, n /= 100, r /= 100;
 			let a = (1 - Math.abs(2 * r - 1)) * n, o = a * (1 - Math.abs(t / 60 % 2 - 1)), s = r - a / 2, c = 0, l = 0, u = 0;
@@ -8923,15 +8923,15 @@ var Hd = {
 				a: i
 			};
 		}
-		function qt(e) {
-			return parseInt(`0x${Wt(e.b)}${Wt(e.g)}${Wt(e.r)}${Wt(e.a * 255)}`, 16);
+		function Kt(e) {
+			return parseInt(`0x${Ut(e.b)}${Ut(e.g)}${Ut(e.r)}${Ut(e.a * 255)}`, 16);
 		}
-		function Jt(e, t = "hexa") {
+		function qt(e, t = "hexa") {
 			let n = t == "raw" || t == "cpal", r = Number.isInteger(e), i = !0;
 			if (r && n || e === "currentColor") return e;
 			if (typeof e == "object") {
 				if (t == "bgra") return e;
-				if (n) return qt(e);
+				if (n) return Kt(e);
 			} else if (!r && /^#([a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(e.trim())) {
 				switch (e = e.trim().substring(1), e.length) {
 					case 3:
@@ -8971,7 +8971,7 @@ var Hd = {
 			} else if (typeof document < "u" && /^[a-z]+$/i.test(e)) {
 				let t = document.createElement("canvas").getContext("2d");
 				t.fillStyle = e;
-				let n = Yt(t.fillStyle, "hexa");
+				let n = Jt(t.fillStyle, "hexa");
 				n === "#000000ff" && e.toLowerCase() !== "black" ? i = !1 : e = n;
 			} else {
 				e = e.trim();
@@ -8988,7 +8988,7 @@ var Hd = {
 					let t = /hsla?\(\s*(?:(\d*\.\d+|\d+)(deg|turn|))\s*(?:,|\s*)\s*(?:(\d*\.\d+)%?|(\d+)%?)\s*(?:,|\s*)\s*(?:(\d*\.\d+)%?|(\d+)%?)\s*(?:(?:,|\s|\/)\s*(?:(0*(?:\.\d+)?()|0*1(?:\.0+)?())|(?:\.\d+)|(\d+)(%)|(\d*\.\d+)(%)))?\s*\)/;
 					if (t.test(e)) {
 						let n = e.match(t).filter((e) => e !== void 0);
-						e = Kt({
+						e = Gt({
 							h: parseFloat(n[1]) * (n[2] === "turn" ? 360 : 1),
 							s: parseFloat(n[3]),
 							l: parseFloat(n[4]),
@@ -8998,41 +8998,41 @@ var Hd = {
 				}
 			}
 			if (!i) throw Error(`Invalid color format: ${e}`);
-			return Yt(e, t);
+			return Jt(e, t);
 		}
-		function Yt(e, t = "hexa") {
+		function Jt(e, t = "hexa") {
 			if (e === "currentColor") return e;
 			if (Number.isInteger(e)) {
 				if (t == "raw" || t == "cpal") return e;
-				e = Ht(e);
-			} else typeof e != "object" && (e = Jt(e, "bgra"));
-			let n = ["hsl", "hsla"].includes(t) ? Gt(e) : null;
+				e = Vt(e);
+			} else typeof e != "object" && (e = qt(e, "bgra"));
+			let n = ["hsl", "hsla"].includes(t) ? Wt(e) : null;
 			switch (t) {
 				case "rgba": return `rgba(${e.r}, ${e.g}, ${e.b}, ${parseFloat(e.a.toFixed(3))})`;
 				case "rgb": return `rgb(${e.r}, ${e.g}, ${e.b})`;
 				case "hex":
 				case "hex6":
-				case "hex-6": return `#${Wt(e.r)}${Wt(e.g)}${Wt(e.b)}`;
+				case "hex-6": return `#${Ut(e.r)}${Ut(e.g)}${Ut(e.b)}`;
 				case "hexa":
 				case "hex8":
-				case "hex-8": return `#${Wt(e.r)}${Wt(e.g)}${Wt(e.b)}${Wt(e.a * 255)}`;
+				case "hex-8": return `#${Ut(e.r)}${Ut(e.g)}${Ut(e.b)}${Ut(e.a * 255)}`;
 				case "hsl": return `hsl(${n.h.toFixed(2)}, ${n.s.toFixed(2)}%, ${n.l.toFixed(2)}%)`;
 				case "hsla": return `hsla(${n.h.toFixed(2)}, ${n.s.toFixed(2)}%, ${n.l.toFixed(2)}%, ${parseFloat(e.a.toFixed(3))})`;
 				case "bgra": return e;
 				case "raw":
-				case "cpal": return qt(e);
+				case "cpal": return Kt(e);
 				default: throw Error("Unknown color format: " + t);
 			}
 		}
-		var Xt = {
-			parse: Bt,
-			make: Vt,
-			getPaletteColor: Ut,
-			parseColor: Jt,
-			formatColor: Yt
+		var Yt = {
+			parse: zt,
+			make: Bt,
+			getPaletteColor: Ht,
+			parseColor: qt,
+			formatColor: Jt
 		};
-		function Zt(e, t) {
-			let n = t || new ue();
+		function Xt(e, t) {
+			let n = t || new le();
 			return {
 				configurable: !0,
 				get: function() {
@@ -9043,25 +9043,25 @@ var Hd = {
 				}
 			};
 		}
-		function Qt(e) {
+		function Zt(e) {
 			this.bindConstructorValues(e);
 		}
-		Qt.prototype.bindConstructorValues = function(e) {
+		Zt.prototype.bindConstructorValues = function(e) {
 			if (this.index = e.index || 0, e.name === ".notdef" ? e.unicode = void 0 : e.name === ".null" && (e.unicode = 0), e.unicode === 0 && e.name !== ".null") throw Error("The unicode value \"0\" is reserved for the glyph name \".null\" and cannot be used by any other glyph.");
-			this.name = e.name || null, this.unicode = e.unicode, this.unicodes = e.unicodes || (e.unicode === void 0 ? [] : [e.unicode]), "xMin" in e && (this.xMin = e.xMin), "yMin" in e && (this.yMin = e.yMin), "xMax" in e && (this.xMax = e.xMax), "yMax" in e && (this.yMax = e.yMax), "advanceWidth" in e && (this.advanceWidth = e.advanceWidth), "leftSideBearing" in e && (this.leftSideBearing = e.leftSideBearing), "points" in e && (this.points = e.points), Object.defineProperty(this, "path", Zt(this, e.path));
-		}, Qt.prototype.addUnicode = function(e) {
+			this.name = e.name || null, this.unicode = e.unicode, this.unicodes = e.unicodes || (e.unicode === void 0 ? [] : [e.unicode]), "xMin" in e && (this.xMin = e.xMin), "yMin" in e && (this.yMin = e.yMin), "xMax" in e && (this.xMax = e.xMax), "yMax" in e && (this.yMax = e.yMax), "advanceWidth" in e && (this.advanceWidth = e.advanceWidth), "leftSideBearing" in e && (this.leftSideBearing = e.leftSideBearing), "points" in e && (this.points = e.points), Object.defineProperty(this, "path", Xt(this, e.path));
+		}, Zt.prototype.addUnicode = function(e) {
 			this.unicodes.length === 0 && (this.unicode = e), this.unicodes.push(e);
-		}, Qt.prototype.getBoundingBox = function() {
+		}, Zt.prototype.getBoundingBox = function() {
 			return this.path.getBoundingBox();
-		}, Qt.prototype.getPath = function(e, t, n, r, i) {
+		}, Zt.prototype.getPath = function(e, t, n, r, i) {
 			e = e === void 0 ? 0 : e, t = t === void 0 ? 0 : t, n = n === void 0 ? 72 : n, r = Object.assign({}, i && i.defaultRenderOptions, r);
 			let a, o, s = r.xScale, c = r.yScale, l = 1 / (this.path.unitsPerEm || 1e3) * n, u = this;
 			i && i.variation && (u = i.variation.getTransform(this, r.variation), a = u.path.commands), r.hinting && i && i.hinting && (o = u.path && i.hinting.exec(u, n, r)), o ? (a = i.hinting.getCommands(o), e = Math.round(e), t = Math.round(t), s = c = 1) : (a = u.path.commands, s === void 0 && (s = l), c === void 0 && (c = l));
-			let d = new ue();
+			let d = new le();
 			if (r.drawSVG) {
 				let n = this.getSvgImage(i);
 				if (n) {
-					let r = new ue();
+					let r = new le();
 					return r._image = {
 						image: n.image,
 						x: e + n.leftSideBearing * l,
@@ -9076,8 +9076,8 @@ var Hd = {
 				if (a && a.length) {
 					d._layers = [];
 					for (let o = 0; o < a.length; o += 1) {
-						let s = a[o], c = Ut(i, s.paletteIndex, r.usePalette);
-						c = c === "currentColor" ? r.fill || "black" : Yt(c, r.colorFormat || "rgba"), r = Object.assign({}, r, { fill: c }), d._layers.push(this.getPath.call(s.glyph, e, t, n, r, i));
+						let s = a[o], c = Ht(i, s.paletteIndex, r.usePalette);
+						c = c === "currentColor" ? r.fill || "black" : Jt(c, r.colorFormat || "rgba"), r = Object.assign({}, r, { fill: c }), d._layers.push(this.getPath.call(s.glyph, e, t, n, r, i));
 					}
 					return d;
 				}
@@ -9088,21 +9088,21 @@ var Hd = {
 				r.type === "M" ? d.moveTo(e + r.x * s, t + -r.y * c) : r.type === "L" ? d.lineTo(e + r.x * s, t + -r.y * c) : r.type === "Q" ? d.quadraticCurveTo(e + r.x1 * s, t + -r.y1 * c, e + r.x * s, t + -r.y * c) : r.type === "C" ? d.curveTo(e + r.x1 * s, t + -r.y1 * c, e + r.x2 * s, t + -r.y2 * c, e + r.x * s, t + -r.y * c) : r.type === "Z" && d.stroke && d.strokeWidth && d.closePath();
 			}
 			return d;
-		}, Qt.prototype.getLayers = function(e) {
+		}, Zt.prototype.getLayers = function(e) {
 			if (!e) throw Error("The font object is required to read the colr/cpal tables in order to get the layers.");
 			return e.layers.get(this.index);
-		}, Qt.prototype.getSvgImage = function(e) {
+		}, Zt.prototype.getSvgImage = function(e) {
 			if (!e) throw Error("The font object is required to read the svg table in order to get the image.");
 			return e.svgImages.get(this.index);
-		}, Qt.prototype.getContours = function(e = null) {
+		}, Zt.prototype.getContours = function(e = null) {
 			if (this.points === void 0 && !e) return [];
 			let t = [], n = [], r = e || this.points;
 			for (let e = 0; e < r.length; e += 1) {
 				let i = r[e];
 				n.push(i), i.lastPointOfContour && (t.push(n), n = []);
 			}
-			return j.argument(n.length === 0, "There are still points left in the current contour."), t;
-		}, Qt.prototype.getMetrics = function() {
+			return M.argument(n.length === 0, "There are still points left in the current contour."), t;
+		}, Zt.prototype.getMetrics = function() {
 			let e = this.path.commands, t = [], n = [];
 			for (let r = 0; r < e.length; r += 1) {
 				let i = e[r];
@@ -9116,9 +9116,9 @@ var Hd = {
 				leftSideBearing: this.leftSideBearing
 			};
 			return isFinite(r.xMin) || (r.xMin = 0), isFinite(r.xMax) || (r.xMax = this.advanceWidth), isFinite(r.yMin) || (r.yMin = 0), isFinite(r.yMax) || (r.yMax = 0), r.rightSideBearing = this.advanceWidth - r.leftSideBearing - (r.xMax - r.xMin), r;
-		}, Qt.prototype.draw = function(e, t, n, r, i, a) {
+		}, Zt.prototype.draw = function(e, t, n, r, i, a) {
 			i = Object.assign({}, a && a.defaultRenderOptions, i), this.getPath(t, n, r, i, a).draw(e);
-		}, Qt.prototype.drawPoints = function(e, t, n, r, i, a) {
+		}, Zt.prototype.drawPoints = function(e, t, n, r, i, a) {
 			if (i = Object.assign({}, a && a.defaultRenderOptions, i), i.drawLayers) {
 				let i = this.getLayers(a);
 				if (i && i.length) {
@@ -9148,29 +9148,29 @@ var Hd = {
 				});
 			}
 			e.fillStyle = "blue", o(c, t, n, s), e.fillStyle = "red", o(l, t, n, s);
-		}, Qt.prototype.drawMetrics = function(e, t, n, r) {
+		}, Zt.prototype.drawMetrics = function(e, t, n, r) {
 			let i;
-			t = t === void 0 ? 0 : t, n = n === void 0 ? 0 : n, r = r === void 0 ? 24 : r, i = 1 / this.path.unitsPerEm * r, e.lineWidth = 1, e.strokeStyle = "black", zt.line(e, t, -1e4, t, 1e4), zt.line(e, -1e4, n, 1e4, n);
+			t = t === void 0 ? 0 : t, n = n === void 0 ? 0 : n, r = r === void 0 ? 24 : r, i = 1 / this.path.unitsPerEm * r, e.lineWidth = 1, e.strokeStyle = "black", Rt.line(e, t, -1e4, t, 1e4), Rt.line(e, -1e4, n, 1e4, n);
 			let a = this.xMin || 0, o = this.yMin || 0, s = this.xMax || 0, c = this.yMax || 0, l = this.advanceWidth || 0;
-			e.strokeStyle = "blue", zt.line(e, t + a * i, -1e4, t + a * i, 1e4), zt.line(e, t + s * i, -1e4, t + s * i, 1e4), zt.line(e, -1e4, n + -o * i, 1e4, n + -o * i), zt.line(e, -1e4, n + -c * i, 1e4, n + -c * i), e.strokeStyle = "green", zt.line(e, t + l * i, -1e4, t + l * i, 1e4);
-		}, Qt.prototype.toPathData = function(e, t) {
+			e.strokeStyle = "blue", Rt.line(e, t + a * i, -1e4, t + a * i, 1e4), Rt.line(e, t + s * i, -1e4, t + s * i, 1e4), Rt.line(e, -1e4, n + -o * i, 1e4, n + -o * i), Rt.line(e, -1e4, n + -c * i, 1e4, n + -c * i), e.strokeStyle = "green", Rt.line(e, t + l * i, -1e4, t + l * i, 1e4);
+		}, Zt.prototype.toPathData = function(e, t) {
 			e = Object.assign({}, { variation: t && t.defaultRenderOptions.variation }, e);
 			let n = this;
 			t && t.variation && (n = t.variation.getTransform(this, e.variation));
 			let r = n.points && e.pointsTransform ? e.pointsTransform(n.points) : n.path;
 			return e.pathTransform && (r = e.pathTransform(r)), r.toPathData(e);
-		}, Qt.prototype.fromSVG = function(e, t = {}) {
+		}, Zt.prototype.fromSVG = function(e, t = {}) {
 			return this.path.fromSVG(e, t);
-		}, Qt.prototype.toSVG = function(e, t) {
+		}, Zt.prototype.toSVG = function(e, t) {
 			let n = this.toPathData.apply(this, [e, t]);
 			return this.path.toSVG(e, n);
-		}, Qt.prototype.toDOMElement = function(e, t) {
+		}, Zt.prototype.toDOMElement = function(e, t) {
 			e = Object.assign({}, { variation: t && t.defaultRenderOptions.variation }, e);
 			let n = this.path;
 			return t && t.variation && (n = t.variation.getTransform(this, e.variation).path), n.toDOMElement(e);
 		};
-		var $t = Qt;
-		function en(e, t, n) {
+		var Qt = Zt;
+		function $t(e, t, n) {
 			Object.defineProperty(e, t, {
 				get: function() {
 					return e[n] === void 0 && e.path, e[n];
@@ -9182,14 +9182,14 @@ var Hd = {
 				configurable: !0
 			});
 		}
-		function tn(e, t) {
+		function en(e, t) {
 			if (this.font = e, this.glyphs = {}, Array.isArray(t)) for (let n = 0; n < t.length; n++) {
 				let r = t[n];
 				r.path.unitsPerEm = e.unitsPerEm, this.glyphs[n] = r;
 			}
 			this.length = t && t.length || 0;
 		}
-		typeof Symbol < "u" && Symbol.iterator && (tn.prototype[Symbol.iterator] = function() {
+		typeof Symbol < "u" && Symbol.iterator && (en.prototype[Symbol.iterator] = function() {
 			let e = -1;
 			return { next: function() {
 				e++;
@@ -9199,7 +9199,7 @@ var Hd = {
 					done: t
 				};
 			}.bind(this) };
-		}), tn.prototype.get = function(e) {
+		}), en.prototype.get = function(e) {
 			if (this.font._push && this.glyphs[e] === void 0) {
 				this.font._push(e), typeof this.glyphs[e] == "function" && (this.glyphs[e] = this.glyphs[e]());
 				let t = this.glyphs[e], n = this.font._IndexToUnicodeMap[e];
@@ -9207,18 +9207,18 @@ var Hd = {
 				this.font.cffEncoding ? t.name = this.font.cffEncoding.charset[e] : this.font.glyphNames.names && (t.name = this.font.glyphNames.glyphIndexToName(e)), this.glyphs[e].advanceWidth = this.font._hmtxTableData[e].advanceWidth, this.glyphs[e].leftSideBearing = this.font._hmtxTableData[e].leftSideBearing;
 			} else typeof this.glyphs[e] == "function" && (this.glyphs[e] = this.glyphs[e]());
 			return this.glyphs[e];
-		}, tn.prototype.push = function(e, t) {
+		}, en.prototype.push = function(e, t) {
 			this.glyphs[e] = t, this.length++;
 		};
-		function nn(e, t) {
-			return new $t({
+		function tn(e, t) {
+			return new Qt({
 				index: t,
 				font: e
 			});
 		}
-		function rn(e, t, n, r, i, a) {
+		function nn(e, t, n, r, i, a) {
 			return function() {
-				let o = new $t({
+				let o = new Qt({
 					index: t,
 					font: e
 				});
@@ -9226,12 +9226,12 @@ var Hd = {
 					n(o, r, i);
 					let t = a(e.glyphs, o);
 					return t.unitsPerEm = e.unitsPerEm, t;
-				}, en(o, "numberOfContours", "_numberOfContours"), en(o, "xMin", "_xMin"), en(o, "xMax", "_xMax"), en(o, "yMin", "_yMin"), en(o, "yMax", "_yMax"), en(o, "points", "_points"), o;
+				}, $t(o, "numberOfContours", "_numberOfContours"), $t(o, "xMin", "_xMin"), $t(o, "xMax", "_xMax"), $t(o, "yMin", "_yMin"), $t(o, "yMax", "_yMax"), $t(o, "points", "_points"), o;
 			};
 		}
-		function z(e, t, n, r, i) {
+		function B(e, t, n, r, i) {
 			return function() {
-				let a = new $t({
+				let a = new Qt({
 					index: t,
 					font: e
 				});
@@ -9241,36 +9241,36 @@ var Hd = {
 				}, a;
 			};
 		}
-		var an = {
-			GlyphSet: tn,
-			glyphLoader: nn,
-			ttfGlyphLoader: rn,
-			cffGlyphLoader: z
+		var rn = {
+			GlyphSet: en,
+			glyphLoader: tn,
+			ttfGlyphLoader: nn,
+			cffGlyphLoader: B
 		};
-		function B(e, t) {
+		function V(e, t) {
 			if (e === t) return !0;
 			if (Array.isArray(e) && Array.isArray(t)) {
 				if (e.length !== t.length) return !1;
-				for (let n = 0; n < e.length; n += 1) if (!B(e[n], t[n])) return !1;
+				for (let n = 0; n < e.length; n += 1) if (!V(e[n], t[n])) return !1;
 				return !0;
 			} else return !1;
 		}
-		var on = 10;
-		function sn(e) {
+		var an = 10;
+		function on(e) {
 			let t;
 			return t = e.length < 1240 ? 107 : e.length < 33900 ? 1131 : 32768, t;
 		}
-		function cn(e, t, n, r) {
-			let i = [], a = [], o = r > 1 ? R.getULong(e, t) : R.getCard16(e, t), s = r > 1 ? 4 : 2, c, l;
+		function sn(e, t, n, r) {
+			let i = [], a = [], o = r > 1 ? z.getULong(e, t) : z.getCard16(e, t), s = r > 1 ? 4 : 2, c, l;
 			if (o !== 0) {
-				let n = R.getByte(e, t + s);
+				let n = z.getByte(e, t + s);
 				c = t + (o + 1) * n + s;
 				let r = t + s + 1;
-				for (let t = 0; t < o + 1; t += 1) i.push(R.getOffset(e, r, n)), r += n;
+				for (let t = 0; t < o + 1; t += 1) i.push(z.getOffset(e, r, n)), r += n;
 				l = c + i[o];
 			} else l = t + s;
 			for (let o = 0; o < i.length - 1; o += 1) {
-				let s = R.getBytes(e, c + i[o], c + i[o + 1]);
+				let s = z.getBytes(e, c + i[o], c + i[o + 1]);
 				n && (s = n(s, e, t, r)), a.push(s);
 			}
 			return {
@@ -9279,13 +9279,13 @@ var Hd = {
 				endOffset: l
 			};
 		}
-		function ln(e, t, n) {
-			let r = [], i = n > 1 ? R.getULong(e, t) : R.getCard16(e, t), a = n > 1 ? 4 : 2, o, s;
+		function cn(e, t, n) {
+			let r = [], i = n > 1 ? z.getULong(e, t) : z.getCard16(e, t), a = n > 1 ? 4 : 2, o, s;
 			if (i !== 0) {
-				let n = R.getByte(e, t + a);
+				let n = z.getByte(e, t + a);
 				o = t + (i + 1) * n + a;
 				let c = t + a + 1;
-				for (let t = 0; t < i + 1; t += 1) r.push(R.getOffset(e, c, n)), c += n;
+				for (let t = 0; t < i + 1; t += 1) r.push(z.getOffset(e, c, n)), c += n;
 				s = o + r[i];
 			} else s = t + a;
 			return {
@@ -9294,16 +9294,16 @@ var Hd = {
 				endOffset: s
 			};
 		}
-		function un(e, t, n, r, i, a) {
-			let o = a > 1 ? R.getULong(n, r) : R.getCard16(n, r), s = a > 1 ? 4 : 2, c = 0;
+		function ln(e, t, n, r, i, a) {
+			let o = a > 1 ? z.getULong(n, r) : z.getCard16(n, r), s = a > 1 ? 4 : 2, c = 0;
 			if (o !== 0) {
-				let e = R.getByte(n, r + s);
+				let e = z.getByte(n, r + s);
 				c = r + (o + 1) * e + s;
 			}
-			let l = R.getBytes(n, c + t[e], c + t[e + 1]);
+			let l = z.getBytes(n, c + t[e], c + t[e + 1]);
 			return i && (l = i(l)), l;
 		}
-		function dn(e) {
+		function un(e) {
 			let t = "", n = [
 				"0",
 				"1",
@@ -9328,17 +9328,17 @@ var Hd = {
 			}
 			return parseFloat(t);
 		}
-		function fn(e, t) {
+		function dn(e, t) {
 			let n, r, i, a;
 			if (t === 28) return n = e.parseByte(), r = e.parseByte(), n << 8 | r;
 			if (t === 29) return n = e.parseByte(), r = e.parseByte(), i = e.parseByte(), a = e.parseByte(), n << 24 | r << 16 | i << 8 | a;
-			if (t === 30) return dn(e);
+			if (t === 30) return un(e);
 			if (t >= 32 && t <= 246) return t - 139;
 			if (t >= 247 && t <= 250) return n = e.parseByte(), (t - 247) * 256 + n + 108;
 			if (t >= 251 && t <= 254) return n = e.parseByte(), -(t - 251) * 256 - n - 108;
 			throw Error("Invalid b0 " + t);
 		}
-		function pn(e) {
+		function fn(e) {
 			let t = {};
 			for (let n = 0; n < e.length; n += 1) {
 				let r = e[n][0], i = e[n][1], a;
@@ -9347,45 +9347,45 @@ var Hd = {
 			}
 			return t;
 		}
-		function mn(e, t, n, r) {
+		function pn(e, t, n, r) {
 			t = t === void 0 ? 0 : t;
-			let i = new R.Parser(e, t), a = [], o = [];
+			let i = new z.Parser(e, t), a = [], o = [];
 			n = n === void 0 ? e.byteLength : n;
 			let s = r < 2 ? 22 : 28;
 			for (; i.relativeOffset < n;) {
 				let e = i.parseByte();
 				if (e < s) {
 					if (e === 12 && (e = 1200 + i.parseByte()), r > 1 && e === 23) {
-						An(o);
+						kn(o);
 						continue;
 					}
 					a.push([e, o]), o = [];
-				} else o.push(fn(i, e, r));
+				} else o.push(dn(i, e, r));
 			}
-			return pn(a);
+			return fn(a);
 		}
-		function hn(e, t) {
-			return t = t <= 390 ? wt[t] : e ? e[t - 391] : void 0, t;
+		function mn(e, t) {
+			return t = t <= 390 ? Ct[t] : e ? e[t - 391] : void 0, t;
 		}
-		function gn(e, t, n) {
+		function hn(e, t, n) {
 			let r = {}, i;
 			for (let a = 0; a < t.length; a += 1) {
 				let o = t[a];
 				if (Array.isArray(o.type)) {
 					let t = [];
 					t.length = o.type.length;
-					for (let r = 0; r < o.type.length; r++) i = e[o.op] === void 0 ? void 0 : e[o.op][r], i === void 0 && (i = o.value !== void 0 && o.value[r] !== void 0 ? o.value[r] : null), o.type[r] === "SID" && (i = hn(n, i)), t[r] = i;
+					for (let r = 0; r < o.type.length; r++) i = e[o.op] === void 0 ? void 0 : e[o.op][r], i === void 0 && (i = o.value !== void 0 && o.value[r] !== void 0 ? o.value[r] : null), o.type[r] === "SID" && (i = mn(n, i)), t[r] = i;
 					r[o.name] = t;
-				} else i = e[o.op], i === void 0 && (i = o.value === void 0 ? null : o.value), o.type === "SID" && (i = hn(n, i)), r[o.name] = i;
+				} else i = e[o.op], i === void 0 && (i = o.value === void 0 ? null : o.value), o.type === "SID" && (i = mn(n, i)), r[o.name] = i;
 			}
 			return r;
 		}
-		function _n(e, t) {
+		function gn(e, t) {
 			let n = {};
-			if (n.formatMajor = R.getCard8(e, t), n.formatMinor = R.getCard8(e, t + 1), n.formatMajor > 2) throw Error(`Unsupported CFF table version ${n.formatMajor}.${n.formatMinor}`);
-			return n.size = R.getCard8(e, t + 2), n.formatMajor < 2 ? (n.offsetSize = R.getCard8(e, t + 3), n.startOffset = t, n.endOffset = t + 4) : (n.topDictLength = R.getCard16(e, t + 3), n.endOffset = t + 8), n;
+			if (n.formatMajor = z.getCard8(e, t), n.formatMinor = z.getCard8(e, t + 1), n.formatMajor > 2) throw Error(`Unsupported CFF table version ${n.formatMajor}.${n.formatMinor}`);
+			return n.size = z.getCard8(e, t + 2), n.formatMajor < 2 ? (n.offsetSize = z.getCard8(e, t + 3), n.startOffset = t, n.endOffset = t + 4) : (n.topDictLength = z.getCard16(e, t + 3), n.endOffset = t + 8), n;
 		}
-		var vn = [
+		var _n = [
 			{
 				name: "version",
 				op: 0,
@@ -9582,7 +9582,7 @@ var Hd = {
 				op: 1238,
 				type: "SID"
 			}
-		], yn = [
+		], vn = [
 			{
 				name: "fontMatrix",
 				op: 1207,
@@ -9623,7 +9623,7 @@ var Hd = {
 				op: 24,
 				type: "offset"
 			}
-		], bn = [
+		], yn = [
 			{
 				name: "subrs",
 				op: 19,
@@ -9642,7 +9642,7 @@ var Hd = {
 				type: "number",
 				value: 0
 			}
-		], xn = [
+		], bn = [
 			{
 				name: "blueValues",
 				op: 6,
@@ -9729,65 +9729,65 @@ var Hd = {
 				op: 19,
 				type: "offset"
 			}
-		], Sn = [{
+		], xn = [{
 			name: "private",
 			op: 18,
 			type: ["number", "offset"],
 			value: [0, 0]
 		}];
-		function Cn(e, t, n, r) {
-			return gn(mn(e, t, e.byteLength, r), r > 1 ? yn : vn, n);
+		function Sn(e, t, n, r) {
+			return hn(pn(e, t, e.byteLength, r), r > 1 ? vn : _n, n);
 		}
-		function wn(e, t, n, r, i) {
-			return gn(mn(e, t, n, i), i > 1 ? xn : bn, r);
+		function Cn(e, t, n, r, i) {
+			return hn(pn(e, t, n, i), i > 1 ? bn : yn, r);
+		}
+		function wn(e, t, n) {
+			return hn(pn(e, t, void 0, n), xn);
 		}
 		function Tn(e, t, n) {
-			return gn(mn(e, t, void 0, n), Sn);
-		}
-		function En(e, t, n) {
 			let r = [];
 			for (let i = 0; i < n.length; i++) {
-				let a = Tn(new DataView(new Uint8Array(n[i]).buffer), 0, 2), o = a.private[0], s = a.private[1];
+				let a = wn(new DataView(new Uint8Array(n[i]).buffer), 0, 2), o = a.private[0], s = a.private[1];
 				if (o !== 0 && s !== 0) {
-					let n = wn(e, s + t, o, [], 2);
-					n.subrs && (a._subrs = cn(e, s + n.subrs + t, void 0, 2).objects, a._subrsBias = sn(a._subrs)), a._privateDict = n;
+					let n = Cn(e, s + t, o, [], 2);
+					n.subrs && (a._subrs = sn(e, s + n.subrs + t, void 0, 2).objects, a._subrsBias = on(a._subrs)), a._privateDict = n;
 				}
 				r.push(a);
 			}
 			return r;
 		}
-		function Dn(e, t, n, r, i) {
+		function En(e, t, n, r, i) {
 			let a = [];
 			for (let o = 0; o < n.length; o += 1) {
-				let s = Cn(new DataView(new Uint8Array(n[o]).buffer), 0, r, i);
+				let s = Sn(new DataView(new Uint8Array(n[o]).buffer), 0, r, i);
 				s._subrs = [], s._subrsBias = 0, s._defaultWidthX = 0, s._nominalWidthX = 0;
 				let c = i < 2 ? s.private[0] : 0, l = i < 2 ? s.private[1] : 0;
 				if (c !== 0 && l !== 0) {
-					let n = wn(e, l + t, c, r, i);
-					s._defaultWidthX = n.defaultWidthX, s._nominalWidthX = n.nominalWidthX, n.subrs !== 0 && (s._subrs = cn(e, l + n.subrs + t, void 0, i).objects, s._subrsBias = sn(s._subrs)), s._privateDict = n;
+					let n = Cn(e, l + t, c, r, i);
+					s._defaultWidthX = n.defaultWidthX, s._nominalWidthX = n.nominalWidthX, n.subrs !== 0 && (s._subrs = sn(e, l + n.subrs + t, void 0, i).objects, s._subrsBias = on(s._subrs)), s._privateDict = n;
 				}
 				a.push(s);
 			}
 			return a;
 		}
-		function On(e, t, n, r, i) {
-			let a, o, s = new R.Parser(e, t);
+		function Dn(e, t, n, r, i) {
+			let a, o, s = new z.Parser(e, t);
 			--n;
 			let c = [".notdef"], l = s.parseCard8();
-			if (l === 0) for (let e = 0; e < n; e += 1) a = s.parseSID(), i ? c.push(a) : c.push(hn(r, a) || a);
+			if (l === 0) for (let e = 0; e < n; e += 1) a = s.parseSID(), i ? c.push(a) : c.push(mn(r, a) || a);
 			else if (l === 1) for (; c.length <= n;) {
 				a = s.parseSID(), o = s.parseCard8();
-				for (let e = 0; e <= o; e += 1) i ? c.push("cid" + ("00000" + a).slice(-5)) : c.push(hn(r, a) || a), a += 1;
+				for (let e = 0; e <= o; e += 1) i ? c.push("cid" + ("00000" + a).slice(-5)) : c.push(mn(r, a) || a), a += 1;
 			}
 			else if (l === 2) for (; c.length <= n;) {
 				a = s.parseSID(), o = s.parseCard16();
-				for (let e = 0; e <= o; e += 1) i ? c.push("cid" + ("00000" + a).slice(-5)) : c.push(hn(r, a) || a), a += 1;
+				for (let e = 0; e <= o; e += 1) i ? c.push("cid" + ("00000" + a).slice(-5)) : c.push(mn(r, a) || a), a += 1;
 			}
 			else throw Error("Unknown charset format " + l);
 			return c;
 		}
-		function kn(e, t) {
-			let n, r = {}, i = new R.Parser(e, t), a = i.parseCard8();
+		function On(e, t) {
+			let n, r = {}, i = new z.Parser(e, t), a = i.parseCard8();
 			if (a === 0) {
 				let e = i.parseCard8();
 				for (let t = 0; t < e; t += 1) n = i.parseCard8(), r[n] = t;
@@ -9801,23 +9801,23 @@ var Hd = {
 			} else throw Error("Unknown encoding format " + a);
 			return r;
 		}
-		function An(e) {
+		function kn(e) {
 			let t = e.pop();
 			for (; e.length > t;) e.pop();
 		}
-		function jn(e, t) {
+		function An(e, t) {
 			let n = e.tables.cff && e.tables.cff.topDict && e.tables.cff.topDict.paintType || 0;
 			return n === 2 && (t.fill = null, t.stroke = "black", t.strokeWidth = e.tables.cff.topDict.strokeWidth || 0), n;
 		}
-		function Mn(e, t, n, r, i) {
-			let a, o, s, c, l = new ue(), u = [], d = 0, f = !1, p = !1, m = 0, h = 0, g, _, v, y, b = 0, x = [], S, C = 0, w = e.tables.cff2 || e.tables.cff;
+		function jn(e, t, n, r, i) {
+			let a, o, s, c, l = new le(), u = [], d = 0, f = !1, p = !1, m = 0, h = 0, g, _, v, y, b = 0, x = [], S, C = 0, w = e.tables.cff2 || e.tables.cff;
 			if (v = w.topDict._defaultWidthX, y = w.topDict._nominalWidthX, i ||= e.variation && e.variation.get(), t.getBlendPath ||= function(i) {
-				return Mn(e, t, n, r, i);
+				return jn(e, t, n, r, i);
 			}, e.isCIDFont || r > 1) {
 				let e = w.topDict._fdSelect ? w.topDict._fdSelect[t.index] : 0, n = w.topDict._fdArray[e];
 				g = n._subrs, _ = n._subrsBias, r > 1 ? (x = w.topDict._vstore.itemVariationStore, b = n._privateDict.vsindex) : (v = n._defaultWidthX, y = n._nominalWidthX);
 			} else g = w.topDict._subrs, _ = w.topDict._subrsBias;
-			let ee = jn(e, l), T = v;
+			let ee = An(e, l), T = v;
 			function E(e, t) {
 				p && ee !== 2 && l.closePath(), l.moveTo(e, t), p = !0;
 			}
@@ -9826,10 +9826,10 @@ var Hd = {
 				e = (u.length & 1) != 0, e && !f && (T = u.shift() + y), d += u.length >> 1, u.length = 0, f = !0;
 			}
 			function O(n) {
-				let v, w, te, ne, re, ie, ae, k, oe, se, ce, le, A = 0;
-				for (; A < n.length;) {
-					let he = n[A];
-					switch (A += 1, he) {
+				let v, w, te, ne, re, ie, ae, k, A, oe, se, ce, j = 0;
+				for (; j < n.length;) {
+					let me = n[j];
+					switch (j += 1, me) {
 						case 1:
 							D();
 							break;
@@ -9853,7 +9853,7 @@ var Hd = {
 							break;
 						case 10:
 							if (re = u.pop() + _, ie = g[re], ie) {
-								if (C >= on) {
+								if (C >= an) {
 									console.warn("CFF charstring subroutine call depth exceeded, skipping callsubr");
 									break;
 								}
@@ -9867,20 +9867,20 @@ var Hd = {
 							}
 							return;
 						case 12:
-							switch (he = n[A], A += 1, he) {
+							switch (me = n[j], j += 1, me) {
 								case 35:
-									a = m + u.shift(), o = h + u.shift(), s = a + u.shift(), c = o + u.shift(), ae = s + u.shift(), k = c + u.shift(), oe = ae + u.shift(), se = k + u.shift(), ce = oe + u.shift(), le = se + u.shift(), m = ce + u.shift(), h = le + u.shift(), u.shift(), l.curveTo(a, o, s, c, ae, k), l.curveTo(oe, se, ce, le, m, h);
+									a = m + u.shift(), o = h + u.shift(), s = a + u.shift(), c = o + u.shift(), ae = s + u.shift(), k = c + u.shift(), A = ae + u.shift(), oe = k + u.shift(), se = A + u.shift(), ce = oe + u.shift(), m = se + u.shift(), h = ce + u.shift(), u.shift(), l.curveTo(a, o, s, c, ae, k), l.curveTo(A, oe, se, ce, m, h);
 									break;
 								case 34:
-									a = m + u.shift(), o = h, s = a + u.shift(), c = o + u.shift(), ae = s + u.shift(), k = c, oe = ae + u.shift(), se = c, ce = oe + u.shift(), le = h, m = ce + u.shift(), l.curveTo(a, o, s, c, ae, k), l.curveTo(oe, se, ce, le, m, h);
+									a = m + u.shift(), o = h, s = a + u.shift(), c = o + u.shift(), ae = s + u.shift(), k = c, A = ae + u.shift(), oe = c, se = A + u.shift(), ce = h, m = se + u.shift(), l.curveTo(a, o, s, c, ae, k), l.curveTo(A, oe, se, ce, m, h);
 									break;
 								case 36:
-									a = m + u.shift(), o = h + u.shift(), s = a + u.shift(), c = o + u.shift(), ae = s + u.shift(), k = c, oe = ae + u.shift(), se = c, ce = oe + u.shift(), le = se + u.shift(), m = ce + u.shift(), l.curveTo(a, o, s, c, ae, k), l.curveTo(oe, se, ce, le, m, h);
+									a = m + u.shift(), o = h + u.shift(), s = a + u.shift(), c = o + u.shift(), ae = s + u.shift(), k = c, A = ae + u.shift(), oe = c, se = A + u.shift(), ce = oe + u.shift(), m = se + u.shift(), l.curveTo(a, o, s, c, ae, k), l.curveTo(A, oe, se, ce, m, h);
 									break;
 								case 37:
-									a = m + u.shift(), o = h + u.shift(), s = a + u.shift(), c = o + u.shift(), ae = s + u.shift(), k = c + u.shift(), oe = ae + u.shift(), se = k + u.shift(), ce = oe + u.shift(), le = se + u.shift(), Math.abs(ce - m) > Math.abs(le - h) ? m = ce + u.shift() : h = le + u.shift(), l.curveTo(a, o, s, c, ae, k), l.curveTo(oe, se, ce, le, m, h);
+									a = m + u.shift(), o = h + u.shift(), s = a + u.shift(), c = o + u.shift(), ae = s + u.shift(), k = c + u.shift(), A = ae + u.shift(), oe = k + u.shift(), se = A + u.shift(), ce = oe + u.shift(), Math.abs(se - m) > Math.abs(ce - h) ? m = se + u.shift() : h = ce + u.shift(), l.curveTo(a, o, s, c, ae, k), l.curveTo(A, oe, se, ce, m, h);
 									break;
-								default: console.log("Glyph " + t.index + ": unknown operator 1200" + he), u.length = 0;
+								default: console.log("Glyph " + t.index + ": unknown operator 1200" + me), u.length = 0;
 							}
 							break;
 						case 14:
@@ -9889,7 +9889,7 @@ var Hd = {
 								break;
 							}
 							if (u.length >= 4) {
-								let n = Ot[u.pop()], r = Ot[u.pop()], i = u.pop(), a = u.pop();
+								let n = Dt[u.pop()], r = Dt[u.pop()], i = u.pop(), a = u.pop();
 								if (n && r) {
 									t.isComposite = !0, t.components = [];
 									let o = e.cffEncoding.charset.indexOf(n), s = e.cffEncoding.charset.indexOf(r);
@@ -9925,20 +9925,20 @@ var Hd = {
 								break;
 							}
 							S ||= e.variation && i && e.variation.process.getBlendVector(x, b, i);
-							var ue = u.pop(), de = S ? S.length : x.itemVariationSubtables[b].regionIndexes.length, fe = ue * de, j = u.length - fe, pe = j - ue;
-							if (S) for (let e = 0; e < ue; e++) {
-								var me = u[pe + e];
-								for (let e = 0; e < de; e++) me += S[e] * u[j++];
-								u[pe + e] = me;
+							var le = u.pop(), ue = S ? S.length : x.itemVariationSubtables[b].regionIndexes.length, de = le * ue, M = u.length - de, fe = M - le;
+							if (S) for (let e = 0; e < le; e++) {
+								var pe = u[fe + e];
+								for (let e = 0; e < ue; e++) pe += S[e] * u[M++];
+								u[fe + e] = pe;
 							}
-							for (; fe--;) u.pop();
+							for (; de--;) u.pop();
 							break;
 						case 18:
 							D();
 							break;
 						case 19:
 						case 20:
-							D(), A += d + 7 >> 3;
+							D(), j += d + 7 >> 3;
 							break;
 						case 21:
 							u.length > 2 && !f && (T = u.shift() + y, f = !0), h += u.pop(), m += u.pop(), E(m, h);
@@ -9964,11 +9964,11 @@ var Hd = {
 							for (u.length & 1 && (h += u.shift()); u.length > 0;) a = m + u.shift(), o = h, s = a + u.shift(), c = o + u.shift(), m = s + u.shift(), h = c, l.curveTo(a, o, s, c, m, h);
 							break;
 						case 28:
-							v = n[A], w = n[A + 1], u.push((v << 24 | w << 16) >> 16), A += 2;
+							v = n[j], w = n[j + 1], u.push((v << 24 | w << 16) >> 16), j += 2;
 							break;
 						case 29:
 							if (re = u.pop() + e.gsubrsBias, ie = e.gsubrs[re], ie) {
-								if (C >= on) {
+								if (C >= an) {
 									console.warn("CFF charstring subroutine call depth exceeded, skipping callgsubr");
 									break;
 								}
@@ -9981,7 +9981,7 @@ var Hd = {
 						case 31:
 							for (; u.length > 0 && (a = m + u.shift(), o = h, s = a + u.shift(), c = o + u.shift(), h = c + u.shift(), m = s + (u.length === 1 ? u.shift() : 0), l.curveTo(a, o, s, c, m, h), u.length !== 0);) a = m, o = h + u.shift(), s = a + u.shift(), c = o + u.shift(), m = s + u.shift(), h = c + (u.length === 1 ? u.shift() : 0), l.curveTo(a, o, s, c, m, h);
 							break;
-						default: he < 32 ? console.log("Glyph " + t.index + ": unknown operator " + he) : he < 247 ? u.push(he - 139) : he < 251 ? (v = n[A], A += 1, u.push((he - 247) * 256 + v + 108)) : he < 255 ? (v = n[A], A += 1, u.push(-(he - 251) * 256 - v - 108)) : (v = n[A], w = n[A + 1], te = n[A + 2], ne = n[A + 3], A += 4, u.push((v << 24 | w << 16 | te << 8 | ne) / 65536));
+						default: me < 32 ? console.log("Glyph " + t.index + ": unknown operator " + me) : me < 247 ? u.push(me - 139) : me < 251 ? (v = n[j], j += 1, u.push((me - 247) * 256 + v + 108)) : me < 255 ? (v = n[j], j += 1, u.push(-(me - 251) * 256 - v - 108)) : (v = n[j], w = n[j + 1], te = n[j + 2], ne = n[j + 3], j += 4, u.push((v << 24 | w << 16 | te << 8 | ne) / 65536));
 					}
 				}
 			}
@@ -9994,8 +9994,8 @@ var Hd = {
 				return e;
 			})), f && (t.advanceWidth = T), l;
 		}
-		function Nn(e, t, n, r, i) {
-			let a = [], o, s = new R.Parser(e, t), c = s.parseCard8();
+		function Mn(e, t, n, r, i) {
+			let a = [], o, s = new z.Parser(e, t), c = s.parseCard8();
 			if (c === 0) for (let e = 0; e < n; e++) {
 				if (o = s.parseCard8(), o >= r) throw Error("CFF table CID Font FDSelect has bad FD index value " + o + " (FD count " + r + ")");
 				a.push(o);
@@ -10014,60 +10014,60 @@ var Hd = {
 			} else throw Error("CFF Table CID Font FDSelect table has unsupported format " + c);
 			return a;
 		}
-		function Pn(e, t, n, r) {
-			let i, a = _n(e, t);
+		function Nn(e, t, n, r) {
+			let i, a = gn(e, t);
 			i = a.formatMajor === 2 ? n.tables.cff2 = {} : n.tables.cff = {};
-			let o = a.formatMajor > 1 ? null : cn(e, a.endOffset, R.bytesToString), s = a.formatMajor > 1 ? null : cn(e, o.endOffset), c = a.formatMajor > 1 ? null : cn(e, s.endOffset, R.bytesToString);
-			n.gsubrs = cn(e, a.formatMajor > 1 ? t + a.size + a.topDictLength : c.endOffset, void 0, a.formatMajor).objects, n.gsubrsBias = sn(n.gsubrs);
+			let o = a.formatMajor > 1 ? null : sn(e, a.endOffset, z.bytesToString), s = a.formatMajor > 1 ? null : sn(e, o.endOffset), c = a.formatMajor > 1 ? null : sn(e, s.endOffset, z.bytesToString);
+			n.gsubrs = sn(e, a.formatMajor > 1 ? t + a.size + a.topDictLength : c.endOffset, void 0, a.formatMajor).objects, n.gsubrsBias = on(n.gsubrs);
 			let l;
 			if (a.formatMajor > 1) {
 				let n = t + a.size;
-				l = Dn(e, 0, [R.getBytes(e, n, n + a.topDictLength)], void 0, a.formatMajor)[0];
+				l = En(e, 0, [z.getBytes(e, n, n + a.topDictLength)], void 0, a.formatMajor)[0];
 			} else {
-				let n = Dn(e, t, s.objects, c.objects, a.formatMajor);
+				let n = En(e, t, s.objects, c.objects, a.formatMajor);
 				if (n.length !== 1) throw Error("CFF table has too many fonts in 'FontSet' - count of fonts NameIndex.length = " + n.length);
 				l = n[0];
 			}
 			if (i.topDict = l, l._privateDict && (n.defaultWidthX = l._privateDict.defaultWidthX, n.nominalWidthX = l._privateDict.nominalWidthX), a.formatMajor < 2 && l.ros[0] !== void 0 && l.ros[1] !== void 0 && (n.isCIDFont = !0), a.formatMajor > 1) {
 				let r = l.fdArray, i = l.fdSelect;
 				if (!r) throw Error("This is a CFF2 font, but FDArray information is missing");
-				let o = En(e, t, cn(e, t + r, null, a.formatMajor).objects);
-				l._fdArray = o, i && (l._fdSelect = Nn(e, t + i, n.numGlyphs, o.length, a.formatMajor));
+				let o = Tn(e, t, sn(e, t + r, null, a.formatMajor).objects);
+				l._fdArray = o, i && (l._fdSelect = Mn(e, t + i, n.numGlyphs, o.length, a.formatMajor));
 			} else if (n.isCIDFont) {
 				let r = l.fdArray, i = l.fdSelect;
 				if (r === 0 || i === 0) throw Error("Font is marked as a CID font, but FDArray and/or FDSelect information is missing");
 				r += t;
-				let o = Dn(e, t, cn(e, r).objects, c.objects, a.formatMajor);
-				l._fdArray = o, i += t, l._fdSelect = Nn(e, i, n.numGlyphs, o.length, a.formatMajor);
+				let o = En(e, t, sn(e, r).objects, c.objects, a.formatMajor);
+				l._fdArray = o, i += t, l._fdSelect = Mn(e, i, n.numGlyphs, o.length, a.formatMajor);
 			}
 			if (a.formatMajor < 2) {
-				let r = t + l.private[1], i = wn(e, r, l.private[0], c.objects, a.formatMajor);
-				n.defaultWidthX = i.defaultWidthX, n.nominalWidthX = i.nominalWidthX, i.subrs === 0 ? (n.subrs = [], n.subrsBias = 0) : (n.subrs = cn(e, r + i.subrs).objects, n.subrsBias = sn(n.subrs));
+				let r = t + l.private[1], i = Cn(e, r, l.private[0], c.objects, a.formatMajor);
+				n.defaultWidthX = i.defaultWidthX, n.nominalWidthX = i.nominalWidthX, i.subrs === 0 ? (n.subrs = [], n.subrsBias = 0) : (n.subrs = sn(e, r + i.subrs).objects, n.subrsBias = on(n.subrs));
 			}
 			let u;
-			if (r.lowMemory ? (u = ln(e, t + l.charStrings, a.formatMajor), n.nGlyphs = u.offsets.length - +(a.formatMajor > 1)) : (u = cn(e, t + l.charStrings, null, a.formatMajor), n.nGlyphs = u.objects.length), a.formatMajor > 1 && n.tables.maxp && n.nGlyphs !== n.tables.maxp.numGlyphs && console.error(`Glyph count in the CFF2 table (${n.nGlyphs}) must correspond to the glyph count in the maxp table (${n.tables.maxp.numGlyphs})`), a.formatMajor < 2) {
+			if (r.lowMemory ? (u = cn(e, t + l.charStrings, a.formatMajor), n.nGlyphs = u.offsets.length - +(a.formatMajor > 1)) : (u = sn(e, t + l.charStrings, null, a.formatMajor), n.nGlyphs = u.objects.length), a.formatMajor > 1 && n.tables.maxp && n.nGlyphs !== n.tables.maxp.numGlyphs && console.error(`Glyph count in the CFF2 table (${n.nGlyphs}) must correspond to the glyph count in the maxp table (${n.tables.maxp.numGlyphs})`), a.formatMajor < 2) {
 				let r = [], i = [];
-				r = l.charset === 0 ? Tt : l.charset === 1 ? Et : l.charset === 2 ? Dt : On(e, t + l.charset, n.nGlyphs, c.objects, n.isCIDFont), i = l.encoding === 0 ? Ot : l.encoding === 1 ? kt : kn(e, t + l.encoding), n.cffEncoding = new Nt(i, r), n.encoding = n.encoding || n.cffEncoding;
+				r = l.charset === 0 ? wt : l.charset === 1 ? Tt : l.charset === 2 ? Et : Dn(e, t + l.charset, n.nGlyphs, c.objects, n.isCIDFont), i = l.encoding === 0 ? Dt : l.encoding === 1 ? Ot : On(e, t + l.encoding), n.cffEncoding = new Mt(i, r), n.encoding = n.encoding || n.cffEncoding;
 			}
-			if (n.glyphs = new an.GlyphSet(n), r.lowMemory) n._push = function(r) {
-				let i = un(r, u.offsets, e, t + l.charStrings, void 0, a.formatMajor);
-				n.glyphs.push(r, an.cffGlyphLoader(n, r, Mn, i, a.formatMajor));
+			if (n.glyphs = new rn.GlyphSet(n), r.lowMemory) n._push = function(r) {
+				let i = ln(r, u.offsets, e, t + l.charStrings, void 0, a.formatMajor);
+				n.glyphs.push(r, rn.cffGlyphLoader(n, r, jn, i, a.formatMajor));
 			};
 			else for (let e = 0; e < n.nGlyphs; e += 1) {
 				let t = u.objects[e];
-				n.glyphs.push(e, an.cffGlyphLoader(n, e, Mn, t, a.formatMajor));
+				n.glyphs.push(e, rn.cffGlyphLoader(n, e, jn, t, a.formatMajor));
 			}
 			if (l.vstore) {
-				let n = new R.Parser(e, t + l.vstore);
+				let n = new z.Parser(e, t + l.vstore);
 				l._vstore = n.parseVariationStore();
 			}
 		}
-		function Fn(e, t) {
-			let n, r = wt.indexOf(e);
-			return r >= 0 && (n = r), r = t.indexOf(e), r >= 0 ? n = r + wt.length : (n = wt.length + t.length, t.push(e)), n;
+		function Pn(e, t) {
+			let n, r = Ct.indexOf(e);
+			return r >= 0 && (n = r), r = t.indexOf(e), r >= 0 ? n = r + Ct.length : (n = Ct.length + t.length, t.push(e)), n;
 		}
-		function In() {
-			return new I.Record("Header", [
+		function Fn() {
+			return new L.Record("Header", [
 				{
 					name: "major",
 					type: "Card8",
@@ -10090,8 +10090,8 @@ var Hd = {
 				}
 			]);
 		}
-		function Ln(e) {
-			let t = new I.Record("Name INDEX", [{
+		function In(e) {
+			let t = new L.Record("Name INDEX", [{
 				name: "names",
 				type: "INDEX",
 				value: []
@@ -10104,11 +10104,11 @@ var Hd = {
 			});
 			return t;
 		}
-		function Rn(e, t, n) {
+		function Ln(e, t, n) {
 			let r = {};
 			for (let i = 0; i < e.length; i += 1) {
 				let a = e[i], o = t[a.name];
-				o !== void 0 && !B(o, a.value) && (a.type === "SID" && (o = Fn(o, n)), r[a.op] = {
+				o !== void 0 && !V(o, a.value) && (a.type === "SID" && (o = Pn(o, n)), r[a.op] = {
 					name: a.name,
 					type: a.type,
 					value: o
@@ -10116,16 +10116,16 @@ var Hd = {
 			}
 			return r;
 		}
-		function zn(e, t, n) {
-			let r = new I.Record("Top DICT", [{
+		function Rn(e, t, n) {
+			let r = new L.Record("Top DICT", [{
 				name: "dict",
 				type: "DICT",
 				value: {}
 			}]);
-			return r.dict = Rn(n > 1 ? yn : vn, e, t), r;
+			return r.dict = Ln(n > 1 ? vn : _n, e, t), r;
 		}
-		function Bn(e) {
-			let t = new I.Record("Top DICT INDEX", [{
+		function zn(e) {
+			let t = new L.Record("Top DICT INDEX", [{
 				name: "topDicts",
 				type: "INDEX",
 				value: []
@@ -10136,8 +10136,8 @@ var Hd = {
 				value: e
 			}], t;
 		}
-		function Vn(e) {
-			let t = new I.Record("String INDEX", [{
+		function Bn(e) {
+			let t = new L.Record("String INDEX", [{
 				name: "strings",
 				type: "INDEX",
 				value: []
@@ -10150,21 +10150,21 @@ var Hd = {
 			});
 			return t;
 		}
-		function Hn() {
-			return new I.Record("Global Subr INDEX", [{
+		function Vn() {
+			return new L.Record("Global Subr INDEX", [{
 				name: "subrs",
 				type: "INDEX",
 				value: []
 			}]);
 		}
-		function Un(e, t) {
-			let n = new I.Record("Charsets", [{
+		function Hn(e, t) {
+			let n = new L.Record("Charsets", [{
 				name: "format",
 				type: "Card8",
 				value: 0
 			}]);
 			for (let r = 0; r < e.length; r += 1) {
-				let i = e[r], a = Fn(i, t);
+				let i = e[r], a = Pn(i, t);
 				n.fields.push({
 					name: "glyph_" + r,
 					type: "SID",
@@ -10173,7 +10173,7 @@ var Hd = {
 			}
 			return n;
 		}
-		function Wn(e, t) {
+		function Un(e, t) {
 			let n = [], r = e.path;
 			t < 2 && n.push({
 				name: "width",
@@ -10260,14 +10260,14 @@ var Hd = {
 				value: 14
 			}), n;
 		}
-		function Gn(e, t) {
-			let n = new I.Record("CharStrings INDEX", [{
+		function Wn(e, t) {
+			let n = new L.Record("CharStrings INDEX", [{
 				name: "charStrings",
 				type: "INDEX",
 				value: []
 			}]);
 			for (let r = 0; r < e.length; r += 1) {
-				let i = e.get(r), a = Wn(i, t);
+				let i = e.get(r), a = Un(i, t);
 				n.charStrings.push({
 					name: i.name,
 					type: "CHARSTRING",
@@ -10276,16 +10276,16 @@ var Hd = {
 			}
 			return n;
 		}
-		function Kn(e, t, n) {
-			let r = new I.Record("Private DICT", [{
+		function Gn(e, t, n) {
+			let r = new L.Record("Private DICT", [{
 				name: "dict",
 				type: "DICT",
 				value: {}
 			}]);
-			return r.dict = Rn(n > 1 ? xn : bn, e, t), r;
+			return r.dict = Ln(n > 1 ? bn : yn, e, t), r;
 		}
-		function qn(e, t) {
-			let n = new I.Table("CFF ", [
+		function Kn(e, t) {
+			let n = new L.Table("CFF ", [
 				{
 					name: "header",
 					type: "RECORD"
@@ -10346,21 +10346,21 @@ var Hd = {
 			let o = {}, s = [], c;
 			for (let t = 1; t < e.length; t += 1) c = e.get(t), s.push(c.name);
 			let l = [];
-			n.header = In(), n.nameIndex = Ln([t.postScriptName]);
-			let u = zn(i, l);
-			return n.topDictIndex = Bn(u), n.globalSubrIndex = Hn(), n.charsets = Un(s, l), n.charStringsIndex = Gn(e, 1), n.privateDict = Kn(o, l), n.stringIndex = Vn(l), i.charset = n.header.sizeOf() + n.nameIndex.sizeOf() + n.topDictIndex.sizeOf() + n.stringIndex.sizeOf() + n.globalSubrIndex.sizeOf(), i.encoding = 0, i.charStrings = i.charset + n.charsets.sizeOf(), i.private[1] = i.charStrings + n.charStringsIndex.sizeOf(), u = zn(i, l), n.topDictIndex = Bn(u), n;
+			n.header = Fn(), n.nameIndex = In([t.postScriptName]);
+			let u = Rn(i, l);
+			return n.topDictIndex = zn(u), n.globalSubrIndex = Vn(), n.charsets = Hn(s, l), n.charStringsIndex = Wn(e, 1), n.privateDict = Gn(o, l), n.stringIndex = Bn(l), i.charset = n.header.sizeOf() + n.nameIndex.sizeOf() + n.topDictIndex.sizeOf() + n.stringIndex.sizeOf() + n.globalSubrIndex.sizeOf(), i.encoding = 0, i.charStrings = i.charset + n.charsets.sizeOf(), i.private[1] = i.charStrings + n.charStringsIndex.sizeOf(), u = Rn(i, l), n.topDictIndex = zn(u), n;
 		}
-		var Jn = {
-			parse: Pn,
-			make: qn
+		var qn = {
+			parse: Nn,
+			make: Kn
 		};
-		function Yn(e, t) {
-			let n = {}, r = new R.Parser(e, t);
-			return n.version = r.parseVersion(), n.fontRevision = Math.round(r.parseFixed() * 1e3) / 1e3, n.checkSumAdjustment = r.parseULong(), n.magicNumber = r.parseULong(), j.argument(n.magicNumber === 1594834165, "Font header has wrong magic number."), n.flags = r.parseUShort(), n.unitsPerEm = r.parseUShort(), n.created = r.parseLongDateTime(), n.modified = r.parseLongDateTime(), n.xMin = r.parseShort(), n.yMin = r.parseShort(), n.xMax = r.parseShort(), n.yMax = r.parseShort(), n.macStyle = r.parseUShort(), n.lowestRecPPEM = r.parseUShort(), n.fontDirectionHint = r.parseShort(), n.indexToLocFormat = r.parseShort(), n.glyphDataFormat = r.parseShort(), n;
+		function Jn(e, t) {
+			let n = {}, r = new z.Parser(e, t);
+			return n.version = r.parseVersion(), n.fontRevision = Math.round(r.parseFixed() * 1e3) / 1e3, n.checkSumAdjustment = r.parseULong(), n.magicNumber = r.parseULong(), M.argument(n.magicNumber === 1594834165, "Font header has wrong magic number."), n.flags = r.parseUShort(), n.unitsPerEm = r.parseUShort(), n.created = r.parseLongDateTime(), n.modified = r.parseLongDateTime(), n.xMin = r.parseShort(), n.yMin = r.parseShort(), n.xMax = r.parseShort(), n.yMax = r.parseShort(), n.macStyle = r.parseUShort(), n.lowestRecPPEM = r.parseUShort(), n.fontDirectionHint = r.parseShort(), n.indexToLocFormat = r.parseShort(), n.glyphDataFormat = r.parseShort(), n;
 		}
-		function Xn(e) {
+		function Yn(e) {
 			let t = Math.round((/* @__PURE__ */ new Date()).getTime() / 1e3) + 2082844800, n = t, r = e.macStyle || 0;
-			return e.createdTimestamp && (n = e.createdTimestamp + 2082844800), new I.Table("head", [
+			return e.createdTimestamp && (n = e.createdTimestamp + 2082844800), new L.Table("head", [
 				{
 					name: "version",
 					type: "FIXED",
@@ -10448,16 +10448,16 @@ var Hd = {
 				}
 			], e);
 		}
-		var Zn = {
-			parse: Yn,
-			make: Xn
+		var Xn = {
+			parse: Jn,
+			make: Yn
 		};
-		function Qn(e, t) {
-			let n = {}, r = new R.Parser(e, t);
+		function Zn(e, t) {
+			let n = {}, r = new z.Parser(e, t);
 			return n.version = r.parseVersion(), n.ascender = r.parseShort(), n.descender = r.parseShort(), n.lineGap = r.parseShort(), n.advanceWidthMax = r.parseUShort(), n.minLeftSideBearing = r.parseShort(), n.minRightSideBearing = r.parseShort(), n.xMaxExtent = r.parseShort(), n.caretSlopeRise = r.parseShort(), n.caretSlopeRun = r.parseShort(), n.caretOffset = r.parseShort(), r.relativeOffset += 8, n.metricDataFormat = r.parseShort(), n.numberOfHMetrics = r.parseUShort(), n;
 		}
-		function $n(e) {
-			return new I.Table("hhea", [
+		function Qn(e) {
+			return new L.Table("hhea", [
 				{
 					name: "version",
 					type: "FIXED",
@@ -10545,31 +10545,31 @@ var Hd = {
 				}
 			], e);
 		}
-		var er = {
-			parse: Qn,
-			make: $n
+		var $n = {
+			parse: Zn,
+			make: Qn
 		};
-		function tr(e, t, n, r, i) {
-			let a, o, s = new R.Parser(e, t);
+		function er(e, t, n, r, i) {
+			let a, o, s = new z.Parser(e, t);
 			for (let e = 0; e < r; e += 1) {
 				e < n && (a = s.parseUShort(), o = s.parseShort());
 				let t = i.get(e);
 				t.advanceWidth = a, t.leftSideBearing = o;
 			}
 		}
-		function nr(e, t, n, r, i) {
+		function tr(e, t, n, r, i) {
 			e._hmtxTableData = {};
-			let a, o, s = new R.Parser(t, n);
+			let a, o, s = new z.Parser(t, n);
 			for (let t = 0; t < i; t += 1) t < r && (a = s.parseUShort(), o = s.parseShort()), e._hmtxTableData[t] = {
 				advanceWidth: a,
 				leftSideBearing: o
 			};
 		}
-		function rr(e, t, n, r, i, a, o) {
-			o.lowMemory ? nr(e, t, n, r, i) : tr(t, n, r, i, a);
+		function nr(e, t, n, r, i, a, o) {
+			o.lowMemory ? tr(e, t, n, r, i) : er(t, n, r, i, a);
 		}
-		function ir(e) {
-			let t = new I.Table("hmtx", []);
+		function rr(e) {
+			let t = new L.Table("hmtx", []);
 			for (let n = 0; n < e.length; n += 1) {
 				let r = e.get(n), i = r.advanceWidth || 0, a = r.leftSideBearing || 0;
 				t.fields.push({
@@ -10584,12 +10584,12 @@ var Hd = {
 			}
 			return t;
 		}
-		var ar = {
-			parse: rr,
-			make: ir
+		var ir = {
+			parse: nr,
+			make: rr
 		};
-		function or(e) {
-			let t = new I.Table("ltag", [
+		function ar(e) {
+			let t = new L.Table("ltag", [
 				{
 					name: "version",
 					type: "ULONG",
@@ -10624,9 +10624,9 @@ var Hd = {
 				value: n
 			}), t;
 		}
-		function sr(e, t) {
-			let n = new R.Parser(e, t), r = n.parseULong();
-			j.argument(r === 1, "Unsupported ltag table version."), n.skip("uLong", 1);
+		function or(e, t) {
+			let n = new z.Parser(e, t), r = n.parseULong();
+			M.argument(r === 1, "Unsupported ltag table version."), n.skip("uLong", 1);
 			let i = n.parseULong(), a = [];
 			for (let r = 0; r < i; r++) {
 				let r = "", i = t + n.parseUShort(), o = n.parseUShort();
@@ -10635,16 +10635,16 @@ var Hd = {
 			}
 			return a;
 		}
-		var cr = {
-			make: or,
-			parse: sr
+		var sr = {
+			make: ar,
+			parse: or
 		};
-		function lr(e, t) {
-			let n = {}, r = new R.Parser(e, t);
+		function cr(e, t) {
+			let n = {}, r = new z.Parser(e, t);
 			return n.version = r.parseVersion(), n.numGlyphs = r.parseUShort(), n.version === 1 && (n.maxPoints = r.parseUShort(), n.maxContours = r.parseUShort(), n.maxCompositePoints = r.parseUShort(), n.maxCompositeContours = r.parseUShort(), n.maxZones = r.parseUShort(), n.maxTwilightPoints = r.parseUShort(), n.maxStorage = r.parseUShort(), n.maxFunctionDefs = r.parseUShort(), n.maxInstructionDefs = r.parseUShort(), n.maxStackElements = r.parseUShort(), n.maxSizeOfInstructions = r.parseUShort(), n.maxComponentElements = r.parseUShort(), n.maxComponentDepth = r.parseUShort()), n;
 		}
-		function ur(e) {
-			return new I.Table("maxp", [{
+		function lr(e) {
+			return new L.Table("maxp", [{
 				name: "version",
 				type: "FIXED",
 				value: 20480
@@ -10654,10 +10654,10 @@ var Hd = {
 				value: e
 			}]);
 		}
-		var dr = {
-			parse: lr,
-			make: ur
-		}, fr = [
+		var ur = {
+			parse: cr,
+			make: lr
+		}, dr = [
 			{
 				begin: 0,
 				end: 127
@@ -11151,21 +11151,21 @@ var Hd = {
 				end: 127135
 			}
 		];
-		function pr(e) {
-			for (let t = 0; t < fr.length; t += 1) {
-				let n = fr[t];
+		function fr(e) {
+			for (let t = 0; t < dr.length; t += 1) {
+				let n = dr[t];
 				if (e >= n.begin && e < n.end) return t;
 			}
 			return -1;
 		}
-		function mr(e, t) {
-			let n = {}, r = new R.Parser(e, t);
+		function pr(e, t) {
+			let n = {}, r = new z.Parser(e, t);
 			n.version = r.parseUShort(), n.xAvgCharWidth = r.parseShort(), n.usWeightClass = r.parseUShort(), n.usWidthClass = r.parseUShort(), n.fsType = r.parseUShort(), n.ySubscriptXSize = r.parseShort(), n.ySubscriptYSize = r.parseShort(), n.ySubscriptXOffset = r.parseShort(), n.ySubscriptYOffset = r.parseShort(), n.ySuperscriptXSize = r.parseShort(), n.ySuperscriptYSize = r.parseShort(), n.ySuperscriptXOffset = r.parseShort(), n.ySuperscriptYOffset = r.parseShort(), n.yStrikeoutSize = r.parseShort(), n.yStrikeoutPosition = r.parseShort(), n.sFamilyClass = r.parseShort(), n.panose = [];
 			for (let e = 0; e < 10; e++) n.panose[e] = r.parseByte();
 			return n.ulUnicodeRange1 = r.parseULong(), n.ulUnicodeRange2 = r.parseULong(), n.ulUnicodeRange3 = r.parseULong(), n.ulUnicodeRange4 = r.parseULong(), n.achVendID = String.fromCharCode(r.parseByte(), r.parseByte(), r.parseByte(), r.parseByte()), n.fsSelection = r.parseUShort(), n.usFirstCharIndex = r.parseUShort(), n.usLastCharIndex = r.parseUShort(), n.sTypoAscender = r.parseShort(), n.sTypoDescender = r.parseShort(), n.sTypoLineGap = r.parseShort(), n.usWinAscent = r.parseUShort(), n.usWinDescent = r.parseUShort(), n.version >= 1 && (n.ulCodePageRange1 = r.parseULong(), n.ulCodePageRange2 = r.parseULong()), n.version >= 2 && (n.sxHeight = r.parseShort(), n.sCapHeight = r.parseShort(), n.usDefaultChar = r.parseUShort(), n.usBreakChar = r.parseUShort(), n.usMaxContent = r.parseUShort()), n;
 		}
-		function hr(e) {
-			return new I.Table("OS/2", [
+		function mr(e) {
+			return new L.Table("OS/2", [
 				{
 					name: "version",
 					type: "USHORT",
@@ -11398,23 +11398,23 @@ var Hd = {
 				}
 			], e);
 		}
-		var gr = {
-			parse: mr,
-			make: hr,
-			unicodeRanges: fr,
-			getUnicodeRange: pr
+		var hr = {
+			parse: pr,
+			make: mr,
+			unicodeRanges: dr,
+			getUnicodeRange: fr
 		};
-		function _r(e, t) {
-			let n = {}, r = new R.Parser(e, t);
+		function gr(e, t) {
+			let n = {}, r = new z.Parser(e, t);
 			switch (n.version = r.parseVersion(), n.italicAngle = r.parseFixed(), n.underlinePosition = r.parseShort(), n.underlineThickness = r.parseShort(), n.isFixedPitch = r.parseULong(), n.minMemType42 = r.parseULong(), n.maxMemType42 = r.parseULong(), n.minMemType1 = r.parseULong(), n.maxMemType1 = r.parseULong(), n.version) {
 				case 1:
-					n.names = At.slice();
+					n.names = kt.slice();
 					break;
 				case 2:
 					n.numberOfGlyphs = r.parseUShort(), n.glyphNameIndex = Array(n.numberOfGlyphs);
 					for (let e = 0; e < n.numberOfGlyphs; e++) n.glyphNameIndex[e] = r.parseUShort();
 					n.names = [];
-					for (let e = 0; e < n.numberOfGlyphs; e++) if (n.glyphNameIndex[e] >= At.length) {
+					for (let e = 0; e < n.numberOfGlyphs; e++) if (n.glyphNameIndex[e] >= kt.length) {
 						let e = r.parseChar();
 						n.names.push(r.parseString(e));
 					}
@@ -11426,9 +11426,9 @@ var Hd = {
 			}
 			return n;
 		}
-		function vr(e) {
+		function _r(e) {
 			let { italicAngle: t = Math.round((e.italicAngle || 0) * 65536), underlinePosition: n = 0, underlineThickness: r = 0, isFixedPitch: i = 0, minMemType42: a = 0, maxMemType42: o = 0, minMemType1: s = 0, maxMemType1: c = 0 } = e.tables.post || {};
-			return new I.Table("post", [
+			return new L.Table("post", [
 				{
 					name: "version",
 					type: "FIXED",
@@ -11476,42 +11476,42 @@ var Hd = {
 				}
 			]);
 		}
-		var yr = {
-			parse: _r,
-			make: vr
-		}, br = Array(9);
-		br[1] = function() {
+		var vr = {
+			parse: gr,
+			make: _r
+		}, yr = Array(9);
+		yr[1] = function() {
 			let e = this.offset + this.relativeOffset, t = this.parseUShort();
 			if (t === 1) return {
 				substFormat: 1,
-				coverage: this.parsePointer(L.coverage),
+				coverage: this.parsePointer(R.coverage),
 				deltaGlyphId: this.parseShort()
 			};
 			if (t === 2) return {
 				substFormat: 2,
-				coverage: this.parsePointer(L.coverage),
+				coverage: this.parsePointer(R.coverage),
 				substitute: this.parseOffset16List()
 			};
-			j.assert(!1, "0x" + e.toString(16) + ": lookup type 1 format must be 1 or 2.");
-		}, br[2] = function() {
+			M.assert(!1, "0x" + e.toString(16) + ": lookup type 1 format must be 1 or 2.");
+		}, yr[2] = function() {
 			let e = this.parseUShort();
-			return j.argument(e === 1, "GSUB Multiple Substitution Subtable identifier-format must be 1"), {
+			return M.argument(e === 1, "GSUB Multiple Substitution Subtable identifier-format must be 1"), {
 				substFormat: e,
-				coverage: this.parsePointer(L.coverage),
+				coverage: this.parsePointer(R.coverage),
 				sequences: this.parseListOfLists()
 			};
-		}, br[3] = function() {
+		}, yr[3] = function() {
 			let e = this.parseUShort();
-			return j.argument(e === 1, "GSUB Alternate Substitution Subtable identifier-format must be 1"), {
+			return M.argument(e === 1, "GSUB Alternate Substitution Subtable identifier-format must be 1"), {
 				substFormat: e,
-				coverage: this.parsePointer(L.coverage),
+				coverage: this.parsePointer(R.coverage),
 				alternateSets: this.parseListOfLists()
 			};
-		}, br[4] = function() {
+		}, yr[4] = function() {
 			let e = this.parseUShort();
-			return j.argument(e === 1, "GSUB ligature table identifier-format must be 1"), {
+			return M.argument(e === 1, "GSUB ligature table identifier-format must be 1"), {
 				substFormat: e,
-				coverage: this.parsePointer(L.coverage),
+				coverage: this.parsePointer(R.coverage),
 				ligatureSets: this.parseListOfLists(function() {
 					return {
 						ligGlyph: this.parseUShort(),
@@ -11520,32 +11520,32 @@ var Hd = {
 				})
 			};
 		};
-		var xr = {
-			sequenceIndex: L.uShort,
-			lookupListIndex: L.uShort
+		var br = {
+			sequenceIndex: R.uShort,
+			lookupListIndex: R.uShort
 		};
-		br[5] = function() {
+		yr[5] = function() {
 			let e = this.offset + this.relativeOffset, t = this.parseUShort();
 			if (t === 1) return {
 				substFormat: t,
-				coverage: this.parsePointer(L.coverage),
+				coverage: this.parsePointer(R.coverage),
 				ruleSets: this.parseListOfLists(function() {
 					let e = this.parseUShort(), t = this.parseUShort();
 					return {
 						input: this.parseUShortList(e - 1),
-						lookupRecords: this.parseRecordList(t, xr)
+						lookupRecords: this.parseRecordList(t, br)
 					};
 				})
 			};
 			if (t === 2) return {
 				substFormat: t,
-				coverage: this.parsePointer(L.coverage),
-				classDef: this.parsePointer(L.classDef),
+				coverage: this.parsePointer(R.coverage),
+				classDef: this.parsePointer(R.classDef),
 				classSets: this.parseListOfLists(function() {
 					let e = this.parseUShort(), t = this.parseUShort();
 					return {
 						classes: this.parseUShortList(e - 1),
-						lookupRecords: this.parseRecordList(t, xr)
+						lookupRecords: this.parseRecordList(t, br)
 					};
 				})
 			};
@@ -11553,86 +11553,86 @@ var Hd = {
 				let e = this.parseUShort(), n = this.parseUShort();
 				return {
 					substFormat: t,
-					coverages: this.parseList(e, L.pointer(L.coverage)),
-					lookupRecords: this.parseRecordList(n, xr)
+					coverages: this.parseList(e, R.pointer(R.coverage)),
+					lookupRecords: this.parseRecordList(n, br)
 				};
 			}
-			j.assert(!1, "0x" + e.toString(16) + ": lookup type 5 format must be 1, 2 or 3.");
-		}, br[6] = function() {
+			M.assert(!1, "0x" + e.toString(16) + ": lookup type 5 format must be 1, 2 or 3.");
+		}, yr[6] = function() {
 			let e = this.offset + this.relativeOffset, t = this.parseUShort();
 			if (t === 1) return {
 				substFormat: 1,
-				coverage: this.parsePointer(L.coverage),
+				coverage: this.parsePointer(R.coverage),
 				chainRuleSets: this.parseListOfLists(function() {
 					return {
 						backtrack: this.parseUShortList(),
 						input: this.parseUShortList(this.parseShort() - 1),
 						lookahead: this.parseUShortList(),
-						lookupRecords: this.parseRecordList(xr)
+						lookupRecords: this.parseRecordList(br)
 					};
 				})
 			};
 			if (t === 2) return {
 				substFormat: 2,
-				coverage: this.parsePointer(L.coverage),
-				backtrackClassDef: this.parsePointer(L.classDef),
-				inputClassDef: this.parsePointer(L.classDef),
-				lookaheadClassDef: this.parsePointer(L.classDef),
+				coverage: this.parsePointer(R.coverage),
+				backtrackClassDef: this.parsePointer(R.classDef),
+				inputClassDef: this.parsePointer(R.classDef),
+				lookaheadClassDef: this.parsePointer(R.classDef),
 				chainClassSet: this.parseListOfLists(function() {
 					return {
 						backtrack: this.parseUShortList(),
 						input: this.parseUShortList(this.parseShort() - 1),
 						lookahead: this.parseUShortList(),
-						lookupRecords: this.parseRecordList(xr)
+						lookupRecords: this.parseRecordList(br)
 					};
 				})
 			};
 			if (t === 3) return {
 				substFormat: 3,
-				backtrackCoverage: this.parseList(L.pointer(L.coverage)),
-				inputCoverage: this.parseList(L.pointer(L.coverage)),
-				lookaheadCoverage: this.parseList(L.pointer(L.coverage)),
-				lookupRecords: this.parseRecordList(xr)
+				backtrackCoverage: this.parseList(R.pointer(R.coverage)),
+				inputCoverage: this.parseList(R.pointer(R.coverage)),
+				lookaheadCoverage: this.parseList(R.pointer(R.coverage)),
+				lookupRecords: this.parseRecordList(br)
 			};
-			j.assert(!1, "0x" + e.toString(16) + ": lookup type 6 format must be 1, 2 or 3.");
-		}, br[7] = function() {
+			M.assert(!1, "0x" + e.toString(16) + ": lookup type 6 format must be 1, 2 or 3.");
+		}, yr[7] = function() {
 			let e = this.parseUShort();
-			j.argument(e === 1, "GSUB Extension Substitution subtable identifier-format must be 1");
-			let t = this.parseUShort(), n = new L(this.data, this.offset + this.parseULong());
+			M.argument(e === 1, "GSUB Extension Substitution subtable identifier-format must be 1");
+			let t = this.parseUShort(), n = new R(this.data, this.offset + this.parseULong());
 			return {
 				substFormat: 1,
 				lookupType: t,
-				extension: br[t].call(n)
+				extension: yr[t].call(n)
 			};
-		}, br[8] = function() {
+		}, yr[8] = function() {
 			let e = this.parseUShort();
-			return j.argument(e === 1, "GSUB Reverse Chaining Contextual Single Substitution Subtable identifier-format must be 1"), {
+			return M.argument(e === 1, "GSUB Reverse Chaining Contextual Single Substitution Subtable identifier-format must be 1"), {
 				substFormat: e,
-				coverage: this.parsePointer(L.coverage),
-				backtrackCoverage: this.parseList(L.pointer(L.coverage)),
-				lookaheadCoverage: this.parseList(L.pointer(L.coverage)),
+				coverage: this.parsePointer(R.coverage),
+				backtrackCoverage: this.parseList(R.pointer(R.coverage)),
+				lookaheadCoverage: this.parseList(R.pointer(R.coverage)),
 				substitutes: this.parseUShortList()
 			};
 		};
-		function Sr(e, t) {
+		function xr(e, t) {
 			t ||= 0;
-			let n = new L(e, t), r = n.parseVersion(1);
-			return j.argument(r === 1 || r === 1.1, "Unsupported GSUB table version."), r === 1 ? {
+			let n = new R(e, t), r = n.parseVersion(1);
+			return M.argument(r === 1 || r === 1.1, "Unsupported GSUB table version."), r === 1 ? {
 				version: r,
 				scripts: n.parseScriptList(),
 				features: n.parseFeatureList(),
-				lookups: n.parseLookupList(br)
+				lookups: n.parseLookupList(yr)
 			} : {
 				version: r,
 				scripts: n.parseScriptList(),
 				features: n.parseFeatureList(),
-				lookups: n.parseLookupList(br),
+				lookups: n.parseLookupList(yr),
 				variations: n.parseFeatureVariationsList()
 			};
 		}
-		var Cr = Array(9);
-		Cr[1] = function(e) {
-			if (e.substFormat === 1) return new I.Table("substitutionTable", [
+		var Sr = Array(9);
+		Sr[1] = function(e) {
+			if (e.substFormat === 1) return new L.Table("substitutionTable", [
 				{
 					name: "substFormat",
 					type: "USHORT",
@@ -11641,7 +11641,7 @@ var Hd = {
 				{
 					name: "coverage",
 					type: "TABLE",
-					value: new I.Coverage(e.coverage)
+					value: new L.Coverage(e.coverage)
 				},
 				{
 					name: "deltaGlyphID",
@@ -11649,70 +11649,70 @@ var Hd = {
 					value: e.deltaGlyphId
 				}
 			]);
-			if (e.substFormat === 2) return new I.Table("substitutionTable", [{
+			if (e.substFormat === 2) return new L.Table("substitutionTable", [{
 				name: "substFormat",
 				type: "USHORT",
 				value: 2
 			}, {
 				name: "coverage",
 				type: "TABLE",
-				value: new I.Coverage(e.coverage)
-			}].concat(I.ushortList("substitute", e.substitute)));
-			j.fail("Lookup type 1 substFormat must be 1 or 2.");
-		}, Cr[2] = function(e) {
-			return j.assert(e.substFormat === 1, "Lookup type 2 substFormat must be 1."), new I.Table("substitutionTable", [{
+				value: new L.Coverage(e.coverage)
+			}].concat(L.ushortList("substitute", e.substitute)));
+			M.fail("Lookup type 1 substFormat must be 1 or 2.");
+		}, Sr[2] = function(e) {
+			return M.assert(e.substFormat === 1, "Lookup type 2 substFormat must be 1."), new L.Table("substitutionTable", [{
 				name: "substFormat",
 				type: "USHORT",
 				value: 1
 			}, {
 				name: "coverage",
 				type: "TABLE",
-				value: new I.Coverage(e.coverage)
-			}].concat(I.tableList("seqSet", e.sequences, function(e) {
-				return new I.Table("sequenceSetTable", I.ushortList("sequence", e));
+				value: new L.Coverage(e.coverage)
+			}].concat(L.tableList("seqSet", e.sequences, function(e) {
+				return new L.Table("sequenceSetTable", L.ushortList("sequence", e));
 			})));
-		}, Cr[3] = function(e) {
-			return j.assert(e.substFormat === 1, "Lookup type 3 substFormat must be 1."), new I.Table("substitutionTable", [{
+		}, Sr[3] = function(e) {
+			return M.assert(e.substFormat === 1, "Lookup type 3 substFormat must be 1."), new L.Table("substitutionTable", [{
 				name: "substFormat",
 				type: "USHORT",
 				value: 1
 			}, {
 				name: "coverage",
 				type: "TABLE",
-				value: new I.Coverage(e.coverage)
-			}].concat(I.tableList("altSet", e.alternateSets, function(e) {
-				return new I.Table("alternateSetTable", I.ushortList("alternate", e));
+				value: new L.Coverage(e.coverage)
+			}].concat(L.tableList("altSet", e.alternateSets, function(e) {
+				return new L.Table("alternateSetTable", L.ushortList("alternate", e));
 			})));
-		}, Cr[4] = function(e) {
-			return j.assert(e.substFormat === 1, "Lookup type 4 substFormat must be 1."), new I.Table("substitutionTable", [{
+		}, Sr[4] = function(e) {
+			return M.assert(e.substFormat === 1, "Lookup type 4 substFormat must be 1."), new L.Table("substitutionTable", [{
 				name: "substFormat",
 				type: "USHORT",
 				value: 1
 			}, {
 				name: "coverage",
 				type: "TABLE",
-				value: new I.Coverage(e.coverage)
-			}].concat(I.tableList("ligSet", e.ligatureSets, function(e) {
-				return new I.Table("ligatureSetTable", I.tableList("ligature", e, function(e) {
-					return new I.Table("ligatureTable", [{
+				value: new L.Coverage(e.coverage)
+			}].concat(L.tableList("ligSet", e.ligatureSets, function(e) {
+				return new L.Table("ligatureSetTable", L.tableList("ligature", e, function(e) {
+					return new L.Table("ligatureTable", [{
 						name: "ligGlyph",
 						type: "USHORT",
 						value: e.ligGlyph
-					}].concat(I.ushortList("component", e.components, e.components.length + 1)));
+					}].concat(L.ushortList("component", e.components, e.components.length + 1)));
 				}));
 			})));
-		}, Cr[5] = function(e) {
-			if (e.substFormat === 1) return new I.Table("contextualSubstitutionTable", [{
+		}, Sr[5] = function(e) {
+			if (e.substFormat === 1) return new L.Table("contextualSubstitutionTable", [{
 				name: "substFormat",
 				type: "USHORT",
 				value: e.substFormat
 			}, {
 				name: "coverage",
 				type: "TABLE",
-				value: new I.Coverage(e.coverage)
-			}].concat(I.tableList("sequenceRuleSet", e.ruleSets, function(e) {
-				return e ? new I.Table("sequenceRuleSetTable", I.tableList("sequenceRule", e, function(e) {
-					let t = I.ushortList("seqLookup", [], e.lookupRecords.length).concat(I.ushortList("inputSequence", e.input, e.input.length + 1));
+				value: new L.Coverage(e.coverage)
+			}].concat(L.tableList("sequenceRuleSet", e.ruleSets, function(e) {
+				return e ? new L.Table("sequenceRuleSetTable", L.tableList("sequenceRule", e, function(e) {
+					let t = L.ushortList("seqLookup", [], e.lookupRecords.length).concat(L.ushortList("inputSequence", e.input, e.input.length + 1));
 					[t[0], t[1]] = [t[1], t[0]];
 					for (let n = 0; n < e.lookupRecords.length; n++) {
 						let r = e.lookupRecords[n];
@@ -11726,10 +11726,10 @@ var Hd = {
 							value: r.lookupListIndex
 						});
 					}
-					return new I.Table("sequenceRuleTable", t);
-				})) : new I.Table("NULL", null);
+					return new L.Table("sequenceRuleTable", t);
+				})) : new L.Table("NULL", null);
 			})));
-			if (e.substFormat === 2) return new I.Table("contextualSubstitutionTable", [
+			if (e.substFormat === 2) return new L.Table("contextualSubstitutionTable", [
 				{
 					name: "substFormat",
 					type: "USHORT",
@@ -11738,16 +11738,16 @@ var Hd = {
 				{
 					name: "coverage",
 					type: "TABLE",
-					value: new I.Coverage(e.coverage)
+					value: new L.Coverage(e.coverage)
 				},
 				{
 					name: "classDef",
 					type: "TABLE",
-					value: new I.ClassDef(e.classDef)
+					value: new L.ClassDef(e.classDef)
 				}
-			].concat(I.tableList("classSeqRuleSet", e.classSets, function(e) {
-				return e ? new I.Table("classSeqRuleSetTable", I.tableList("classSeqRule", e, function(e) {
-					let t = I.ushortList("classes", e.classes, e.classes.length + 1).concat(I.ushortList("seqLookupCount", [], e.lookupRecords.length));
+			].concat(L.tableList("classSeqRuleSet", e.classSets, function(e) {
+				return e ? new L.Table("classSeqRuleSetTable", L.tableList("classSeqRule", e, function(e) {
+					let t = L.ushortList("classes", e.classes, e.classes.length + 1).concat(L.ushortList("seqLookupCount", [], e.lookupRecords.length));
 					for (let n = 0; n < e.lookupRecords.length; n++) {
 						let r = e.lookupRecords[n];
 						t = t.concat({
@@ -11760,8 +11760,8 @@ var Hd = {
 							value: r.lookupListIndex
 						});
 					}
-					return new I.Table("classSeqRuleTable", t);
-				})) : new I.Table("NULL", null);
+					return new L.Table("classSeqRuleTable", t);
+				})) : new L.Table("NULL", null);
 			})));
 			if (e.substFormat === 3) {
 				let t = [{
@@ -11783,7 +11783,7 @@ var Hd = {
 					t.push({
 						name: "inputCoverage" + n,
 						type: "TABLE",
-						value: new I.Coverage(r)
+						value: new L.Coverage(r)
 					});
 				}
 				for (let n = 0; n < e.lookupRecords.length; n++) {
@@ -11798,21 +11798,21 @@ var Hd = {
 						value: r.lookupListIndex
 					});
 				}
-				return new I.Table("contextualSubstitutionTable", t);
+				return new L.Table("contextualSubstitutionTable", t);
 			}
-			j.assert(!1, "lookup type 5 format must be 1, 2 or 3.");
-		}, Cr[6] = function(e) {
-			if (e.substFormat === 1) return new I.Table("chainContextTable", [{
+			M.assert(!1, "lookup type 5 format must be 1, 2 or 3.");
+		}, Sr[6] = function(e) {
+			if (e.substFormat === 1) return new L.Table("chainContextTable", [{
 				name: "substFormat",
 				type: "USHORT",
 				value: e.substFormat
 			}, {
 				name: "coverage",
 				type: "TABLE",
-				value: new I.Coverage(e.coverage)
-			}].concat(I.tableList("chainRuleSet", e.chainRuleSets, function(e) {
-				return new I.Table("chainRuleSetTable", I.tableList("chainRule", e, function(e) {
-					let t = I.ushortList("backtrackGlyph", e.backtrack, e.backtrack.length).concat(I.ushortList("inputGlyph", e.input, e.input.length + 1)).concat(I.ushortList("lookaheadGlyph", e.lookahead, e.lookahead.length)).concat(I.ushortList("substitution", [], e.lookupRecords.length));
+				value: new L.Coverage(e.coverage)
+			}].concat(L.tableList("chainRuleSet", e.chainRuleSets, function(e) {
+				return new L.Table("chainRuleSetTable", L.tableList("chainRule", e, function(e) {
+					let t = L.ushortList("backtrackGlyph", e.backtrack, e.backtrack.length).concat(L.ushortList("inputGlyph", e.input, e.input.length + 1)).concat(L.ushortList("lookaheadGlyph", e.lookahead, e.lookahead.length)).concat(L.ushortList("substitution", [], e.lookupRecords.length));
 					for (let n = 0; n < e.lookupRecords.length; n++) {
 						let r = e.lookupRecords[n];
 						t = t.concat({
@@ -11825,10 +11825,10 @@ var Hd = {
 							value: r.lookupListIndex
 						});
 					}
-					return new I.Table("chainRuleTable", t);
+					return new L.Table("chainRuleTable", t);
 				}));
 			})));
-			if (e.substFormat === 2) j.assert(!1, "lookup type 6 format 2 is not yet supported.");
+			if (e.substFormat === 2) M.assert(!1, "lookup type 6 format 2 is not yet supported.");
 			else if (e.substFormat === 3) {
 				let t = [{
 					name: "substFormat",
@@ -11845,7 +11845,7 @@ var Hd = {
 					t.push({
 						name: "backtrackCoverage" + n,
 						type: "TABLE",
-						value: new I.Coverage(r)
+						value: new L.Coverage(r)
 					});
 				}
 				t.push({
@@ -11858,7 +11858,7 @@ var Hd = {
 					t.push({
 						name: "inputCoverage" + n,
 						type: "TABLE",
-						value: new I.Coverage(r)
+						value: new L.Coverage(r)
 					});
 				}
 				t.push({
@@ -11871,7 +11871,7 @@ var Hd = {
 					t.push({
 						name: "lookaheadCoverage" + n,
 						type: "TABLE",
-						value: new I.Coverage(r)
+						value: new L.Coverage(r)
 					});
 				}
 				t.push({
@@ -11891,12 +11891,12 @@ var Hd = {
 						value: r.lookupListIndex
 					});
 				}
-				return new I.Table("chainContextTable", t);
+				return new L.Table("chainContextTable", t);
 			}
-			j.assert(!1, "lookup type 6 format must be 1, 2 or 3.");
+			M.assert(!1, "lookup type 6 format must be 1, 2 or 3.");
 		};
-		function wr(e) {
-			return new I.Table("GSUB", [
+		function Cr(e) {
+			return new L.Table("GSUB", [
 				{
 					name: "version",
 					type: "ULONG",
@@ -11905,36 +11905,36 @@ var Hd = {
 				{
 					name: "scripts",
 					type: "TABLE",
-					value: new I.ScriptList(e.scripts)
+					value: new L.ScriptList(e.scripts)
 				},
 				{
 					name: "features",
 					type: "TABLE",
-					value: new I.FeatureList(e.features)
+					value: new L.FeatureList(e.features)
 				},
 				{
 					name: "lookups",
 					type: "TABLE",
-					value: new I.LookupList(e.lookups, Cr)
+					value: new L.LookupList(e.lookups, Sr)
 				}
 			]);
 		}
-		var Tr = {
-			parse: Sr,
-			make: wr
+		var wr = {
+			parse: xr,
+			make: Cr
 		};
-		function Er(e, t) {
-			let n = new R.Parser(e, t), r = n.parseULong();
-			j.argument(r === 1, "Unsupported META table version."), n.parseULong(), n.parseULong();
+		function Tr(e, t) {
+			let n = new z.Parser(e, t), r = n.parseULong();
+			M.argument(r === 1, "Unsupported META table version."), n.parseULong(), n.parseULong();
 			let i = n.parseULong(), a = {};
 			for (let r = 0; r < i; r++) {
 				let r = n.parseTag(), i = n.parseULong(), o = n.parseULong();
-				r === "appl" || r === "bild" || (a[r] = _e.UTF8(e, t + i, o));
+				r === "appl" || r === "bild" || (a[r] = ge.UTF8(e, t + i, o));
 			}
 			return a;
 		}
-		function Dr(e) {
-			let t = Object.keys(e).length, n = "", r = 16 + t * 12, i = new I.Table("meta", [
+		function Er(e) {
+			let t = Object.keys(e).length, n = "", r = 16 + t * 12, i = new L.Table("meta", [
 				{
 					name: "version",
 					type: "ULONG",
@@ -11978,33 +11978,33 @@ var Hd = {
 				value: n
 			}), i;
 		}
-		var Or = {
-			parse: Er,
-			make: Dr
+		var Dr = {
+			parse: Tr,
+			make: Er
 		};
-		function kr(e, t) {
-			let n = new L(e, t), r = n.parseUShort();
+		function Or(e, t) {
+			let n = new R(e, t), r = n.parseUShort();
 			r !== 0 && console.warn("Only COLRv0 is currently fully supported. A subset of color glyphs might be available in this font if provided in the v0 format.");
 			let i = n.parseUShort(), a = n.parseOffset32(), o = n.parseOffset32(), s = n.parseUShort();
 			n.relativeOffset = a;
 			let c = n.parseRecordList(i, {
-				glyphID: L.uShort,
-				firstLayerIndex: L.uShort,
-				numLayers: L.uShort
+				glyphID: R.uShort,
+				firstLayerIndex: R.uShort,
+				numLayers: R.uShort
 			});
 			return n.relativeOffset = o, {
 				version: r,
 				baseGlyphRecords: c,
 				layerRecords: n.parseRecordList(s, {
-					glyphID: L.uShort,
-					paletteIndex: L.uShort
+					glyphID: R.uShort,
+					paletteIndex: R.uShort
 				})
 			};
 		}
-		function Ar({ version: e = 0, baseGlyphRecords: t = [], layerRecords: n = [] }) {
-			j.argument(e === 0, "Only COLRv0 supported.");
+		function kr({ version: e = 0, baseGlyphRecords: t = [], layerRecords: n = [] }) {
+			M.argument(e === 0, "Only COLRv0 supported.");
 			let r = 14 + t.length * 6;
-			return new I.Table("COLR", [
+			return new L.Table("COLR", [
 				{
 					name: "version",
 					type: "USHORT",
@@ -12058,11 +12058,11 @@ var Hd = {
 				}]).flat()
 			]);
 		}
-		var jr = {
-			parse: kr,
-			make: Ar
+		var Ar = {
+			parse: Or,
+			make: kr
 		};
-		function Mr(e, t) {
+		function jr(e, t) {
 			return [
 				{
 					name: "tag_" + e,
@@ -12096,13 +12096,13 @@ var Hd = {
 				}
 			];
 		}
-		function Nr(e, t, n) {
-			let r = {}, i = new R.Parser(e, t);
+		function Mr(e, t, n) {
+			let r = {}, i = new z.Parser(e, t);
 			r.tag = i.parseTag(), r.minValue = i.parseFixed(), r.defaultValue = i.parseFixed(), r.maxValue = i.parseFixed(), i.skip("uShort", 1);
 			let a = i.parseUShort();
-			return r.axisNameID = a, r.name = ft(n, a), r;
+			return r.axisNameID = a, r.name = dt(n, a), r;
 		}
-		function Pr(e, t, n, r = {}) {
+		function Nr(e, t, n, r = {}) {
 			let i = [{
 				name: "nameID_" + e,
 				type: "USHORT",
@@ -12126,16 +12126,16 @@ var Hd = {
 				value: t.postScriptNameID === void 0 ? 65535 : t.postScriptNameID
 			}), i;
 		}
-		function Fr(e, t, n, r, i) {
-			let a = {}, o = new R.Parser(e, t), s = o.parseUShort();
-			a.subfamilyNameID = s, a.name = ft(r, s, [2, 17]), o.skip("uShort", 1), a.coordinates = {};
+		function Pr(e, t, n, r, i) {
+			let a = {}, o = new z.Parser(e, t), s = o.parseUShort();
+			a.subfamilyNameID = s, a.name = dt(r, s, [2, 17]), o.skip("uShort", 1), a.coordinates = {};
 			for (let e = 0; e < n.length; ++e) a.coordinates[n[e].tag] = o.parseFixed();
 			if (o.relativeOffset === i) return a.postScriptNameID = void 0, a.postScriptName = void 0, a;
 			let c = o.parseUShort();
-			return a.postScriptNameID = c == 65535 ? void 0 : c, a.postScriptName = a.postScriptNameID === void 0 ? "" : ft(r, c, [6]), a;
+			return a.postScriptNameID = c == 65535 ? void 0 : c, a.postScriptName = a.postScriptNameID === void 0 ? "" : dt(r, c, [6]), a;
 		}
-		function Ir(e, t) {
-			let n = new I.Table("fvar", [
+		function Fr(e, t) {
+			let n = new L.Table("fvar", [
 				{
 					name: "version",
 					type: "ULONG",
@@ -12173,51 +12173,51 @@ var Hd = {
 				}
 			]);
 			n.offsetToData = n.sizeOf();
-			for (let r = 0; r < e.axes.length; r++) n.fields = n.fields.concat(Mr(r, e.axes[r], t));
+			for (let r = 0; r < e.axes.length; r++) n.fields = n.fields.concat(jr(r, e.axes[r], t));
 			let r = {};
 			for (let t = 0; t < e.instances.length; t++) if (e.instances[t].postScriptNameID !== void 0) {
 				n.instanceSize += 2, r.postScriptNameID = !0;
 				break;
 			}
-			for (let t = 0; t < e.instances.length; t++) n.fields = n.fields.concat(Pr(t, e.instances[t], e.axes, r));
+			for (let t = 0; t < e.instances.length; t++) n.fields = n.fields.concat(Nr(t, e.instances[t], e.axes, r));
 			return n;
 		}
-		function Lr(e, t, n) {
-			let r = new R.Parser(e, t), i = r.parseULong();
-			j.argument(i === 65536, "Unsupported fvar table version.");
+		function Ir(e, t, n) {
+			let r = new z.Parser(e, t), i = r.parseULong();
+			M.argument(i === 65536, "Unsupported fvar table version.");
 			let a = r.parseOffset16();
 			r.skip("uShort", 1);
 			let o = r.parseUShort(), s = r.parseUShort(), c = r.parseUShort(), l = r.parseUShort(), u = [];
-			for (let r = 0; r < o; r++) u.push(Nr(e, t + a + r * s, n));
+			for (let r = 0; r < o; r++) u.push(Mr(e, t + a + r * s, n));
 			let d = [], f = t + a + o * s;
-			for (let t = 0; t < c; t++) d.push(Fr(e, f + t * l, u, n, l));
+			for (let t = 0; t < c; t++) d.push(Pr(e, f + t * l, u, n, l));
 			return {
 				axes: u,
 				instances: d
 			};
 		}
-		var Rr = {
-			make: Ir,
-			parse: Lr
-		}, zr = {
-			tag: L.tag,
-			nameID: L.uShort,
-			ordering: L.uShort
-		}, Br = [
+		var Lr = {
+			make: Fr,
+			parse: Ir
+		}, Rr = {
+			tag: R.tag,
+			nameID: R.uShort,
+			ordering: R.uShort
+		}, zr = [
 			,
 			,
 			,
 			,
 			,
 		];
-		Br[1] = function() {
+		zr[1] = function() {
 			return {
 				axisIndex: this.parseUShort(),
 				flags: this.parseUShort(),
 				valueNameID: this.parseUShort(),
 				value: this.parseFixed()
 			};
-		}, Br[2] = function() {
+		}, zr[2] = function() {
 			return {
 				axisIndex: this.parseUShort(),
 				flags: this.parseUShort(),
@@ -12226,7 +12226,7 @@ var Hd = {
 				rangeMinValue: this.parseFixed(),
 				rangeMaxValue: this.parseFixed()
 			};
-		}, Br[3] = function() {
+		}, zr[3] = function() {
 			return {
 				axisIndex: this.parseUShort(),
 				flags: this.parseUShort(),
@@ -12234,7 +12234,7 @@ var Hd = {
 				value: this.parseFixed(),
 				linkedValue: this.parseFixed()
 			};
-		}, Br[4] = function() {
+		}, zr[4] = function() {
 			let e = this.parseUShort();
 			return {
 				flags: this.parseUShort(),
@@ -12247,21 +12247,21 @@ var Hd = {
 				})
 			};
 		};
-		function Vr() {
-			let e = this.parseUShort(), t = Br[e], n = { format: e };
+		function Br() {
+			let e = this.parseUShort(), t = zr[e], n = { format: e };
 			return t === void 0 ? (console.warn(`Unknown axis value table format ${e}`), n) : Object.assign(n, this.parseStruct(t.bind(this)));
 		}
-		function Hr(e, t, n) {
+		function Vr(e, t, n) {
 			t ||= 0;
-			let r = new R.Parser(e, t), i = r.parseUShort(), a = r.parseUShort();
+			let r = new z.Parser(e, t), i = r.parseUShort(), a = r.parseUShort();
 			i !== 1 && console.warn(`Unsupported STAT table version ${i}.${a}`);
 			let o = [i, a], s = r.parseUShort(), c = r.parseUShort(), l = r.parseOffset32(), u = r.parseUShort(), d = r.parseOffset32(), f = i > 1 || a > 0 ? r.parseUShort() : void 0;
-			n !== void 0 && j.argument(c >= n.axes.length, "STAT axis count must be greater than or equal to fvar axis count"), u > 0 && j.argument(c >= 0, "STAT axis count must be greater than 0 if STAT axis value count is greater than 0");
+			n !== void 0 && M.argument(c >= n.axes.length, "STAT axis count must be greater than or equal to fvar axis count"), u > 0 && M.argument(c >= 0, "STAT axis count must be greater than 0 if STAT axis value count is greater than 0");
 			let p = [];
-			for (let e = 0; e < c; e++) r.offset = t + l, r.relativeOffset = e * s, p.push(r.parseStruct(zr));
+			for (let e = 0; e < c; e++) r.offset = t + l, r.relativeOffset = e * s, p.push(r.parseStruct(Rr));
 			r.offset = t, r.relativeOffset = d;
 			let m = r.parseUShortList(u), h = [];
-			for (let e = 0; e < u; e++) r.offset = t + d, r.relativeOffset = m[e], h.push(Vr.apply(r));
+			for (let e = 0; e < u; e++) r.offset = t + d, r.relativeOffset = m[e], h.push(Br.apply(r));
 			return {
 				version: o,
 				axes: p,
@@ -12269,14 +12269,14 @@ var Hd = {
 				elidedFallbackNameID: f
 			};
 		}
-		var Ur = [
+		var Hr = [
 			,
 			,
 			,
 			,
 			,
 		];
-		Ur[1] = function(e, t) {
+		Hr[1] = function(e, t) {
 			return [
 				{
 					name: `format${e}`,
@@ -12304,7 +12304,7 @@ var Hd = {
 					value: t.value
 				}
 			];
-		}, Ur[2] = function(e, t) {
+		}, Hr[2] = function(e, t) {
 			return [
 				{
 					name: `format${e}`,
@@ -12342,7 +12342,7 @@ var Hd = {
 					value: t.rangeMaxValue
 				}
 			];
-		}, Ur[3] = function(e, t) {
+		}, Hr[3] = function(e, t) {
 			return [
 				{
 					name: `format${e}`,
@@ -12375,7 +12375,7 @@ var Hd = {
 					value: t.linkedValue
 				}
 			];
-		}, Ur[4] = function(e, t) {
+		}, Hr[4] = function(e, t) {
 			let n = [
 				{
 					name: `format${e}`,
@@ -12409,8 +12409,8 @@ var Hd = {
 			}]);
 			return n;
 		};
-		function Wr(e, t) {
-			return new I.Record("axisRecord_" + e, [
+		function Ur(e, t) {
+			return new L.Record("axisRecord_" + e, [
 				{
 					name: "axisTag_" + e,
 					type: "TAG",
@@ -12428,14 +12428,14 @@ var Hd = {
 				}
 			]);
 		}
-		function Gr(e, t) {
-			let n = t.format, r = Ur[n];
-			j.argument(r !== void 0, `Unknown axis value table format ${n}`);
+		function Wr(e, t) {
+			let n = t.format, r = Hr[n];
+			M.argument(r !== void 0, `Unknown axis value table format ${n}`);
 			let i = r(e, t);
-			return new I.Table("axisValueTable_" + e, i);
+			return new L.Table("axisValueTable_" + e, i);
 		}
-		function Kr(e) {
-			let t = new I.Table("STAT", [
+		function Gr(e) {
+			let t = new L.Table("STAT", [
 				{
 					name: "majorVersion",
 					type: "USHORT",
@@ -12479,12 +12479,12 @@ var Hd = {
 			]);
 			t.designAxesOffset = t.offsetToAxisValueOffsets = t.sizeOf();
 			for (let n = 0; n < e.axes.length; n++) {
-				let r = Wr(n, e.axes[n]);
+				let r = Ur(n, e.axes[n]);
 				t.offsetToAxisValueOffsets += r.sizeOf(), t.fields = t.fields.concat(r.fields);
 			}
 			let n = [], r = [], i = e.values.length * 2;
 			for (let t = 0; t < e.values.length; t++) {
-				let a = Gr(t, e.values[t]);
+				let a = Wr(t, e.values[t]);
 				n.push({
 					name: "offset_" + t,
 					type: "USHORT",
@@ -12493,12 +12493,12 @@ var Hd = {
 			}
 			return t.fields = t.fields.concat(n), t.fields = t.fields.concat(r), t;
 		}
-		var qr = {
-			make: Kr,
-			parse: Hr
+		var Kr = {
+			make: Gr,
+			parse: Vr
 		};
-		function Jr(e, t) {
-			return new I.Record("axisValueMap_" + e, [{
+		function qr(e, t) {
+			return new L.Record("axisValueMap_" + e, [{
 				name: "fromCoordinate_" + e,
 				type: "F2DOT14",
 				value: t.fromCoordinate
@@ -12508,21 +12508,21 @@ var Hd = {
 				value: t.toCoordinate
 			}]);
 		}
-		function Yr(e, t) {
-			let n = new I.Record("segmentMap_" + e, [{
+		function Jr(e, t) {
+			let n = new L.Record("segmentMap_" + e, [{
 				name: "positionMapCount_" + e,
 				type: "USHORT",
 				value: t.axisValueMaps.length
 			}]), r = [];
 			for (let n = 0; n < t.axisValueMaps.length; n++) {
-				let i = Jr(`${e}_${n}`, t.axisValueMaps[n]);
+				let i = qr(`${e}_${n}`, t.axisValueMaps[n]);
 				r = r.concat(i.fields);
 			}
 			return n.fields = n.fields.concat(r), n;
 		}
-		function Xr(e, t) {
-			j.argument(e.axisSegmentMaps.length === t.axes.length, "avar axis count must correspond to fvar axis count");
-			let n = new I.Table("avar", [
+		function Yr(e, t) {
+			M.argument(e.axisSegmentMaps.length === t.axes.length, "avar axis count must correspond to fvar axis count");
+			let n = new L.Table("avar", [
 				{
 					name: "majorVersion",
 					type: "USHORT",
@@ -12545,17 +12545,17 @@ var Hd = {
 				}
 			]);
 			for (let t = 0; t < e.axisSegmentMaps.length; t++) {
-				let r = Yr(t, e.axisSegmentMaps[t]);
+				let r = Jr(t, e.axisSegmentMaps[t]);
 				n.fields = n.fields.concat(r.fields);
 			}
 			return n;
 		}
-		function Zr(e, t, n) {
+		function Xr(e, t, n) {
 			t ||= 0;
-			let r = new L(e, t), i = r.parseUShort(), a = r.parseUShort();
+			let r = new R(e, t), i = r.parseUShort(), a = r.parseUShort();
 			i !== 1 && console.warn(`Unsupported avar table version ${i}.${a}`), r.skip("uShort", 1);
 			let o = r.parseUShort();
-			j.argument(o === n.axes.length, "avar axis count must correspond to fvar axis count");
+			M.argument(o === n.axes.length, "avar axis count must correspond to fvar axis count");
 			let s = [];
 			for (let e = 0; e < o; e++) {
 				let e = [], t = r.parseUShort();
@@ -12573,26 +12573,26 @@ var Hd = {
 				axisSegmentMaps: s
 			};
 		}
-		var Qr = {
-			make: Xr,
-			parse: Zr
+		var Zr = {
+			make: Yr,
+			parse: Xr
 		};
-		function $r(e, t, n, r) {
-			let i = new R.Parser(e, t), a = i.parseTupleVariationStore(i.relativeOffset, n.axes.length, "cvar", r), o = i.parseUShort(), s = i.parseUShort();
+		function Qr(e, t, n, r) {
+			let i = new z.Parser(e, t), a = i.parseTupleVariationStore(i.relativeOffset, n.axes.length, "cvar", r), o = i.parseUShort(), s = i.parseUShort();
 			return o !== 1 && console.warn(`Unsupported cvar table version ${o}.${s}`), {
 				version: [o, s],
 				...a
 			};
 		}
-		function ei() {
+		function $r() {
 			console.warn("Writing of cvar tables is not yet supported.");
 		}
-		var ti = {
-			make: ei,
-			parse: $r
+		var ei = {
+			make: $r,
+			parse: Qr
 		};
-		function ni(e, t, n, r) {
-			let i = new R.Parser(e, t), a = i.parseUShort(), o = i.parseUShort();
+		function ti(e, t, n, r) {
+			let i = new z.Parser(e, t), a = i.parseUShort(), o = i.parseUShort();
 			a !== 1 && console.warn(`Unsupported gvar table version ${a}.${o}`);
 			let s = i.parseUShort();
 			s !== n.axes.length && console.warn(`axisCount ${s} in gvar table does not match the number of axes ${n.axes.length} in the fvar table!`);
@@ -12605,24 +12605,24 @@ var Hd = {
 				glyphVariations: u
 			};
 		}
-		function ri() {
+		function ni() {
 			console.warn("Writing of gvar tables is not yet supported.");
 		}
-		var ii = {
-			make: ri,
-			parse: ni
+		var ri = {
+			make: ni,
+			parse: ti
 		};
-		function ai(e, t) {
-			let n = {}, r = new R.Parser(e, t);
-			n.version = r.parseUShort(), j.argument(n.version <= 1, "Unsupported gasp table version."), n.numRanges = r.parseUShort(), n.gaspRanges = [];
+		function ii(e, t) {
+			let n = {}, r = new z.Parser(e, t);
+			n.version = r.parseUShort(), M.argument(n.version <= 1, "Unsupported gasp table version."), n.numRanges = r.parseUShort(), n.gaspRanges = [];
 			for (let e = 0; e < n.numRanges; e++) n.gaspRanges[e] = {
 				rangeMaxPPEM: r.parseUShort(),
 				rangeGaspBehavior: r.parseUShort()
 			};
 			return n;
 		}
-		function oi(e) {
-			let t = new I.Table("gasp", [{
+		function ai(e) {
+			let t = new L.Table("gasp", [{
 				name: "version",
 				type: "USHORT",
 				value: 1
@@ -12642,12 +12642,12 @@ var Hd = {
 			});
 			return t;
 		}
-		var si = {
-			parse: ai,
-			make: oi
+		var oi = {
+			parse: ii,
+			make: ai
 		};
-		function ci(e, t) {
-			let n = /* @__PURE__ */ new Map(), r = e.buffer, i = new L(e, t);
+		function si(e, t) {
+			let n = /* @__PURE__ */ new Map(), r = e.buffer, i = new R(e, t);
 			if (i.parseUShort() !== 0) return n;
 			i.relativeOffset = i.parseOffset32();
 			let a = e.byteOffset + t + i.relativeOffset, o = i.parseUShort(), s = /* @__PURE__ */ new Map();
@@ -12658,7 +12658,7 @@ var Hd = {
 			}
 			return n;
 		}
-		function li(e) {
+		function ci(e) {
 			let t = Array.from(e.keys()).sort(), n = [], r = [], i = /* @__PURE__ */ new Map(), a = 0, o = { endGlyphID: null };
 			for (let s = 0, c = t.length; s < c; s++) {
 				let c = t[s], l = e.get(c), u = i.get(l);
@@ -12712,23 +12712,23 @@ var Hd = {
 				type: "LITERAL",
 				value: r[e]
 			};
-			return new I.Table("SVG ", u);
+			return new L.Table("SVG ", u);
 		}
-		var ui = {
-			make: li,
-			parse: ci
+		var li = {
+			make: ci,
+			parse: si
 		};
-		function di(e) {
+		function ui(e) {
 			return Math.log(e) / Math.log(2) | 0;
 		}
-		function fi(e) {
+		function di(e) {
 			for (; e.length % 4 != 0;) e.push(0);
 			let t = 0;
 			for (let n = 0; n < e.length; n += 4) t += (e[n] << 24) + (e[n + 1] << 16) + (e[n + 2] << 8) + e[n + 3];
 			return t %= 2 ** 32, t;
 		}
-		function pi(e, t, n, r) {
-			return new I.Record("Table Record", [
+		function fi(e, t, n, r) {
+			return new L.Record("Table Record", [
 				{
 					name: "tag",
 					type: "TAG",
@@ -12751,8 +12751,8 @@ var Hd = {
 				}
 			]);
 		}
-		function mi(e) {
-			let t = new I.Table("sfnt", [
+		function pi(e) {
+			let t = new L.Table("sfnt", [
 				{
 					name: "version",
 					type: "TAG",
@@ -12780,9 +12780,9 @@ var Hd = {
 				}
 			]);
 			t.tables = e, t.numTables = e.length;
-			let n = 2 ** di(t.numTables);
-			t.searchRange = 16 * n, t.entrySelector = di(n), t.rangeShift = t.numTables * 16 - t.searchRange;
-			let r = [], i = [], a = t.sizeOf() + pi().sizeOf() * t.numTables;
+			let n = 2 ** ui(t.numTables);
+			t.searchRange = 16 * n, t.entrySelector = ui(n), t.rangeShift = t.numTables * 16 - t.searchRange;
+			let r = [], i = [], a = t.sizeOf() + fi().sizeOf() * t.numTables;
 			for (; a % 4 != 0;) a += 1, i.push({
 				name: "padding",
 				type: "BYTE",
@@ -12790,8 +12790,8 @@ var Hd = {
 			});
 			for (let t = 0; t < e.length; t += 1) {
 				let n = e[t];
-				j.argument(n.tableName.length === 4, "Table name" + n.tableName + " is invalid.");
-				let o = n.sizeOf(), s = pi(n.tableName, fi(n.encode()), a, o);
+				M.argument(n.tableName.length === 4, "Table name" + n.tableName + " is invalid.");
+				let o = n.sizeOf(), s = fi(n.tableName, di(n.encode()), a, o);
 				for (r.push({
 					name: s.tag + " Table Record",
 					type: "RECORD",
@@ -12800,7 +12800,7 @@ var Hd = {
 					name: n.tableName + " table",
 					type: "RECORD",
 					value: n
-				}), a += o, j.argument(!isNaN(a), "Something went wrong calculating the offset."); a % 4 != 0;) a += 1, i.push({
+				}), a += o, M.argument(!isNaN(a), "Something went wrong calculating the offset."); a % 4 != 0;) a += 1, i.push({
 					name: "padding",
 					type: "BYTE",
 					value: 0
@@ -12810,25 +12810,25 @@ var Hd = {
 				return e.value.tag > t.value.tag ? 1 : -1;
 			}), t.fields = t.fields.concat(r), t.fields = t.fields.concat(i), t;
 		}
-		function hi(e, t, n) {
+		function mi(e, t, n) {
 			for (let n = 0; n < t.length; n += 1) {
 				let r = e.charToGlyphIndex(t[n]);
 				if (r > 0) return e.glyphs.get(r).getMetrics();
 			}
 			return n;
 		}
-		function gi(e) {
+		function hi(e) {
 			let t = 0;
 			for (let n = 0; n < e.length; n += 1) t += e[n];
 			return t / e.length;
 		}
-		function _i(e) {
+		function gi(e) {
 			let t = [], n = [], r = [], i = [], a = [], o = [], s = [], c, l = 0, u = 0, d = 0, f = 0, p = 0;
 			for (let m = 0; m < e.glyphs.length; m += 1) {
 				let h = e.glyphs.get(m), g = h.unicode | 0;
 				if (isNaN(h.advanceWidth)) throw Error("Glyph " + h.name + " (" + m + "): advanceWidth is not a number.");
 				(c > g || c === void 0) && g > 0 && (c = g), l < g && (l = g);
-				let _ = gr.getUnicodeRange(g);
+				let _ = hr.getUnicodeRange(g);
 				if (_ < 32) u |= 1 << _;
 				else if (_ < 64) d |= 1 << _ - 32;
 				else if (_ < 96) f |= 1 << _ - 64;
@@ -12844,7 +12844,7 @@ var Hd = {
 				xMax: Math.max.apply(null, r),
 				yMax: Math.max.apply(null, i),
 				advanceWidthMax: Math.max.apply(null, a),
-				advanceWidthAvg: gi(a),
+				advanceWidthAvg: hi(a),
 				minLeftSideBearing: Math.min.apply(null, o),
 				maxLeftSideBearing: Math.max.apply(null, o),
 				minRightSideBearing: Math.min.apply(null, s)
@@ -12852,7 +12852,7 @@ var Hd = {
 			m.ascender = e.ascender, m.descender = e.descender;
 			let h = 0;
 			e.weightClass >= 600 && (h |= e.macStyleValues.BOLD), e.italicAngle < 0 && (h |= e.macStyleValues.ITALIC);
-			let g = Zn.make({
+			let g = Xn.make({
 				flags: 3,
 				unitsPerEm: e.unitsPerEm,
 				xMin: m.xMin,
@@ -12862,7 +12862,7 @@ var Hd = {
 				lowestRecPPEM: 3,
 				macStyle: h,
 				createdTimestamp: e.createdTimestamp
-			}), _ = er.make({
+			}), _ = $n.make({
 				ascender: m.ascender,
 				descender: m.descender,
 				advanceWidthMax: m.advanceWidthMax,
@@ -12870,7 +12870,7 @@ var Hd = {
 				minRightSideBearing: m.minRightSideBearing,
 				xMaxExtent: m.maxLeftSideBearing + (m.xMax - m.xMin),
 				numberOfHMetrics: e.glyphs.length
-			}), v = dr.make(e.glyphs.length), y = gr.make(Object.assign({
+			}), v = ur.make(e.glyphs.length), y = hr.make(Object.assign({
 				xAvgCharWidth: Math.round(m.advanceWidthAvg),
 				usFirstCharIndex: c,
 				usLastCharIndex: l,
@@ -12884,11 +12884,11 @@ var Hd = {
 				usWinAscent: m.yMax,
 				usWinDescent: Math.abs(m.yMin),
 				ulCodePageRange1: 1,
-				sxHeight: hi(e, "xyvw", { yMax: Math.round(m.ascender / 2) }).yMax,
-				sCapHeight: hi(e, "HIKLEFJMNTZBDPRAGOQSUVWXY", m).yMax,
+				sxHeight: mi(e, "xyvw", { yMax: Math.round(m.ascender / 2) }).yMax,
+				sCapHeight: mi(e, "HIKLEFJMNTZBDPRAGOQSUVWXY", m).yMax,
 				usDefaultChar: e.hasChar(" ") ? 32 : 0,
 				usBreakChar: e.hasChar(" ") ? 32 : 0
-			}, e.tables.os2)), b = ar.make(e.glyphs), x = Ct.make(e.glyphs), S = e.getEnglishName("fontFamily"), C = e.getEnglishName("fontSubfamily"), w = S + " " + C, ee = e.getEnglishName("postScriptName");
+			}, e.tables.os2)), b = ir.make(e.glyphs), x = St.make(e.glyphs), S = e.getEnglishName("fontFamily"), C = e.getEnglishName("fontSubfamily"), w = S + " " + C, ee = e.getEnglishName("postScriptName");
 			ee ||= S.replace(/\s/g, "") + "-" + C;
 			let T = {};
 			for (let t in e.names) T[t] = e.names[t];
@@ -12902,7 +12902,7 @@ var Hd = {
 				T[t].postScriptName || (T[t].postScriptName = { en: ee });
 			}
 			T.unicode.preferredFamily || (T.unicode.preferredFamily = E.fontFamily || D.fontFamily || O.fontFamily), T.macintosh.preferredFamily || (T.macintosh.preferredFamily = D.fontFamily || E.fontFamily || O.fontFamily), T.windows.preferredFamily || (T.windows.preferredFamily = O.fontFamily || E.fontFamily || D.fontFamily), T.unicode.preferredSubfamily || (T.unicode.preferredSubfamily = E.fontSubfamily || D.fontSubfamily || O.fontSubfamily), T.macintosh.preferredSubfamily || (T.macintosh.preferredSubfamily = D.fontSubfamily || E.fontSubfamily || O.fontSubfamily), T.windows.preferredSubfamily || (T.windows.preferredSubfamily = O.fontSubfamily || E.fontSubfamily || D.fontSubfamily);
-			let te = [], ne = pt.make(T, te), re = te.length > 0 ? cr.make(te) : void 0, ie = yr.make(e), ae = Jn.make(e.glyphs, {
+			let te = [], ne = ft.make(T, te), re = te.length > 0 ? sr.make(te) : void 0, ie = vr.make(e), ae = qn.make(e.glyphs, {
 				version: e.getEnglishName("version"),
 				fullName: w,
 				familyName: S,
@@ -12916,7 +12916,7 @@ var Hd = {
 					m.advanceWidthMax
 				],
 				topDict: e.tables.cff && e.tables.cff.topDict || {}
-			}), k = e.metas && Object.keys(e.metas).length > 0 ? Or.make(e.metas) : void 0, oe = [
+			}), k = e.metas && Object.keys(e.metas).length > 0 ? Dr.make(e.metas) : void 0, A = [
 				g,
 				_,
 				v,
@@ -12927,44 +12927,44 @@ var Hd = {
 				ae,
 				b
 			];
-			re && oe.push(re);
-			let se = {
-				gsub: Tr,
-				cpal: Xt,
-				colr: jr,
-				stat: qr,
-				avar: Qr,
-				cvar: ti,
-				fvar: Rr,
-				gvar: ii,
-				gasp: si,
-				svg: ui
-			}, ce = {
+			re && A.push(re);
+			let oe = {
+				gsub: wr,
+				cpal: Yt,
+				colr: Ar,
+				stat: Kr,
+				avar: Zr,
+				cvar: ei,
+				fvar: Lr,
+				gvar: ri,
+				gasp: oi,
+				svg: li
+			}, se = {
 				avar: [e.tables.fvar],
 				fvar: [e.names]
 			};
-			for (let t in se) {
+			for (let t in oe) {
 				let n = e.tables[t];
 				if (n) {
-					let r = se[t].make.call(e, n, ...ce[t] || []);
-					r && oe.push(r);
+					let r = oe[t].make.call(e, n, ...se[t] || []);
+					r && A.push(r);
 				}
 			}
-			k && oe.push(k);
-			let le = mi(oe), A = fi(le.encode()), ue = le.fields, de = !1;
-			for (let e = 0; e < ue.length; e += 1) if (ue[e].name === "head table") {
-				ue[e].value.checkSumAdjustment = 2981146554 - A, de = !0;
+			k && A.push(k);
+			let ce = pi(A), j = di(ce.encode()), le = ce.fields, ue = !1;
+			for (let e = 0; e < le.length; e += 1) if (le[e].name === "head table") {
+				le[e].value.checkSumAdjustment = 2981146554 - j, ue = !0;
 				break;
 			}
-			if (!de) throw Error("Could not find head table with checkSum to adjust.");
-			return le;
+			if (!ue) throw Error("Could not find head table with checkSum to adjust.");
+			return ce;
 		}
-		var vi = {
-			make: mi,
-			fontToTable: _i,
-			computeCheckSum: fi
+		var _i = {
+			make: pi,
+			fontToTable: gi,
+			computeCheckSum: di
 		};
-		function yi(e, t) {
+		function vi(e, t) {
 			let n = 0, r = e.length - 1;
 			for (; n <= r;) {
 				let i = n + r >>> 1, a = e[i].tag;
@@ -12973,7 +12973,7 @@ var Hd = {
 			}
 			return -n - 1;
 		}
-		function bi(e, t) {
+		function yi(e, t) {
 			let n = 0, r = e.length - 1;
 			for (; n <= r;) {
 				let i = n + r >>> 1, a = e[i];
@@ -12982,7 +12982,7 @@ var Hd = {
 			}
 			return -n - 1;
 		}
-		function xi(e, t) {
+		function bi(e, t) {
 			let n, r = 0, i = e.length - 1;
 			for (; r <= i;) {
 				let a = r + i >>> 1;
@@ -12993,12 +12993,12 @@ var Hd = {
 			}
 			if (r > 0) return n = e[r - 1], t > n.end ? 0 : n;
 		}
-		function Si(e, t) {
+		function xi(e, t) {
 			this.font = e, this.tableName = t;
 		}
-		Si.prototype = {
-			searchTag: yi,
-			binSearch: bi,
+		xi.prototype = {
+			searchTag: vi,
+			binSearch: yi,
 			getTable: function(e) {
 				let t = this.font.tables[this.tableName];
 				return !t && e && (t = this.font.tables[this.tableName] = this.createDefaultTable()), t;
@@ -13024,7 +13024,7 @@ var Hd = {
 				let n = this.getTable(t);
 				if (n) {
 					e ||= "DFLT";
-					let r = n.scripts, i = yi(n.scripts, e);
+					let r = n.scripts, i = vi(n.scripts, e);
 					if (i >= 0) return r[i].script;
 					if (t) {
 						let t = {
@@ -13046,7 +13046,7 @@ var Hd = {
 				let r = this.getScriptTable(e, n);
 				if (r) {
 					if (!t || t === "dflt" || t === "DFLT") return r.defaultLangSys;
-					let e = yi(r.langSysRecords, t);
+					let e = vi(r.langSysRecords, t);
 					if (e >= 0) return r.langSysRecords[e].langSys;
 					if (n) {
 						let n = {
@@ -13068,7 +13068,7 @@ var Hd = {
 					for (let r = 0; r < t.length; r++) if (e = a[t[r]], e.tag === n) return e.feature;
 					if (r) {
 						let r = a.length;
-						return j.assert(r === 0 || n >= a[r - 1].tag, "Features must be added in alphabetical order."), e = {
+						return M.assert(r === 0 || n >= a[r - 1].tag, "Features must be added in alphabetical order."), e = {
 							tag: n,
 							feature: {
 								params: 0,
@@ -13100,7 +13100,7 @@ var Hd = {
 				switch (e.format) {
 					case 1: return e.startGlyph <= t && t < e.startGlyph + e.classes.length ? e.classes[t - e.startGlyph] : 0;
 					case 2: {
-						let n = xi(e.ranges, t);
+						let n = bi(e.ranges, t);
 						return n ? n.classId : 0;
 					}
 				}
@@ -13108,11 +13108,11 @@ var Hd = {
 			getCoverageIndex: function(e, t) {
 				switch (e.format) {
 					case 1: {
-						let n = bi(e.glyphs, t);
+						let n = yi(e.glyphs, t);
 						return n >= 0 ? n : -1;
 					}
 					case 2: {
-						let n = xi(e.ranges, t);
+						let n = bi(e.ranges, t);
 						return n ? n.index + t - n.start : -1;
 					}
 				}
@@ -13129,14 +13129,14 @@ var Hd = {
 				}
 			}
 		};
-		var Ci = Si;
-		function wi(e) {
-			Ci.call(this, e, "gpos");
+		var Si = xi;
+		function Ci(e) {
+			Si.call(this, e, "gpos");
 		}
-		wi.prototype = Ci.prototype, wi.prototype.init = function() {
+		Ci.prototype = Si.prototype, Ci.prototype.init = function() {
 			let e = this.getDefaultScriptName();
 			this.defaultKerningTables = this.getKerningTables(e);
-		}, wi.prototype.getKerningValue = function(e, t, n) {
+		}, Ci.prototype.getKerningValue = function(e, t, n) {
 			for (let r = 0; r < e.length; r++) {
 				let i = e[r].subtables;
 				for (let e = 0; e < i.length; e++) {
@@ -13158,17 +13158,17 @@ var Hd = {
 				}
 			}
 			return 0;
-		}, wi.prototype.getKerningTables = function(e, t) {
+		}, Ci.prototype.getKerningTables = function(e, t) {
 			if (this.font.tables.gpos) return this.getLookupTables(e, t, "kern", 2);
 		};
-		var Ti = wi;
-		function Ei(e, t) {
+		var wi = Ci;
+		function Ti(e, t) {
 			let n = e.length;
 			if (n !== t.length) return !1;
 			for (let r = 0; r < n; r++) if (e[r] !== t[r]) return !1;
 			return !0;
 		}
-		function Di(e, t, n) {
+		function Ei(e, t, n) {
 			let r = 0, i = e.length - 1, a = null;
 			for (; r <= i;) {
 				let o = Math.floor((r + i) / 2), s = e[o], c = s[t];
@@ -13181,7 +13181,7 @@ var Hd = {
 			}
 			return a;
 		}
-		function Oi(e, t, n) {
+		function Di(e, t, n) {
 			let r = 0, i = e.length - 1;
 			for (; r <= i;) {
 				let a = Math.floor((r + i) / 2), o = e[a];
@@ -13191,7 +13191,7 @@ var Hd = {
 			}
 			return -1;
 		}
-		function V(e, t, n) {
+		function H(e, t, n) {
 			let r = 0, i = e.length, a = (e, n) => e[t] - n[t];
 			for (; r < i;) {
 				let t = r + i >>> 1;
@@ -13199,10 +13199,10 @@ var Hd = {
 			}
 			return e.splice(r, 0, n), r;
 		}
-		function ki(e) {
+		function Oi(e) {
 			return e[0] === 31 && e[1] === 139 && e[2] === 8;
 		}
-		function Ai(e) {
+		function ki(e) {
 			let t = new DataView(e.buffer, e.byteOffset, e.byteLength), n = 10, r = e.byteLength - 8, i = t.getInt8(3);
 			if (i & 4 && (n += 2 + t.getUint16(n, !0)), i & 8) for (; n < r && e[n++] !== 0;);
 			if (i & 16) for (; n < r && e[n++] !== 0;);
@@ -13210,7 +13210,7 @@ var Hd = {
 			let a = t.getUint32(t.byteLength - 4, !0);
 			return ne(e.subarray(n, r), new Uint8Array(a));
 		}
-		function ji(e) {
+		function Ai(e) {
 			return {
 				x: e.x,
 				y: e.y,
@@ -13218,7 +13218,7 @@ var Hd = {
 				lastPointOfContour: e.lastPointOfContour
 			};
 		}
-		function Mi(e) {
+		function ji(e) {
 			return {
 				glyphIndex: e.glyphIndex,
 				xScale: e.xScale,
@@ -13229,10 +13229,10 @@ var Hd = {
 				dy: e.dy
 			};
 		}
-		function Ni(e) {
-			Ci.call(this, e, "gsub");
+		function Mi(e) {
+			Si.call(this, e, "gsub");
 		}
-		function Pi(e, t, n) {
+		function Ni(e, t, n) {
 			let r = e.subtables;
 			for (let e = 0; e < r.length; e++) {
 				let n = r[e];
@@ -13240,7 +13240,7 @@ var Hd = {
 			}
 			if (n) return r.push(n), n;
 		}
-		Ni.prototype = Ci.prototype, Ni.prototype.createDefaultTable = function() {
+		Mi.prototype = Si.prototype, Mi.prototype.createDefaultTable = function() {
 			return {
 				version: 1,
 				scripts: [{
@@ -13257,7 +13257,7 @@ var Hd = {
 				features: [],
 				lookups: []
 			};
-		}, Ni.prototype.getSingle = function(e, t, n) {
+		}, Mi.prototype.getSingle = function(e, t, n) {
 			let r = [], i = this.getLookupTables(t, n, e, 1);
 			for (let e = 0; e < i.length; e++) {
 				let t = i[e].subtables;
@@ -13282,7 +13282,7 @@ var Hd = {
 				}
 			}
 			return r;
-		}, Ni.prototype.getMultiple = function(e, t, n) {
+		}, Mi.prototype.getMultiple = function(e, t, n) {
 			let r = [], i = this.getLookupTables(t, n, e, 2);
 			for (let e = 0; e < i.length; e++) {
 				let t = i[e].subtables;
@@ -13298,7 +13298,7 @@ var Hd = {
 				}
 			}
 			return r;
-		}, Ni.prototype.getAlternates = function(e, t, n) {
+		}, Mi.prototype.getAlternates = function(e, t, n) {
 			let r = [], i = this.getLookupTables(t, n, e, 3);
 			for (let e = 0; e < i.length; e++) {
 				let t = i[e].subtables;
@@ -13311,7 +13311,7 @@ var Hd = {
 				}
 			}
 			return r;
-		}, Ni.prototype.getLigatures = function(e, t, n) {
+		}, Mi.prototype.getLigatures = function(e, t, n) {
 			let r = [], i = this.getLookupTables(t, n, e, 4);
 			for (let e = 0; e < i.length; e++) {
 				let t = i[e].subtables;
@@ -13330,8 +13330,8 @@ var Hd = {
 				}
 			}
 			return r;
-		}, Ni.prototype.addSingle = function(e, t, n, r) {
-			let i = this.getLookupTables(n, r, e, 1, !0)[0], a = Pi(i, 2, {
+		}, Mi.prototype.addSingle = function(e, t, n, r) {
+			let i = this.getLookupTables(n, r, e, 1, !0)[0], a = Ni(i, 2, {
 				substFormat: 2,
 				coverage: {
 					format: 1,
@@ -13339,12 +13339,12 @@ var Hd = {
 				},
 				substitute: []
 			});
-			j.assert(a.coverage.format === 1, "Single: unable to modify coverage table format " + a.coverage.format);
+			M.assert(a.coverage.format === 1, "Single: unable to modify coverage table format " + a.coverage.format);
 			let o = t.sub, s = this.binSearch(a.coverage.glyphs, o);
 			s < 0 && (s = -1 - s, a.coverage.glyphs.splice(s, 0, o), a.substitute.splice(s, 0, 0)), a.substitute[s] = t.by;
-		}, Ni.prototype.addMultiple = function(e, t, n, r) {
-			j.assert(t.by instanceof Array && t.by.length > 1, "Multiple: \"by\" must be an array of two or more ids");
-			let i = this.getLookupTables(n, r, e, 2, !0)[0], a = Pi(i, 1, {
+		}, Mi.prototype.addMultiple = function(e, t, n, r) {
+			M.assert(t.by instanceof Array && t.by.length > 1, "Multiple: \"by\" must be an array of two or more ids");
+			let i = this.getLookupTables(n, r, e, 2, !0)[0], a = Ni(i, 1, {
 				substFormat: 1,
 				coverage: {
 					format: 1,
@@ -13352,11 +13352,11 @@ var Hd = {
 				},
 				sequences: []
 			});
-			j.assert(a.coverage.format === 1, "Multiple: unable to modify coverage table format " + a.coverage.format);
+			M.assert(a.coverage.format === 1, "Multiple: unable to modify coverage table format " + a.coverage.format);
 			let o = t.sub, s = this.binSearch(a.coverage.glyphs, o);
 			s < 0 && (s = -1 - s, a.coverage.glyphs.splice(s, 0, o), a.sequences.splice(s, 0, 0)), a.sequences[s] = t.by;
-		}, Ni.prototype.addAlternate = function(e, t, n, r) {
-			let i = this.getLookupTables(n, r, e, 3, !0)[0], a = Pi(i, 1, {
+		}, Mi.prototype.addAlternate = function(e, t, n, r) {
+			let i = this.getLookupTables(n, r, e, 3, !0)[0], a = Ni(i, 1, {
 				substFormat: 1,
 				coverage: {
 					format: 1,
@@ -13364,10 +13364,10 @@ var Hd = {
 				},
 				alternateSets: []
 			});
-			j.assert(a.coverage.format === 1, "Alternate: unable to modify coverage table format " + a.coverage.format);
+			M.assert(a.coverage.format === 1, "Alternate: unable to modify coverage table format " + a.coverage.format);
 			let o = t.sub, s = this.binSearch(a.coverage.glyphs, o);
 			s < 0 && (s = -1 - s, a.coverage.glyphs.splice(s, 0, o), a.alternateSets.splice(s, 0, 0)), a.alternateSets[s] = t.by;
-		}, Ni.prototype.addLigature = function(e, t, n, r) {
+		}, Mi.prototype.addLigature = function(e, t, n, r) {
 			let i = this.getLookupTables(n, r, e, 4, !0)[0], a = i.subtables[0];
 			a || (a = {
 				substFormat: 1,
@@ -13376,17 +13376,17 @@ var Hd = {
 					glyphs: []
 				},
 				ligatureSets: []
-			}, i.subtables[0] = a), j.assert(a.coverage.format === 1, "Ligature: unable to modify coverage table format " + a.coverage.format);
+			}, i.subtables[0] = a), M.assert(a.coverage.format === 1, "Ligature: unable to modify coverage table format " + a.coverage.format);
 			let o = t.sub[0], s = t.sub.slice(1), c = {
 				ligGlyph: t.by,
 				components: s
 			}, l = this.binSearch(a.coverage.glyphs, o);
 			if (l >= 0) {
 				let e = a.ligatureSets[l];
-				for (let t = 0; t < e.length; t++) if (Ei(e[t].components, s)) return;
+				for (let t = 0; t < e.length; t++) if (Ti(e[t].components, s)) return;
 				e.push(c);
 			} else l = -1 - l, a.coverage.glyphs.splice(l, 0, o), a.ligatureSets.splice(l, 0, [c]);
-		}, Ni.prototype.getFeature = function(e, t, n) {
+		}, Mi.prototype.getFeature = function(e, t, n) {
 			if (/ss\d\d/.test(e)) return this.getSingle(e, t, n);
 			switch (e) {
 				case "aalt":
@@ -13397,7 +13397,7 @@ var Hd = {
 				case "ccmp": return this.getMultiple(e, t, n).concat(this.getLigatures(e, t, n));
 				case "stch": return this.getMultiple(e, t, n);
 			}
-		}, Ni.prototype.add = function(e, t, n, r) {
+		}, Mi.prototype.add = function(e, t, n, r) {
 			if (/ss\d\d/.test(e)) return this.addSingle(e, t, n, r);
 			switch (e) {
 				case "aalt":
@@ -13408,7 +13408,7 @@ var Hd = {
 				case "ccmp": return t.by instanceof Array ? this.addMultiple(e, t, n, r) : this.addLigature(e, t, n, r);
 			}
 		};
-		var Fi = Ni, Ii = class {
+		var Pi = Mi, Fi = class {
 			constructor(e) {
 				this.defaultValue = 255, this.font = e;
 			}
@@ -13420,13 +13420,13 @@ var Hd = {
 				if (!n) return t;
 				for (let r = 0; r < n.colorRecordIndices.length; r++) {
 					let i = n.colorRecordIndices[r], a = [];
-					for (let t = i; t < i + n.numPaletteEntries; t++) a.push(Yt(n.colorRecords[t], e || "hexa"));
+					for (let t = i; t < i + n.numPaletteEntries; t++) a.push(Jt(n.colorRecords[t], e || "hexa"));
 					t.push(a);
 				}
 				return t;
 			}
 			toCPALcolor(e) {
-				return Array.isArray(e) ? e.map((e) => Jt(e, "raw")) : Jt(e, "raw");
+				return Array.isArray(e) ? e.map((e) => qt(e, "raw")) : qt(e, "raw");
 			}
 			fillPalette(e, t = [], n = this.cpal().numPaletteEntries) {
 				return e = Number.isInteger(e) ? this.get(e, "raw") : e, Object.assign(Array(n).fill(this.defaultValue), this.toCPALcolor(e).concat(this.toCPALcolor(t)));
@@ -13440,7 +13440,7 @@ var Hd = {
 				return this.getAll(t)[e] || null;
 			}
 			getColor(e, t = 0, n = "hexa") {
-				return Ut(this.font, e, t, n);
+				return Ht(this.font, e, t, n);
 			}
 			setColor(e, t, n = 0) {
 				e = parseInt(e), n = parseInt(n);
@@ -13507,7 +13507,7 @@ var Hd = {
 				e.colorRecordIndices = [];
 				for (let n = 0; n < t; n++) e.colorRecordIndices.push(n * e.numPaletteEntries);
 			}
-		}, Li = class {
+		}, Ii = class {
 			constructor(e) {
 				this.font = e;
 			}
@@ -13521,7 +13521,7 @@ var Hd = {
 			get(e) {
 				let t = this.font, n = [], r = t.tables.colr, i = t.tables.cpal;
 				if (!r || !i) return n;
-				let a = Di(r.baseGlyphRecords, "glyphID", e);
+				let a = Ei(r.baseGlyphRecords, "glyphID", e);
 				if (!a) return n;
 				let o = a.firstLayerIndex, s = a.numLayers;
 				for (let e = 0; e < s; e++) {
@@ -13576,14 +13576,14 @@ var Hd = {
 			}
 			updateColrTable(e, t) {
 				this.ensureCOLR();
-				let n = this.font.tables.colr, r = Oi(n.baseGlyphRecords, "glyphID", e);
+				let n = this.font.tables.colr, r = Di(n.baseGlyphRecords, "glyphID", e);
 				if (r === -1) {
 					let t = {
 						glyphID: e,
 						firstLayerIndex: n.layerRecords.length,
 						numLayers: 0
 					};
-					r = V(n.baseGlyphRecords, "glyphID", t);
+					r = H(n.baseGlyphRecords, "glyphID", t);
 				}
 				let i = n.baseGlyphRecords[r], a = i.numLayers, o = t.length, s = o - a;
 				if (s > 0) {
@@ -13602,7 +13602,7 @@ var Hd = {
 					e === r || t.firstLayerIndex < i.firstLayerIndex || (n.baseGlyphRecords[e].firstLayerIndex += s);
 				}
 			}
-		}, Ri = class {
+		}, Li = class {
 			constructor(e) {
 				this.font = e, this.cache = /* @__PURE__ */ new WeakMap();
 			}
@@ -13620,9 +13620,9 @@ var Hd = {
 				let n = t.get(e);
 				if (n === void 0) return;
 				let r = this.cache.get(n);
-				r === void 0 && (r = zi(n), this.cache.set(n, r));
+				r === void 0 && (r = Ri(n), this.cache.set(n, r));
 				let i = r.images.get(e);
-				return i === void 0 && (i = Bi(this.font, r.template, e), i.promise.then((t) => {
+				return i === void 0 && (i = zi(this.font, r.template, e), i.promise.then((t) => {
 					if (i.image = t, typeof this.font.onGlyphUpdated == "function") try {
 						this.font.onGlyphUpdated(e);
 					} catch (t) {
@@ -13631,40 +13631,40 @@ var Hd = {
 				}), r.images.set(e, i)), i;
 			}
 		};
-		function zi(e) {
+		function Ri(e) {
 			return {
-				template: Vi(e).then(Wi),
+				template: Bi(e).then(Ui),
 				images: /* @__PURE__ */ new Map()
 			};
 		}
-		function Bi(e, t, n) {
+		function zi(e, t, n) {
 			return {
 				promise: t.then((t) => {
 					let r;
 					typeof t == "string" ? r = t : (t[4] = n, r = t.join(""));
-					let i = Gi(r, e.unitsPerEm);
+					let i = Wi(r, e.unitsPerEm);
 					return i.image.decode().then(() => i);
 				}),
 				image: void 0
 			};
 		}
-		var Vi = typeof DecompressionStream == "function" ? Ui : Hi;
-		function Hi(e) {
+		var Bi = typeof DecompressionStream == "function" ? Hi : Vi;
+		function Vi(e) {
 			try {
-				return Promise.resolve(new TextDecoder().decode(ki(e) ? Ai(e) : e));
+				return Promise.resolve(new TextDecoder().decode(Oi(e) ? ki(e) : e));
 			} catch (e) {
 				return Promise.reject(e);
 			}
 		}
-		function Ui(e) {
-			if (ki(e)) return new Response(new Response(e).body.pipeThrough(new DecompressionStream("gzip"))).text();
+		function Hi(e) {
+			if (Oi(e)) return new Response(new Response(e).body.pipeThrough(new DecompressionStream("gzip"))).text();
 			try {
 				return Promise.resolve(new TextDecoder().decode(e));
 			} catch (e) {
 				return Promise.reject(e);
 			}
 		}
-		function Wi(e) {
+		function Ui(e) {
 			let t = e.indexOf("<svg"), n = e.indexOf(">", t + 4) + 1;
 			if (/ id=['"]glyph\d+['"]/.test(e.substring(t, n))) return e;
 			let r = e.lastIndexOf("</svg>");
@@ -13678,7 +13678,7 @@ var Hd = {
 				e.substring(r)
 			];
 		}
-		function Gi(e, t) {
+		function Wi(e, t) {
 			let n = new DOMParser().parseFromString(e, "image/svg+xml").documentElement, r = n.viewBox.baseVal, i = n.width.baseVal, a = n.height.baseVal, o = 1, s = 1;
 			r.width > 0 && r.height > 0 && (i.unitType === 1 ? (o = i.valueInSpecifiedUnits / r.width, s = a.unitType === 1 ? a.valueInSpecifiedUnits / r.height : o) : a.unitType === 1 ? (s = a.valueInSpecifiedUnits / r.height, o = s) : t && (o = t / r.width, s = t / r.height));
 			let c = document.createElement("div");
@@ -13699,13 +13699,13 @@ var Hd = {
 				image: m
 			};
 		}
-		var Ki = /* @__PURE__ */ new WeakMap();
-		function qi(e, t, n, r, i) {
+		var Gi = /* @__PURE__ */ new WeakMap();
+		function Ki(e, t, n, r, i) {
 			let a;
 			return (t & r) > 0 ? (a = e.parseByte(), (t & i) === 0 && (a = -a), a = n + a) : a = (t & i) > 0 ? n : n + e.parseShort(), a;
 		}
-		function Ji(e, t, n) {
-			let r = new R.Parser(t, n);
+		function qi(e, t, n) {
+			let r = new z.Parser(t, n);
 			e._numberOfContours = r.parseShort(), e._xMin = r.parseShort(), e._yMin = r.parseShort(), e._xMax = r.parseShort(), e._yMax = r.parseShort();
 			let i, a;
 			if (e._numberOfContours > 0) {
@@ -13719,14 +13719,14 @@ var Hd = {
 					let t = r.parseByte();
 					for (let n = 0; n < t; n += 1) i.push(a), e += 1;
 				}
-				if (j.argument(i.length === n, "Bad flags."), t.length > 0) {
+				if (M.argument(i.length === n, "Bad flags."), t.length > 0) {
 					let o = [], s;
 					if (n > 0) {
 						for (let e = 0; e < n; e += 1) a = i[e], s = {}, s.onCurve = !!(a & 1), s.lastPointOfContour = t.indexOf(e) >= 0, o.push(s);
 						let e = 0;
-						for (let t = 0; t < n; t += 1) a = i[t], s = o[t], s.x = qi(r, a, e, 2, 16), e = s.x;
+						for (let t = 0; t < n; t += 1) a = i[t], s = o[t], s.x = Ki(r, a, e, 2, 16), e = s.x;
 						let c = 0;
-						for (let e = 0; e < n; e += 1) a = i[e], s = o[e], s.y = qi(r, a, c, 4, 32), c = s.y;
+						for (let e = 0; e < n; e += 1) a = i[e], s = o[e], s.y = Ki(r, a, c, 4, 32), c = s.y;
 					}
 					e.points = o;
 				} else e.points = [];
@@ -13753,7 +13753,7 @@ var Hd = {
 				}
 			}
 		}
-		function Yi(e, t) {
+		function Ji(e, t) {
 			let n = [];
 			for (let r = 0; r < e.length; r += 1) {
 				let i = e[r], a = {
@@ -13766,18 +13766,18 @@ var Hd = {
 			}
 			return n;
 		}
-		function Xi(e) {
+		function Yi(e) {
 			let t = [], n = [];
 			for (let r = 0; r < e.length; r += 1) {
 				let i = e[r];
 				n.push(i), i.lastPointOfContour && (t.push(n), n = []);
 			}
-			return j.argument(n.length === 0, "There are still points left in the current contour."), t;
+			return M.argument(n.length === 0, "There are still points left in the current contour."), t;
 		}
-		function Zi(e) {
-			let t = new ue();
+		function Xi(e) {
+			let t = new le();
 			if (!e) return t;
-			let n = Xi(e);
+			let n = Yi(e);
 			for (let e = 0; e < n.length; ++e) {
 				let r = n[e], i = r[r.length - 1], a = r[0];
 				if (i.onCurve) t.moveTo(i.x, i.y);
@@ -13801,10 +13801,10 @@ var Hd = {
 			}
 			return t;
 		}
-		function Qi(e, t) {
+		function Zi(e, t) {
 			if (t.isComposite) {
-				Ki.has(e) || Ki.set(e, /* @__PURE__ */ new Set());
-				let n = Ki.get(e);
+				Gi.has(e) || Gi.set(e, /* @__PURE__ */ new Set());
+				let n = Gi.get(e);
 				n.add(t.index);
 				try {
 					for (let r = 0; r < t.components.length; r += 1) {
@@ -13813,7 +13813,7 @@ var Hd = {
 						let a = e.get(i.glyphIndex);
 						if (a.getPath(), a.points) {
 							let e;
-							if (i.matchedPoints === void 0) e = Yi(a.points, i);
+							if (i.matchedPoints === void 0) e = Ji(a.points, i);
 							else {
 								if (i.matchedPoints[0] > t.points.length - 1 || i.matchedPoints[1] > a.points.length - 1) throw Error("Matched points out of range in " + t.name);
 								let n = t.points[i.matchedPoints[0]], r = a.points[i.matchedPoints[1]], o = {
@@ -13824,7 +13824,7 @@ var Hd = {
 									dx: 0,
 									dy: 0
 								};
-								r = Yi([r], o)[0], o.dx = n.x - r.x, o.dy = n.y - r.y, e = Yi(a.points, o);
+								r = Ji([r], o)[0], o.dx = n.x - r.x, o.dy = n.y - r.y, e = Ji(a.points, o);
 							}
 							t.points = t.points.concat(e);
 						}
@@ -13833,30 +13833,30 @@ var Hd = {
 					n.delete(t.index);
 				}
 			}
-			return Zi(t.points);
+			return Xi(t.points);
 		}
-		function $i(e, t, n, r) {
-			let i = new an.GlyphSet(r);
+		function Qi(e, t, n, r) {
+			let i = new rn.GlyphSet(r);
 			for (let a = 0; a < n.length - 1; a += 1) {
 				let o = n[a];
-				o === n[a + 1] ? i.push(a, an.glyphLoader(r, a)) : i.push(a, an.ttfGlyphLoader(r, a, Ji, e, t + o, Qi));
+				o === n[a + 1] ? i.push(a, rn.glyphLoader(r, a)) : i.push(a, rn.ttfGlyphLoader(r, a, qi, e, t + o, Zi));
 			}
 			return i;
 		}
-		function ea(e, t, n, r) {
-			let i = new an.GlyphSet(r);
+		function $i(e, t, n, r) {
+			let i = new rn.GlyphSet(r);
 			return r._push = function(a) {
 				let o = n[a];
-				o === n[a + 1] ? i.push(a, an.glyphLoader(r, a)) : i.push(a, an.ttfGlyphLoader(r, a, Ji, e, t + o, Qi));
+				o === n[a + 1] ? i.push(a, rn.glyphLoader(r, a)) : i.push(a, rn.ttfGlyphLoader(r, a, qi, e, t + o, Zi));
 			}, i;
 		}
-		function ta(e, t, n, r, i) {
-			return i.lowMemory ? ea(e, t, n, r) : $i(e, t, n, r);
+		function ea(e, t, n, r, i) {
+			return i.lowMemory ? $i(e, t, n, r) : Qi(e, t, n, r);
 		}
-		var na = {
-			getPath: Zi,
-			parse: ta
-		}, ra = class {
+		var ta = {
+			getPath: Xi,
+			parse: ea
+		}, na = class {
 			constructor(e) {
 				this.font = e;
 			}
@@ -13926,16 +13926,16 @@ var Hd = {
 			transformComponents(e, t, n, r, i, a) {
 				let o = 0;
 				for (let s = 0; s < e.components.length; s++) {
-					let c = e.components[s], l = this.font.glyphs.get(c.glyphIndex), u = Mi(c), d = r.indexOf(s);
+					let c = e.components[s], l = this.font.glyphs.get(c.glyphIndex), u = ji(c), d = r.indexOf(s);
 					d > -1 && (u.dx += Math.round(i.deltas[d] * a), u.dy += Math.round(i.deltasY[d] * a));
-					let f = Yi(this.getTransform(l, n).points, u);
+					let f = Ji(this.getTransform(l, n).points, u);
 					t.splice(o, f.length, ...f), o += l.points.length;
 				}
 			}
 			applyTupleVariationStore(e, t, n, r = "gvar", i = {}) {
 				n ||= this.font.variation.get();
 				let a = this.getNormalizedCoords(n), { headers: o, sharedPoints: s } = e, c = this.fvar().axes.length, l;
-				r === "gvar" ? l = t.map(ji) : r === "cvar" && (l = [...t]);
+				r === "gvar" ? l = t.map(Ai) : r === "cvar" && (l = [...t]);
 				for (let e = 0; e < o.length; e++) {
 					let u = o[e], d = 1;
 					for (let e = 0; e < c; e++) {
@@ -13979,7 +13979,7 @@ var Hd = {
 					}
 					else {
 						let e;
-						r === "gvar" ? e = l.map(ji) : r === "cvar" && (e = l);
+						r === "gvar" ? e = l.map(Ai) : r === "cvar" && (e = l);
 						let n = Array(t.length).fill(!1);
 						for (let i = 0; i < f.length; i++) {
 							let a = f[i];
@@ -14007,14 +14007,14 @@ var Hd = {
 						let n = this.gvar() && this.gvar().glyphVariations[e.index];
 						if (n) {
 							let r = e.points, a = this.applyTupleVariationStore(n, r, t, "gvar", { glyph: e });
-							i = new $t(Object.assign({}, e, {
+							i = new Qt(Object.assign({}, e, {
 								points: a,
-								path: Zi(a)
+								path: Xi(a)
 							}));
 						}
 					} else if (n) {
 						let n = e.getBlendPath(t);
-						i = new $t(Object.assign({}, e, { path: n }));
+						i = new Qt(Object.assign({}, e, { path: n }));
 					}
 				}
 				return this.font.tables.hvar && (e._advanceWidth = e._advanceWidth === void 0 ? e.advanceWidth : e._advanceWidth, e.advanceWidth = i.advanceWidth = Math.round(e._advanceWidth + this.getVariableAdjustment(i.index, "hvar", "advanceWidth", t)), e._leftSideBearing = e._leftSideBearing === void 0 ? e.leftSideBearing : e._leftSideBearing, e.leftSideBearing = i.leftSideBearing = Math.round(e._leftSideBearing + this.getVariableAdjustment(i.index, "hvar", "lsb", t))), i;
@@ -14071,9 +14071,9 @@ var Hd = {
 			hvar() {
 				return this.font.tables.hvar;
 			}
-		}, ia = class {
+		}, ra = class {
 			constructor(e) {
-				this.font = e, this.process = new ra(this.font), this.activateDefaultVariation(), this.getTransform = this.process.getTransform.bind(this.process);
+				this.font = e, this.process = new na(this.font), this.activateDefaultVariation(), this.getTransform = this.process.getTransform.bind(this.process);
 			}
 			activateDefaultVariation() {
 				let e = this.getDefaultInstanceIndex();
@@ -14119,34 +14119,34 @@ var Hd = {
 			hvar() {
 				return this.font.tables.hvar;
 			}
-		}, aa = 1e6, oa = 64, sa = 1e4, ca, la, ua, da;
-		function fa(e) {
+		}, ia = 1e6, aa = 64, oa = 1e4, sa, ca, la, ua;
+		function da(e) {
 			this.font = e, this.getCommands = function(e) {
-				return na.getPath(e).commands;
+				return ta.getPath(e).commands;
 			}, this._fpgmState = this._prepState = void 0, this._errorState = 0;
 		}
-		function pa(e) {
+		function fa(e) {
 			return e;
 		}
-		function ma(e) {
+		function pa(e) {
 			return Math.sign(e) * Math.round(Math.abs(e));
 		}
-		function ha(e) {
+		function ma(e) {
 			return Math.sign(e) * Math.round(Math.abs(e * 2)) / 2;
 		}
-		function ga(e) {
+		function ha(e) {
 			return Math.sign(e) * (Math.round(Math.abs(e) + .5) - .5);
 		}
-		function _a(e) {
+		function ga(e) {
 			return Math.sign(e) * Math.ceil(Math.abs(e));
 		}
-		function va(e) {
+		function _a(e) {
 			return Math.sign(e) * Math.floor(Math.abs(e));
 		}
-		var ya = function(e) {
+		var va = function(e) {
 			let t = this.srPeriod, n = this.srPhase, r = this.srThreshold, i = 1;
 			return e < 0 && (e = -e, i = -1), e += r - n, e = Math.trunc(e / t) * t, e += n, e < 0 ? n * i : e * i;
-		}, ba = {
+		}, ya = {
 			x: 1,
 			y: 0,
 			axis: "x",
@@ -14164,10 +14164,10 @@ var Hd = {
 					return;
 				}
 				if (i = r.distance(e, t, !0, !0), a = r.distance(e, n, !0, !0), c = r.distance(t, t, !1, !0), l = r.distance(n, n, !1, !0), o = Math.abs(i), s = Math.abs(a), u = o + s, u === 0) {
-					ba.setRelative(e, e, (c + l) / 2, r, !0);
+					ya.setRelative(e, e, (c + l) / 2, r, !0);
 					return;
 				}
-				ba.setRelative(e, e, (c * s + l * o) / u, r, !0);
+				ya.setRelative(e, e, (c * s + l * o) / u, r, !0);
 			},
 			normalSlope: -Infinity,
 			setRelative: function(e, t, n, r, i) {
@@ -14188,7 +14188,7 @@ var Hd = {
 			untouch: function(e) {
 				e.xTouched = !1;
 			}
-		}, xa = {
+		}, ba = {
 			x: 0,
 			y: 1,
 			axis: "y",
@@ -14206,10 +14206,10 @@ var Hd = {
 					return;
 				}
 				if (i = r.distance(e, t, !0, !0), a = r.distance(e, n, !0, !0), c = r.distance(t, t, !1, !0), l = r.distance(n, n, !1, !0), o = Math.abs(i), s = Math.abs(a), u = o + s, u === 0) {
-					xa.setRelative(e, e, (c + l) / 2, r, !0);
+					ba.setRelative(e, e, (c + l) / 2, r, !0);
 					return;
 				}
-				xa.setRelative(e, e, (c * s + l * o) / u, r, !0);
+				ba.setRelative(e, e, (c * s + l * o) / u, r, !0);
 			},
 			normalSlope: 0,
 			setRelative: function(e, t, n, r, i) {
@@ -14231,43 +14231,43 @@ var Hd = {
 				e.yTouched = !1;
 			}
 		};
-		Object.freeze(ba), Object.freeze(xa);
-		function Sa(e, t) {
+		Object.freeze(ya), Object.freeze(ba);
+		function xa(e, t) {
 			this.x = e, this.y = t, this.axis = void 0, this.slope = t / e, this.normalSlope = -e / t, Object.freeze(this);
 		}
-		Sa.prototype.distance = function(e, t, n, r) {
-			return this.x * ba.distance(e, t, n, r) + this.y * xa.distance(e, t, n, r);
-		}, Sa.prototype.interpolate = function(e, t, n, r) {
+		xa.prototype.distance = function(e, t, n, r) {
+			return this.x * ya.distance(e, t, n, r) + this.y * ba.distance(e, t, n, r);
+		}, xa.prototype.interpolate = function(e, t, n, r) {
 			let i, a, o, s, c, l, u;
 			if (o = r.distance(e, t, !0, !0), s = r.distance(e, n, !0, !0), i = r.distance(t, t, !1, !0), a = r.distance(n, n, !1, !0), c = Math.abs(o), l = Math.abs(s), u = c + l, u === 0) {
 				this.setRelative(e, e, (i + a) / 2, r, !0);
 				return;
 			}
 			this.setRelative(e, e, (i * l + a * c) / u, r, !0);
-		}, Sa.prototype.setRelative = function(e, t, n, r, i) {
+		}, xa.prototype.setRelative = function(e, t, n, r, i) {
 			r ||= this;
 			let a = i ? t.xo : t.x, o = i ? t.yo : t.y, s = a + n * r.x, c = o + n * r.y, l = r.normalSlope, u = this.slope, d = e.x, f = e.y;
 			e.x = (u * d - l * s + c - f) / (u - l), e.y = u * (e.x - d) + f;
-		}, Sa.prototype.touch = function(e) {
+		}, xa.prototype.touch = function(e) {
 			e.xTouched = !0, e.yTouched = !0;
 		};
-		function Ca(e, t) {
+		function Sa(e, t) {
 			let n = Math.sqrt(e * e + t * t);
-			return e /= n, t /= n, e === 1 && t === 0 ? ba : e === 0 && t === 1 ? xa : new Sa(e, t);
+			return e /= n, t /= n, e === 1 && t === 0 ? ya : e === 0 && t === 1 ? ba : new xa(e, t);
 		}
-		function wa(e, t, n, r) {
+		function Ca(e, t, n, r) {
 			this.x = this.xo = Math.round(e * 64) / 64, this.y = this.yo = Math.round(t * 64) / 64, this.lastPointOfContour = n, this.onCurve = r, this.prevPointOnContour = void 0, this.nextPointOnContour = void 0, this.xTouched = !1, this.yTouched = !1, Object.preventExtensions(this);
 		}
-		wa.prototype.nextTouched = function(e) {
+		Ca.prototype.nextTouched = function(e) {
 			let t = this.nextPointOnContour;
 			for (; !e.touched(t) && t !== this;) t = t.nextPointOnContour;
 			return t;
-		}, wa.prototype.prevTouched = function(e) {
+		}, Ca.prototype.prevTouched = function(e) {
 			let t = this.prevPointOnContour;
 			for (; !e.touched(t) && t !== this;) t = t.prevPointOnContour;
 			return t;
 		};
-		var Ta = Object.freeze(new wa(0, 0)), Ea = {
+		var wa = Object.freeze(new Ca(0, 0)), Ta = {
 			cvCutIn: 17 / 16,
 			deltaBase: 9,
 			deltaShift: .125,
@@ -14275,54 +14275,54 @@ var Hd = {
 			minDis: 1,
 			autoFlip: !0
 		};
-		function H(e, t) {
+		function U(e, t) {
 			switch (this.env = e, this.stack = [], this.prog = t, e) {
 				case "glyf": this.zp0 = this.zp1 = this.zp2 = 1, this.rp0 = this.rp1 = this.rp2 = 0;
-				case "prep": this.fv = this.pv = this.dpv = ba, this.round = ma;
+				case "prep": this.fv = this.pv = this.dpv = ya, this.round = pa;
 			}
 		}
-		fa.prototype.exec = function(e, t) {
+		da.prototype.exec = function(e, t) {
 			if (typeof t != "number") throw Error("Point size is not a number!");
 			if (this._errorState > 2) return;
 			let n = this.font, r = this._prepState;
 			if (!r || r.ppem !== t) {
 				let e = this._fpgmState;
 				if (!e) {
-					H.prototype = Ea, e = this._fpgmState = new H("fpgm", n.tables.fpgm), e.funcs = [], e.font = n, e.instructionCount = 0, e.callDepth = 0;
+					U.prototype = Ta, e = this._fpgmState = new U("fpgm", n.tables.fpgm), e.funcs = [], e.font = n, e.instructionCount = 0, e.callDepth = 0;
 					try {
-						la(e);
+						ca(e);
 					} catch (e) {
 						console.log("Hinting error in FPGM:" + e), this._errorState = 3;
 						return;
 					}
 				}
-				H.prototype = e, r = this._prepState = new H("prep", n.tables.prep), r.ppem = t, r.instructionCount = 0, r.callDepth = 0;
+				U.prototype = e, r = this._prepState = new U("prep", n.tables.prep), r.ppem = t, r.instructionCount = 0, r.callDepth = 0;
 				let i = n.variation && n.variation.process.getCvarTransform() || n.tables.cvt;
 				if (i) {
 					let e = r.cvt = Array(i.length), a = t / n.unitsPerEm;
 					for (let t = 0; t < i.length; t++) e[t] = i[t] * a;
 				} else r.cvt = [];
 				try {
-					la(r);
+					ca(r);
 				} catch (e) {
 					this._errorState < 2 && console.log("Hinting error in PREP:" + e), this._errorState = 2;
 				}
 			}
 			if (!(this._errorState > 1)) try {
-				return ua(e, r);
+				return la(e, r);
 			} catch (e) {
 				this._errorState < 1 && (console.log("Hinting error:" + e), console.log("Note: further hinting errors are silenced")), this._errorState = 1;
 				return;
 			}
-		}, ua = function(e, t) {
+		}, la = function(e, t) {
 			let n = t.ppem / t.font.unitsPerEm, r = n, i = e.components, a, o, s;
-			if (H.prototype = t, !i) s = new H("glyf", e.instructions), s.instructionCount = 0, s.callDepth = 0, da(e, s, n, r), o = s.gZone;
+			if (U.prototype = t, !i) s = new U("glyf", e.instructions), s.instructionCount = 0, s.callDepth = 0, ua(e, s, n, r), o = s.gZone;
 			else {
 				let c = t.font;
 				o = [], a = [];
 				for (let e = 0; e < i.length; e++) {
 					let t = i[e], l = c.glyphs.get(t.glyphIndex);
-					s = new H("glyf", l.instructions), s.instructionCount = 0, s.callDepth = 0, da(l, s, n, r);
+					s = new U("glyf", l.instructions), s.instructionCount = 0, s.callDepth = 0, ua(l, s, n, r);
 					let u = Math.round(t.dx * n), d = Math.round(t.dy * r), f = s.gZone, p = s.contours;
 					for (let e = 0; e < f.length; e++) {
 						let t = f[e];
@@ -14332,30 +14332,30 @@ var Hd = {
 					o.push.apply(o, f);
 					for (let e = 0; e < p.length; e++) a.push(p[e] + m);
 				}
-				e.instructions && !s.inhibitGridFit && (s = new H("glyf", e.instructions), s.gZone = s.z0 = s.z1 = s.z2 = o, s.contours = a, o.push(new wa(0, 0), new wa(Math.round(e.advanceWidth * n), 0)), la(s), o.length -= 2);
+				e.instructions && !s.inhibitGridFit && (s = new U("glyf", e.instructions), s.gZone = s.z0 = s.z1 = s.z2 = o, s.contours = a, o.push(new Ca(0, 0), new Ca(Math.round(e.advanceWidth * n), 0)), ca(s), o.length -= 2);
 			}
 			return o;
-		}, da = function(e, t, n, r) {
+		}, ua = function(e, t, n, r) {
 			let i = e.points || [], a = i.length, o = t.gZone = t.z0 = t.z1 = t.z2 = [], s = t.contours = [], c;
-			for (let e = 0; e < a; e++) c = i[e], o[e] = new wa(c.x * n, c.y * r, c.lastPointOfContour, c.onCurve);
+			for (let e = 0; e < a; e++) c = i[e], o[e] = new Ca(c.x * n, c.y * r, c.lastPointOfContour, c.onCurve);
 			let l, u;
 			for (let e = 0; e < a; e++) c = o[e], l || (l = c, s.push(e)), c.lastPointOfContour ? (c.nextPointOnContour = l, l.prevPointOnContour = c, l = void 0) : (u = o[e + 1], c.nextPointOnContour = u, u.prevPointOnContour = c);
-			t.inhibitGridFit || (o.push(new wa(0, 0), new wa(Math.round(e.advanceWidth * n), 0)), la(t), o.length -= 2);
-		}, la = function(e) {
+			t.inhibitGridFit || (o.push(new Ca(0, 0), new Ca(Math.round(e.advanceWidth * n), 0)), ca(t), o.length -= 2);
+		}, ca = function(e) {
 			let t = e.prog;
 			if (!t) return;
 			let n = t.length, r;
 			for (e.ip = 0; e.ip < n; e.ip++) {
-				if (++e.instructionCount > aa) throw Error("Hinting instructions exceeded maximum of " + aa);
-				if (r = ca[t[e.ip]], !r) throw Error("unknown instruction: 0x" + Number(t[e.ip]).toString(16));
+				if (++e.instructionCount > ia) throw Error("Hinting instructions exceeded maximum of " + ia);
+				if (r = sa[t[e.ip]], !r) throw Error("unknown instruction: 0x" + Number(t[e.ip]).toString(16));
 				r(e);
 			}
 		};
-		function Da(e) {
+		function Ea(e) {
 			let t = e.tZone = Array(e.gZone.length);
-			for (let e = 0; e < t.length; e++) t[e] = new wa(0, 0);
+			for (let e = 0; e < t.length; e++) t[e] = new Ca(0, 0);
 		}
-		function Oa(e, t) {
+		function Da(e, t) {
 			let n = e.prog, r = e.ip, i = 1, a;
 			do
 				if (a = n[++r], a === 88) i++;
@@ -14368,60 +14368,60 @@ var Hd = {
 			while (i > 0);
 			e.ip = r;
 		}
-		function U(e, t) {
+		function W(e, t) {
 			t.fv = t.pv = t.dpv = e;
 		}
-		function W(e, t) {
+		function G(e, t) {
 			t.pv = t.dpv = e;
 		}
-		function ka(e, t) {
+		function Oa(e, t) {
 			t.fv = e;
+		}
+		function ka(e, t) {
+			let n = t.stack, r = n.pop(), i = n.pop(), a = t.z2[r], o = t.z1[i], s, c;
+			e ? (s = a.y - o.y, c = o.x - a.x) : (s = o.x - a.x, c = o.y - a.y), t.pv = t.dpv = Sa(s, c);
 		}
 		function Aa(e, t) {
 			let n = t.stack, r = n.pop(), i = n.pop(), a = t.z2[r], o = t.z1[i], s, c;
-			e ? (s = a.y - o.y, c = o.x - a.x) : (s = o.x - a.x, c = o.y - a.y), t.pv = t.dpv = Ca(s, c);
+			e ? (s = a.y - o.y, c = o.x - a.x) : (s = o.x - a.x, c = o.y - a.y), t.fv = Sa(s, c);
 		}
-		function ja(e, t) {
-			let n = t.stack, r = n.pop(), i = n.pop(), a = t.z2[r], o = t.z1[i], s, c;
-			e ? (s = a.y - o.y, c = o.x - a.x) : (s = o.x - a.x, c = o.y - a.y), t.fv = Ca(s, c);
+		function ja(e) {
+			let t = e.stack, n = t.pop();
+			e.pv = e.dpv = Sa(t.pop(), n);
 		}
 		function Ma(e) {
 			let t = e.stack, n = t.pop();
-			e.pv = e.dpv = Ca(t.pop(), n);
+			e.fv = Sa(t.pop(), n);
 		}
 		function Na(e) {
-			let t = e.stack, n = t.pop();
-			e.fv = Ca(t.pop(), n);
-		}
-		function Pa(e) {
 			let t = e.stack, n = e.pv;
 			t.push(n.x * 16384), t.push(n.y * 16384);
 		}
-		function Fa(e) {
+		function Pa(e) {
 			let t = e.stack, n = e.fv;
 			t.push(n.x * 16384), t.push(n.y * 16384);
 		}
-		function Ia(e) {
+		function Fa(e) {
 			e.fv = e.pv;
 		}
-		function La(e) {
+		function Ia(e) {
 			let t = e.stack, n = t.pop(), r = t.pop(), i = t.pop(), a = t.pop(), o = t.pop(), s = e.z0, c = e.z1, l = s[n], u = s[r], d = c[i], f = c[a], p = e.z2[o], m = l.x, h = l.y, g = u.x, _ = u.y, v = d.x, y = d.y, b = f.x, x = f.y, S = (m - g) * (y - x) - (h - _) * (v - b), C = m * _ - h * g, w = v * x - y * b;
 			p.x = (C * (v - b) - w * (m - g)) / S, p.y = (C * (y - x) - w * (h - _)) / S;
 		}
-		function Ra(e) {
+		function La(e) {
 			e.rp0 = e.stack.pop();
 		}
-		function za(e) {
+		function Ra(e) {
 			e.rp1 = e.stack.pop();
 		}
-		function Ba(e) {
+		function za(e) {
 			e.rp2 = e.stack.pop();
 		}
-		function Va(e) {
+		function Ba(e) {
 			let t = e.stack.pop();
 			switch (e.zp0 = t, t) {
 				case 0:
-					e.tZone || Da(e), e.z0 = e.tZone;
+					e.tZone || Ea(e), e.z0 = e.tZone;
 					break;
 				case 1:
 					e.z0 = e.gZone;
@@ -14429,11 +14429,11 @@ var Hd = {
 				default: throw Error("Invalid zone pointer");
 			}
 		}
-		function Ha(e) {
+		function Va(e) {
 			let t = e.stack.pop();
 			switch (e.zp1 = t, t) {
 				case 0:
-					e.tZone || Da(e), e.z1 = e.tZone;
+					e.tZone || Ea(e), e.z1 = e.tZone;
 					break;
 				case 1:
 					e.z1 = e.gZone;
@@ -14441,11 +14441,11 @@ var Hd = {
 				default: throw Error("Invalid zone pointer");
 			}
 		}
-		function Ua(e) {
+		function Ha(e) {
 			let t = e.stack.pop();
 			switch (e.zp2 = t, t) {
 				case 0:
-					e.tZone || Da(e), e.z2 = e.tZone;
+					e.tZone || Ea(e), e.z2 = e.tZone;
 					break;
 				case 1:
 					e.z2 = e.gZone;
@@ -14453,11 +14453,11 @@ var Hd = {
 				default: throw Error("Invalid zone pointer");
 			}
 		}
-		function Wa(e) {
+		function Ua(e) {
 			let t = e.stack.pop();
 			switch (e.zp0 = e.zp1 = e.zp2 = t, t) {
 				case 0:
-					e.tZone || Da(e), e.z0 = e.z1 = e.z2 = e.tZone;
+					e.tZone || Ea(e), e.z0 = e.z1 = e.z2 = e.tZone;
 					break;
 				case 1:
 					e.z0 = e.z1 = e.z2 = e.gZone;
@@ -14465,83 +14465,83 @@ var Hd = {
 				default: throw Error("Invalid zone pointer");
 			}
 		}
+		function Wa(e) {
+			e.loop = e.stack.pop(), e.loop > oa && (e.loop = oa);
+		}
 		function Ga(e) {
-			e.loop = e.stack.pop(), e.loop > sa && (e.loop = sa);
+			e.round = pa;
 		}
 		function Ka(e) {
-			e.round = ma;
+			e.round = ha;
 		}
 		function qa(e) {
-			e.round = ga;
-		}
-		function Ja(e) {
 			e.minDis = e.stack.pop() / 64;
 		}
-		function G(e) {
-			Oa(e, !1);
+		function K(e) {
+			Da(e, !1);
 		}
-		function Ya(e) {
+		function Ja(e) {
 			let t = e.stack.pop();
 			e.ip += t - 1;
 		}
-		function Xa(e) {
+		function Ya(e) {
 			e.cvCutIn = e.stack.pop() / 64;
 		}
-		function Za(e) {
+		function Xa(e) {
 			let t = e.stack;
 			t.push(t[t.length - 1]);
 		}
-		function Qa(e) {
+		function Za(e) {
 			e.stack.pop();
 		}
-		function $a(e) {
+		function Qa(e) {
 			e.stack.length = 0;
 		}
-		function eo(e) {
+		function $a(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(n), t.push(r);
 		}
-		function to(e) {
+		function eo(e) {
 			let t = e.stack;
 			t.push(t.length);
 		}
-		function no(e) {
+		function to(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
-			if (r > sa && (r = sa), ++e.callDepth > oa) throw Error("Hinting call depth exceeded maximum of " + oa);
+			if (r > oa && (r = oa), ++e.callDepth > aa) throw Error("Hinting call depth exceeded maximum of " + aa);
 			let i = e.ip, a = e.prog;
 			e.prog = e.funcs[n];
-			for (let t = 0; t < r; t++) la(e);
+			for (let t = 0; t < r; t++) ca(e);
 			e.ip = i, e.prog = a, e.callDepth--;
 		}
-		function ro(e) {
+		function no(e) {
 			let t = e.stack.pop();
-			if (++e.callDepth > oa) throw Error("Hinting call depth exceeded maximum of " + oa);
+			if (++e.callDepth > aa) throw Error("Hinting call depth exceeded maximum of " + aa);
 			let n = e.ip, r = e.prog;
-			e.prog = e.funcs[t], la(e), e.ip = n, e.prog = r, e.callDepth--;
+			e.prog = e.funcs[t], ca(e), e.ip = n, e.prog = r, e.callDepth--;
 		}
-		function io(e) {
+		function ro(e) {
 			let t = e.stack, n = t.pop();
 			t.push(t[t.length - n]);
 		}
-		function ao(e) {
+		function io(e) {
 			let t = e.stack, n = t.pop();
 			t.push(t.splice(t.length - n, 1)[0]);
 		}
-		function K(e) {
+		function q(e) {
 			if (e.env !== "fpgm") throw Error("FDEF not allowed here");
 			let t = e.stack, n = e.prog, r = e.ip, i = t.pop(), a = r;
 			for (; n[++r] !== 45;);
 			e.ip = r, e.funcs[i] = n.slice(a + 1, r);
 		}
-		function oo(e, t) {
-			let n = t.stack.pop(), r = t.z0[n], i = t.fv, a = t.pv, o = a.distance(r, Ta);
-			e && (o = t.round(o)), i.setRelative(r, Ta, o, a), i.touch(r), t.rp0 = t.rp1 = n;
+		function ao(e, t) {
+			let n = t.stack.pop(), r = t.z0[n], i = t.fv, a = t.pv, o = a.distance(r, wa);
+			e && (o = t.round(o)), i.setRelative(r, wa, o, a), i.touch(r), t.rp0 = t.rp1 = n;
 		}
-		function so(e, t) {
+		function oo(e, t) {
 			let n = t.z2, r = n.length - 2, i, a, o;
 			for (let t = 0; t < r; t++) i = n[t], !e.touched(i) && (a = i.prevTouched(e), a !== i && (o = i.nextTouched(e), a === o && e.setRelative(i, i, e.distance(a, a, !1, !0), e, !0), e.interpolate(i, a, o, e)));
 		}
-		function co(e, t) {
+		function so(e, t) {
 			let n = t.stack, r = e ? t.rp1 : t.rp2, i = (e ? t.z0 : t.z1)[r], a = t.fv, o = t.pv, s = t.loop, c = t.z2;
 			for (; s--;) {
 				let e = c[n.pop()], t = o.distance(i, i, !1, !0);
@@ -14549,13 +14549,13 @@ var Hd = {
 			}
 			t.loop = 1;
 		}
-		function lo(e, t) {
+		function co(e, t) {
 			let n = t.stack, r = e ? t.rp1 : t.rp2, i = (e ? t.z0 : t.z1)[r], a = t.fv, o = t.pv, s = n.pop(), c = t.z2[t.contours[s]], l = c, u = o.distance(i, i, !1, !0);
 			do
 				l !== i && a.setRelative(l, l, u, o), l = l.nextPointOnContour;
 			while (l !== c);
 		}
-		function uo(e, t) {
+		function lo(e, t) {
 			let n = t.stack, r = e ? t.rp1 : t.rp2, i = (e ? t.z0 : t.z1)[r], a = t.fv, o = t.pv, s = n.pop(), c;
 			switch (s) {
 				case 0:
@@ -14569,7 +14569,7 @@ var Hd = {
 			let l, u = o.distance(i, i, !1, !0), d = c.length - 2;
 			for (let e = 0; e < d; e++) l = c[e], a.setRelative(l, l, u, o);
 		}
-		function fo(e) {
+		function uo(e) {
 			let t = e.stack, n = e.loop, r = e.fv, i = t.pop() / 64, a = e.z2;
 			for (; n--;) {
 				let e = a[t.pop()];
@@ -14577,7 +14577,7 @@ var Hd = {
 			}
 			e.loop = 1;
 		}
-		function po(e) {
+		function fo(e) {
 			let t = e.stack, n = e.rp1, r = e.rp2, i = e.loop, a = e.z0[n], o = e.z1[r], s = e.fv, c = e.dpv, l = e.z2;
 			for (; i--;) {
 				let e = l[t.pop()];
@@ -14585,11 +14585,11 @@ var Hd = {
 			}
 			e.loop = 1;
 		}
-		function mo(e, t) {
+		function po(e, t) {
 			let n = t.stack, r = n.pop() / 64, i = n.pop(), a = t.z1[i], o = t.z0[t.rp0], s = t.fv, c = t.pv;
 			s.setRelative(a, o, r, c), s.touch(a), t.rp1 = t.rp0, t.rp2 = i, e && (t.rp0 = i);
 		}
-		function ho(e) {
+		function mo(e) {
 			let t = e.stack, n = e.rp0, r = e.z0[n], i = e.loop, a = e.fv, o = e.pv, s = e.z1;
 			for (; i--;) {
 				let e = s[t.pop()];
@@ -14597,19 +14597,19 @@ var Hd = {
 			}
 			e.loop = 1;
 		}
-		function go(e) {
-			e.round = ha;
+		function ho(e) {
+			e.round = ma;
 		}
-		function _o(e, t) {
-			let n = t.stack, r = n.pop(), i = n.pop(), a = t.z0[i], o = t.fv, s = t.pv, c = t.cvt[r], l = s.distance(a, Ta);
-			e && (Math.abs(l - c) < t.cvCutIn && (l = c), l = t.round(l)), o.setRelative(a, Ta, l, s), t.zp0 === 0 && (a.xo = a.x, a.yo = a.y), o.touch(a), t.rp0 = t.rp1 = i;
+		function go(e, t) {
+			let n = t.stack, r = n.pop(), i = n.pop(), a = t.z0[i], o = t.fv, s = t.pv, c = t.cvt[r], l = s.distance(a, wa);
+			e && (Math.abs(l - c) < t.cvCutIn && (l = c), l = t.round(l)), o.setRelative(a, wa, l, s), t.zp0 === 0 && (a.xo = a.x, a.yo = a.y), o.touch(a), t.rp0 = t.rp1 = i;
 		}
-		function vo(e) {
+		function _o(e) {
 			let t = e.prog, n = e.ip, r = e.stack, i = t[++n];
 			for (let e = 0; e < i; e++) r.push(t[++n]);
 			e.ip = n;
 		}
-		function yo(e) {
+		function vo(e) {
 			let t = e.ip, n = e.prog, r = e.stack, i = n[++t];
 			for (let e = 0; e < i; e++) {
 				let e = n[++t] << 8 | n[++t];
@@ -14617,87 +14617,87 @@ var Hd = {
 			}
 			e.ip = t;
 		}
-		function q(e) {
+		function J(e) {
 			let t = e.stack, n = e.store;
 			n ||= e.store = [];
 			let r = t.pop(), i = t.pop();
 			n[i] = r;
 		}
-		function bo(e) {
+		function yo(e) {
 			let t = e.stack, n = e.store, r = t.pop(), i = n && n[r] || 0;
 			t.push(i);
 		}
-		function xo(e) {
+		function bo(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			e.cvt[r] = n / 64;
 		}
-		function So(e) {
+		function xo(e) {
 			let t = e.stack, n = t.pop();
 			t.push(e.cvt[n] * 64);
 		}
-		function Co(e, t) {
+		function So(e, t) {
 			let n = t.stack, r = n.pop(), i = t.z2[r];
-			n.push(t.dpv.distance(i, Ta, e, !1) * 64);
+			n.push(t.dpv.distance(i, wa, e, !1) * 64);
 		}
-		function wo(e, t) {
+		function Co(e, t) {
 			let n = t.stack, r = n.pop(), i = n.pop(), a = t.z1[r], o = t.z0[i], s = t.dpv.distance(o, a, e, e);
 			t.stack.push(Math.round(s * 64));
 		}
-		function To(e) {
+		function wo(e) {
 			e.stack.push(e.ppem);
 		}
-		function Eo(e) {
+		function To(e) {
 			e.autoFlip = !0;
 		}
-		function Do(e) {
+		function Eo(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(+(r < n));
 		}
-		function Oo(e) {
+		function Do(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(+(r <= n));
 		}
-		function ko(e) {
+		function Oo(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(+(r > n));
 		}
-		function Ao(e) {
+		function ko(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(+(r >= n));
 		}
-		function jo(e) {
+		function Ao(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(+(n === r));
 		}
-		function Mo(e) {
+		function jo(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(n === r ? 0 : 1);
 		}
-		function No(e) {
+		function Mo(e) {
 			let t = e.stack, n = t.pop();
 			t.push(Math.trunc(n) & 1 ? 1 : 0);
 		}
-		function Po(e) {
+		function No(e) {
 			let t = e.stack, n = t.pop();
 			t.push(Math.trunc(n) & 1 ? 0 : 1);
 		}
-		function Fo(e) {
-			e.stack.pop() || Oa(e, !0);
+		function Po(e) {
+			e.stack.pop() || Da(e, !0);
 		}
-		function Io(e) {}
-		function Lo(e) {
+		function Fo(e) {}
+		function Io(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(n && r ? 1 : 0);
 		}
-		function Ro(e) {
+		function Lo(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(n || r ? 1 : 0);
 		}
-		function zo(e) {
+		function Ro(e) {
 			let t = e.stack, n = t.pop();
 			t.push(+!n);
 		}
-		function Bo(e, t) {
+		function zo(e, t) {
 			let n = t.stack, r = n.pop(), i = t.fv, a = t.pv, o = t.ppem, s = t.deltaBase + (e - 1) * 16, c = t.deltaShift, l = t.z0;
 			for (let e = 0; e < r; e++) {
 				let e = n.pop(), t = n.pop();
@@ -14708,53 +14708,53 @@ var Hd = {
 				i.setRelative(u, u, r * c, a);
 			}
 		}
-		function Vo(e) {
+		function Bo(e) {
 			e.deltaBase = e.stack.pop();
 		}
-		function Ho(e) {
+		function Vo(e) {
 			e.deltaShift = .5 ** e.stack.pop();
 		}
-		function Uo(e) {
+		function Ho(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(r + n);
 		}
-		function Wo(e) {
+		function Uo(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(r - n);
 		}
-		function Go(e) {
+		function Wo(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(r * 64 / n);
 		}
-		function Ko(e) {
+		function Go(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(r * n / 64);
 		}
-		function qo(e) {
+		function Ko(e) {
 			let t = e.stack, n = t.pop();
 			t.push(Math.abs(n));
 		}
-		function Jo(e) {
+		function qo(e) {
 			let t = e.stack, n = t.pop();
 			t.push(-n);
 		}
-		function Yo(e) {
+		function Jo(e) {
 			let t = e.stack, n = t.pop();
 			t.push(Math.floor(n / 64) * 64);
 		}
-		function Xo(e) {
+		function Yo(e) {
 			let t = e.stack, n = t.pop();
 			t.push(Math.ceil(n / 64) * 64);
 		}
-		function Zo(e, t) {
+		function Xo(e, t) {
 			let n = t.stack, r = n.pop();
 			n.push(t.round(r / 64) * 64);
 		}
-		function Qo(e) {
+		function Zo(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			e.cvt[r] = n * e.ppem / e.font.unitsPerEm;
 		}
-		function $o(e, t) {
+		function Qo(e, t) {
 			let n = t.stack, r = n.pop(), i = t.ppem, a = t.deltaBase + (e - 1) * 16, o = t.deltaShift;
 			for (let e = 0; e < r; e++) {
 				let e = n.pop(), r = n.pop();
@@ -14765,9 +14765,9 @@ var Hd = {
 				t.cvt[e] += c;
 			}
 		}
-		function es(e) {
+		function $o(e) {
 			let t = e.stack.pop();
-			e.round = ya;
+			e.round = va;
 			let n;
 			switch (t & 192) {
 				case 0:
@@ -14798,9 +14798,9 @@ var Hd = {
 			}
 			t &= 15, t === 0 ? e.srThreshold = 0 : e.srThreshold = (t / 8 - .5) * n;
 		}
-		function ts(e) {
+		function es(e) {
 			let t = e.stack.pop();
-			e.round = ya;
+			e.round = va;
 			let n;
 			switch (t & 192) {
 				case 0:
@@ -14831,42 +14831,42 @@ var Hd = {
 			}
 			t &= 15, t === 0 ? e.srThreshold = 0 : e.srThreshold = (t / 8 - .5) * n;
 		}
+		function ts(e) {
+			e.round = fa;
+		}
 		function ns(e) {
-			e.round = pa;
+			e.round = ga;
 		}
 		function rs(e) {
 			e.round = _a;
 		}
 		function is(e) {
-			e.round = va;
-		}
-		function as(e) {
 			e.stack.pop();
 		}
-		function os(e, t) {
+		function as(e, t) {
 			let n = t.stack, r = n.pop(), i = n.pop(), a = t.z2[r], o = t.z1[i], s, c;
-			e ? (s = a.y - o.y, c = o.x - a.x) : (s = o.x - a.x, c = o.y - a.y), t.dpv = Ca(s, c);
+			e ? (s = a.y - o.y, c = o.x - a.x) : (s = o.x - a.x, c = o.y - a.y), t.dpv = Sa(s, c);
 		}
-		function ss(e) {
+		function os(e) {
 			let t = e.stack, n = t.pop(), r = 0;
 			n & 1 && (r = 35), n & 32 && (r |= 4096), t.push(r);
 		}
-		function cs(e) {
+		function ss(e) {
 			let t = e.stack, n = t.pop(), r = t.pop(), i = t.pop();
 			t.push(r), t.push(n), t.push(i);
 		}
-		function ls(e) {
+		function cs(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(Math.max(r, n));
 		}
-		function us(e) {
+		function ls(e) {
 			let t = e.stack, n = t.pop(), r = t.pop();
 			t.push(Math.min(r, n));
 		}
-		function ds(e) {
+		function us(e) {
 			e.stack.pop();
 		}
-		function fs(e) {
+		function ds(e) {
 			let t = e.stack.pop(), n = e.stack.pop();
 			switch (t) {
 				case 1:
@@ -14878,12 +14878,12 @@ var Hd = {
 				default: throw Error("invalid INSTCTRL[] selector");
 			}
 		}
-		function ps(e, t) {
+		function fs(e, t) {
 			let n = t.stack, r = t.prog, i = t.ip;
 			for (let t = 0; t < e; t++) n.push(r[++i]);
 			t.ip = i;
 		}
-		function ms(e, t) {
+		function ps(e, t) {
 			let n = t.ip, r = t.prog, i = t.stack;
 			for (let t = 0; t < e; t++) {
 				let e = r[++n] << 8 | r[++n];
@@ -14891,21 +14891,22 @@ var Hd = {
 			}
 			t.ip = n;
 		}
-		function J(e, t, n, r, i, a) {
+		function Y(e, t, n, r, i, a) {
 			let o = a.stack, s = e && o.pop(), c = o.pop(), l = a.rp0, u = a.z0[l], d = a.z1[c], f = a.minDis, p = a.fv, m = a.dpv, h, g, _;
 			h = m.distance(d, u, !0, !0), g = h >= 0 ? 1 : -1, h = Math.abs(h), e && (_ = a.cvt[s], r && Math.abs(h - _) < a.cvCutIn && (h = _)), n && h < f && (h = f), r && (h = a.round(h)), p.setRelative(d, u, g * h, m), p.touch(d), a.rp1 = a.rp0, a.rp2 = c, t && (a.rp0 = c);
 		}
-		ca = [
-			U.bind(void 0, xa),
-			U.bind(void 0, ba),
-			W.bind(void 0, xa),
+		sa = [
 			W.bind(void 0, ba),
-			ka.bind(void 0, xa),
-			ka.bind(void 0, ba),
+			W.bind(void 0, ya),
+			G.bind(void 0, ba),
+			G.bind(void 0, ya),
+			Oa.bind(void 0, ba),
+			Oa.bind(void 0, ya),
+			ka.bind(void 0, 0),
+			ka.bind(void 0, 1),
 			Aa.bind(void 0, 0),
 			Aa.bind(void 0, 1),
-			ja.bind(void 0, 0),
-			ja.bind(void 0, 1),
+			ja,
 			Ma,
 			Na,
 			Pa,
@@ -14922,60 +14923,60 @@ var Hd = {
 			Ga,
 			Ka,
 			qa,
+			K,
 			Ja,
-			G,
 			Ya,
+			void 0,
+			void 0,
 			Xa,
-			void 0,
-			void 0,
 			Za,
 			Qa,
 			$a,
 			eo,
-			to,
-			io,
-			ao,
-			void 0,
-			void 0,
-			void 0,
-			no,
 			ro,
-			K,
+			io,
 			void 0,
-			oo.bind(void 0, 0),
-			oo.bind(void 0, 1),
-			so.bind(void 0, xa),
-			so.bind(void 0, ba),
+			void 0,
+			void 0,
+			to,
+			no,
+			q,
+			void 0,
+			ao.bind(void 0, 0),
+			ao.bind(void 0, 1),
+			oo.bind(void 0, ba),
+			oo.bind(void 0, ya),
+			so.bind(void 0, 0),
+			so.bind(void 0, 1),
 			co.bind(void 0, 0),
 			co.bind(void 0, 1),
 			lo.bind(void 0, 0),
 			lo.bind(void 0, 1),
-			uo.bind(void 0, 0),
-			uo.bind(void 0, 1),
+			uo,
 			fo,
-			po,
-			mo.bind(void 0, 0),
-			mo.bind(void 0, 1),
+			po.bind(void 0, 0),
+			po.bind(void 0, 1),
+			mo,
 			ho,
-			go,
-			_o.bind(void 0, 0),
-			_o.bind(void 0, 1),
+			go.bind(void 0, 0),
+			go.bind(void 0, 1),
+			_o,
 			vo,
+			J,
 			yo,
-			q,
 			bo,
 			xo,
-			So,
+			So.bind(void 0, 0),
+			So.bind(void 0, 1),
+			void 0,
 			Co.bind(void 0, 0),
 			Co.bind(void 0, 1),
+			wo,
 			void 0,
-			wo.bind(void 0, 0),
-			wo.bind(void 0, 1),
 			To,
 			void 0,
+			void 0,
 			Eo,
-			void 0,
-			void 0,
 			Do,
 			Oo,
 			ko,
@@ -14988,8 +14989,8 @@ var Hd = {
 			Io,
 			Lo,
 			Ro,
-			zo,
-			Bo.bind(void 0, 1),
+			zo.bind(void 0, 1),
+			Bo,
 			Vo,
 			Ho,
 			Uo,
@@ -14999,46 +15000,45 @@ var Hd = {
 			qo,
 			Jo,
 			Yo,
-			Xo,
-			Zo.bind(void 0, 0),
-			Zo.bind(void 0, 1),
-			Zo.bind(void 0, 2),
-			Zo.bind(void 0, 3),
+			Xo.bind(void 0, 0),
+			Xo.bind(void 0, 1),
+			Xo.bind(void 0, 2),
+			Xo.bind(void 0, 3),
 			void 0,
 			void 0,
 			void 0,
 			void 0,
-			Qo,
-			Bo.bind(void 0, 2),
-			Bo.bind(void 0, 3),
-			$o.bind(void 0, 1),
-			$o.bind(void 0, 2),
-			$o.bind(void 0, 3),
+			Zo,
+			zo.bind(void 0, 2),
+			zo.bind(void 0, 3),
+			Qo.bind(void 0, 1),
+			Qo.bind(void 0, 2),
+			Qo.bind(void 0, 3),
+			$o,
 			es,
+			void 0,
+			void 0,
 			ts,
 			void 0,
-			void 0,
 			ns,
-			void 0,
 			rs,
+			Za,
+			Za,
+			void 0,
+			void 0,
+			void 0,
+			void 0,
+			void 0,
 			is,
-			Qa,
-			Qa,
+			as.bind(void 0, 0),
+			as.bind(void 0, 1),
+			os,
 			void 0,
-			void 0,
-			void 0,
-			void 0,
-			void 0,
-			as,
-			os.bind(void 0, 0),
-			os.bind(void 0, 1),
 			ss,
-			void 0,
 			cs,
 			ls,
 			us,
 			ds,
-			fs,
 			void 0,
 			void 0,
 			void 0,
@@ -15072,6 +15072,14 @@ var Hd = {
 			void 0,
 			void 0,
 			void 0,
+			fs.bind(void 0, 1),
+			fs.bind(void 0, 2),
+			fs.bind(void 0, 3),
+			fs.bind(void 0, 4),
+			fs.bind(void 0, 5),
+			fs.bind(void 0, 6),
+			fs.bind(void 0, 7),
+			fs.bind(void 0, 8),
 			ps.bind(void 0, 1),
 			ps.bind(void 0, 2),
 			ps.bind(void 0, 3),
@@ -15080,96 +15088,88 @@ var Hd = {
 			ps.bind(void 0, 6),
 			ps.bind(void 0, 7),
 			ps.bind(void 0, 8),
-			ms.bind(void 0, 1),
-			ms.bind(void 0, 2),
-			ms.bind(void 0, 3),
-			ms.bind(void 0, 4),
-			ms.bind(void 0, 5),
-			ms.bind(void 0, 6),
-			ms.bind(void 0, 7),
-			ms.bind(void 0, 8),
-			J.bind(void 0, 0, 0, 0, 0, 0),
-			J.bind(void 0, 0, 0, 0, 0, 1),
-			J.bind(void 0, 0, 0, 0, 0, 2),
-			J.bind(void 0, 0, 0, 0, 0, 3),
-			J.bind(void 0, 0, 0, 0, 1, 0),
-			J.bind(void 0, 0, 0, 0, 1, 1),
-			J.bind(void 0, 0, 0, 0, 1, 2),
-			J.bind(void 0, 0, 0, 0, 1, 3),
-			J.bind(void 0, 0, 0, 1, 0, 0),
-			J.bind(void 0, 0, 0, 1, 0, 1),
-			J.bind(void 0, 0, 0, 1, 0, 2),
-			J.bind(void 0, 0, 0, 1, 0, 3),
-			J.bind(void 0, 0, 0, 1, 1, 0),
-			J.bind(void 0, 0, 0, 1, 1, 1),
-			J.bind(void 0, 0, 0, 1, 1, 2),
-			J.bind(void 0, 0, 0, 1, 1, 3),
-			J.bind(void 0, 0, 1, 0, 0, 0),
-			J.bind(void 0, 0, 1, 0, 0, 1),
-			J.bind(void 0, 0, 1, 0, 0, 2),
-			J.bind(void 0, 0, 1, 0, 0, 3),
-			J.bind(void 0, 0, 1, 0, 1, 0),
-			J.bind(void 0, 0, 1, 0, 1, 1),
-			J.bind(void 0, 0, 1, 0, 1, 2),
-			J.bind(void 0, 0, 1, 0, 1, 3),
-			J.bind(void 0, 0, 1, 1, 0, 0),
-			J.bind(void 0, 0, 1, 1, 0, 1),
-			J.bind(void 0, 0, 1, 1, 0, 2),
-			J.bind(void 0, 0, 1, 1, 0, 3),
-			J.bind(void 0, 0, 1, 1, 1, 0),
-			J.bind(void 0, 0, 1, 1, 1, 1),
-			J.bind(void 0, 0, 1, 1, 1, 2),
-			J.bind(void 0, 0, 1, 1, 1, 3),
-			J.bind(void 0, 1, 0, 0, 0, 0),
-			J.bind(void 0, 1, 0, 0, 0, 1),
-			J.bind(void 0, 1, 0, 0, 0, 2),
-			J.bind(void 0, 1, 0, 0, 0, 3),
-			J.bind(void 0, 1, 0, 0, 1, 0),
-			J.bind(void 0, 1, 0, 0, 1, 1),
-			J.bind(void 0, 1, 0, 0, 1, 2),
-			J.bind(void 0, 1, 0, 0, 1, 3),
-			J.bind(void 0, 1, 0, 1, 0, 0),
-			J.bind(void 0, 1, 0, 1, 0, 1),
-			J.bind(void 0, 1, 0, 1, 0, 2),
-			J.bind(void 0, 1, 0, 1, 0, 3),
-			J.bind(void 0, 1, 0, 1, 1, 0),
-			J.bind(void 0, 1, 0, 1, 1, 1),
-			J.bind(void 0, 1, 0, 1, 1, 2),
-			J.bind(void 0, 1, 0, 1, 1, 3),
-			J.bind(void 0, 1, 1, 0, 0, 0),
-			J.bind(void 0, 1, 1, 0, 0, 1),
-			J.bind(void 0, 1, 1, 0, 0, 2),
-			J.bind(void 0, 1, 1, 0, 0, 3),
-			J.bind(void 0, 1, 1, 0, 1, 0),
-			J.bind(void 0, 1, 1, 0, 1, 1),
-			J.bind(void 0, 1, 1, 0, 1, 2),
-			J.bind(void 0, 1, 1, 0, 1, 3),
-			J.bind(void 0, 1, 1, 1, 0, 0),
-			J.bind(void 0, 1, 1, 1, 0, 1),
-			J.bind(void 0, 1, 1, 1, 0, 2),
-			J.bind(void 0, 1, 1, 1, 0, 3),
-			J.bind(void 0, 1, 1, 1, 1, 0),
-			J.bind(void 0, 1, 1, 1, 1, 1),
-			J.bind(void 0, 1, 1, 1, 1, 2),
-			J.bind(void 0, 1, 1, 1, 1, 3)
+			Y.bind(void 0, 0, 0, 0, 0, 0),
+			Y.bind(void 0, 0, 0, 0, 0, 1),
+			Y.bind(void 0, 0, 0, 0, 0, 2),
+			Y.bind(void 0, 0, 0, 0, 0, 3),
+			Y.bind(void 0, 0, 0, 0, 1, 0),
+			Y.bind(void 0, 0, 0, 0, 1, 1),
+			Y.bind(void 0, 0, 0, 0, 1, 2),
+			Y.bind(void 0, 0, 0, 0, 1, 3),
+			Y.bind(void 0, 0, 0, 1, 0, 0),
+			Y.bind(void 0, 0, 0, 1, 0, 1),
+			Y.bind(void 0, 0, 0, 1, 0, 2),
+			Y.bind(void 0, 0, 0, 1, 0, 3),
+			Y.bind(void 0, 0, 0, 1, 1, 0),
+			Y.bind(void 0, 0, 0, 1, 1, 1),
+			Y.bind(void 0, 0, 0, 1, 1, 2),
+			Y.bind(void 0, 0, 0, 1, 1, 3),
+			Y.bind(void 0, 0, 1, 0, 0, 0),
+			Y.bind(void 0, 0, 1, 0, 0, 1),
+			Y.bind(void 0, 0, 1, 0, 0, 2),
+			Y.bind(void 0, 0, 1, 0, 0, 3),
+			Y.bind(void 0, 0, 1, 0, 1, 0),
+			Y.bind(void 0, 0, 1, 0, 1, 1),
+			Y.bind(void 0, 0, 1, 0, 1, 2),
+			Y.bind(void 0, 0, 1, 0, 1, 3),
+			Y.bind(void 0, 0, 1, 1, 0, 0),
+			Y.bind(void 0, 0, 1, 1, 0, 1),
+			Y.bind(void 0, 0, 1, 1, 0, 2),
+			Y.bind(void 0, 0, 1, 1, 0, 3),
+			Y.bind(void 0, 0, 1, 1, 1, 0),
+			Y.bind(void 0, 0, 1, 1, 1, 1),
+			Y.bind(void 0, 0, 1, 1, 1, 2),
+			Y.bind(void 0, 0, 1, 1, 1, 3),
+			Y.bind(void 0, 1, 0, 0, 0, 0),
+			Y.bind(void 0, 1, 0, 0, 0, 1),
+			Y.bind(void 0, 1, 0, 0, 0, 2),
+			Y.bind(void 0, 1, 0, 0, 0, 3),
+			Y.bind(void 0, 1, 0, 0, 1, 0),
+			Y.bind(void 0, 1, 0, 0, 1, 1),
+			Y.bind(void 0, 1, 0, 0, 1, 2),
+			Y.bind(void 0, 1, 0, 0, 1, 3),
+			Y.bind(void 0, 1, 0, 1, 0, 0),
+			Y.bind(void 0, 1, 0, 1, 0, 1),
+			Y.bind(void 0, 1, 0, 1, 0, 2),
+			Y.bind(void 0, 1, 0, 1, 0, 3),
+			Y.bind(void 0, 1, 0, 1, 1, 0),
+			Y.bind(void 0, 1, 0, 1, 1, 1),
+			Y.bind(void 0, 1, 0, 1, 1, 2),
+			Y.bind(void 0, 1, 0, 1, 1, 3),
+			Y.bind(void 0, 1, 1, 0, 0, 0),
+			Y.bind(void 0, 1, 1, 0, 0, 1),
+			Y.bind(void 0, 1, 1, 0, 0, 2),
+			Y.bind(void 0, 1, 1, 0, 0, 3),
+			Y.bind(void 0, 1, 1, 0, 1, 0),
+			Y.bind(void 0, 1, 1, 0, 1, 1),
+			Y.bind(void 0, 1, 1, 0, 1, 2),
+			Y.bind(void 0, 1, 1, 0, 1, 3),
+			Y.bind(void 0, 1, 1, 1, 0, 0),
+			Y.bind(void 0, 1, 1, 1, 0, 1),
+			Y.bind(void 0, 1, 1, 1, 0, 2),
+			Y.bind(void 0, 1, 1, 1, 0, 3),
+			Y.bind(void 0, 1, 1, 1, 1, 0),
+			Y.bind(void 0, 1, 1, 1, 1, 1),
+			Y.bind(void 0, 1, 1, 1, 1, 2),
+			Y.bind(void 0, 1, 1, 1, 1, 3)
 		];
-		var hs = fa;
-		function gs(e) {
+		var ms = da;
+		function hs(e) {
 			this.char = e, this.state = {}, this.activeState = null;
 		}
-		function _s(e, t, n) {
+		function gs(e, t, n) {
 			this.contextName = n, this.startIndex = e, this.endOffset = t;
 		}
-		function vs(e, t, n) {
+		function _s(e, t, n) {
 			this.contextName = e, this.openRange = null, this.ranges = [], this.checkStart = t, this.checkEnd = n;
 		}
-		function ys(e, t) {
+		function vs(e, t) {
 			this.context = e, this.index = t, this.length = e.length, this.current = e[t], this.backtrack = e.slice(0, t), this.lookahead = e.slice(t + 1);
 		}
-		function bs(e) {
+		function ys(e) {
 			this.eventId = e, this.subscribers = [];
 		}
-		function xs(e) {
+		function bs(e) {
 			let t = [
 				"start",
 				"end",
@@ -15187,7 +15187,7 @@ var Hd = {
 			];
 			for (let e = 0; e < t.length; e++) {
 				let n = t[e];
-				Object.defineProperty(this.events, n, { value: new bs(n) });
+				Object.defineProperty(this.events, n, { value: new ys(n) });
 			}
 			if (e) for (let n = 0; n < t.length; n++) {
 				let r = t[n], i = e[r];
@@ -15206,28 +15206,28 @@ var Hd = {
 				this.events[t].subscribe(this.updateContextsRanges);
 			}
 		}
-		function Y(e) {
-			this.tokens = [], this.registeredContexts = {}, this.contextCheckers = [], this.events = {}, this.registeredModifiers = [], xs.call(this, e);
+		function xs(e) {
+			this.tokens = [], this.registeredContexts = {}, this.contextCheckers = [], this.events = {}, this.registeredModifiers = [], bs.call(this, e);
 		}
-		gs.prototype.setState = function(e, t) {
+		hs.prototype.setState = function(e, t) {
 			return this.state[e] = t, this.activeState = {
 				key: e,
 				value: this.state[e]
 			}, this.activeState;
-		}, gs.prototype.getState = function(e) {
+		}, hs.prototype.getState = function(e) {
 			return this.state[e] || null;
-		}, Y.prototype.inboundIndex = function(e) {
+		}, xs.prototype.inboundIndex = function(e) {
 			return e >= 0 && e < this.tokens.length;
-		}, Y.prototype.composeRUD = function(e) {
+		}, xs.prototype.composeRUD = function(e) {
 			let t = e.map((e) => this[e[0]].apply(this, e.slice(1).concat(!0))), n = (e) => typeof e == "object" && Object.prototype.hasOwnProperty.call(e, "FAIL");
 			if (t.every(n)) return {
 				FAIL: "composeRUD: one or more operations hasn't completed successfully",
 				report: t.filter(n)
 			};
 			this.dispatch("composeRUD", [t.filter((e) => !n(e))]);
-		}, Y.prototype.replaceRange = function(e, t, n, r) {
+		}, xs.prototype.replaceRange = function(e, t, n, r) {
 			t = t === null ? this.tokens.length : t;
-			let i = n.every((e) => e instanceof gs);
+			let i = n.every((e) => e instanceof hs);
 			if (!isNaN(e) && this.inboundIndex(e) && i) {
 				let i = this.tokens.splice.apply(this.tokens, [e, t].concat(n));
 				return r || this.dispatch("replaceToken", [
@@ -15236,12 +15236,12 @@ var Hd = {
 					n
 				]), [i, n];
 			} else return { FAIL: "replaceRange: invalid tokens or startIndex." };
-		}, Y.prototype.replaceToken = function(e, t, n) {
-			if (!isNaN(e) && this.inboundIndex(e) && t instanceof gs) {
+		}, xs.prototype.replaceToken = function(e, t, n) {
+			if (!isNaN(e) && this.inboundIndex(e) && t instanceof hs) {
 				let r = this.tokens.splice(e, 1, t);
 				return n || this.dispatch("replaceToken", [e, t]), [r[0], t];
 			} else return { FAIL: "replaceToken: invalid token or index." };
-		}, Y.prototype.removeRange = function(e, t, n) {
+		}, xs.prototype.removeRange = function(e, t, n) {
 			t = isNaN(t) ? this.tokens.length : t;
 			let r = this.tokens.splice(e, t);
 			return n || this.dispatch("removeRange", [
@@ -15249,14 +15249,14 @@ var Hd = {
 				e,
 				t
 			]), r;
-		}, Y.prototype.removeToken = function(e, t) {
+		}, xs.prototype.removeToken = function(e, t) {
 			if (!isNaN(e) && this.inboundIndex(e)) {
 				let n = this.tokens.splice(e, 1);
 				return t || this.dispatch("removeToken", [n, e]), n;
 			} else return { FAIL: "removeToken: invalid token index." };
-		}, Y.prototype.insertToken = function(e, t, n) {
-			return e.every((e) => e instanceof gs) ? (this.tokens.splice.apply(this.tokens, [t, 0].concat(e)), n || this.dispatch("insertToken", [e, t]), e) : { FAIL: "insertToken: invalid token(s)." };
-		}, Y.prototype.registerModifier = function(e, t, n) {
+		}, xs.prototype.insertToken = function(e, t, n) {
+			return e.every((e) => e instanceof hs) ? (this.tokens.splice.apply(this.tokens, [t, 0].concat(e)), n || this.dispatch("insertToken", [e, t]), e) : { FAIL: "insertToken: invalid token(s)." };
+		}, xs.prototype.registerModifier = function(e, t, n) {
 			this.events.newToken.subscribe(function(r, i) {
 				let a = [r, i], o = t === null || t.apply(this, a) === !0, s = [r, i];
 				if (o) {
@@ -15264,82 +15264,82 @@ var Hd = {
 					r.setState(e, t);
 				}
 			}), this.registeredModifiers.push(e);
-		}, bs.prototype.subscribe = function(e) {
+		}, ys.prototype.subscribe = function(e) {
 			return typeof e == "function" ? this.subscribers.push(e) - 1 : { FAIL: `invalid '${this.eventId}' event handler` };
-		}, bs.prototype.unsubscribe = function(e) {
+		}, ys.prototype.unsubscribe = function(e) {
 			this.subscribers.splice(e, 1);
-		}, ys.prototype.setCurrentIndex = function(e) {
+		}, vs.prototype.setCurrentIndex = function(e) {
 			this.index = e, this.current = this.context[e], this.backtrack = this.context.slice(0, e), this.lookahead = this.context.slice(e + 1);
-		}, ys.prototype.get = function(e) {
+		}, vs.prototype.get = function(e) {
 			switch (!0) {
 				case e === 0: return this.current;
 				case e < 0 && Math.abs(e) <= this.backtrack.length: return this.backtrack.slice(e)[0];
 				case e > 0 && e <= this.lookahead.length: return this.lookahead[e - 1];
 				default: return null;
 			}
-		}, Y.prototype.rangeToText = function(e) {
-			if (e instanceof _s) return this.getRangeTokens(e).map((e) => e.char).join("");
-		}, Y.prototype.getText = function() {
+		}, xs.prototype.rangeToText = function(e) {
+			if (e instanceof gs) return this.getRangeTokens(e).map((e) => e.char).join("");
+		}, xs.prototype.getText = function() {
 			return this.tokens.map((e) => e.char).join("");
-		}, Y.prototype.getContext = function(e) {
+		}, xs.prototype.getContext = function(e) {
 			return this.registeredContexts[e] || null;
-		}, Y.prototype.on = function(e, t) {
+		}, xs.prototype.on = function(e, t) {
 			let n = this.events[e];
 			return n ? n.subscribe(t) : null;
-		}, Y.prototype.dispatch = function(e, t) {
+		}, xs.prototype.dispatch = function(e, t) {
 			let n = this.events[e];
-			if (n instanceof bs) for (let e = 0; e < n.subscribers.length; e++) n.subscribers[e].apply(this, t || []);
-		}, Y.prototype.registerContextChecker = function(e, t, n) {
+			if (n instanceof ys) for (let e = 0; e < n.subscribers.length; e++) n.subscribers[e].apply(this, t || []);
+		}, xs.prototype.registerContextChecker = function(e, t, n) {
 			if (this.getContext(e)) return { FAIL: `context name '${e}' is already registered.` };
 			if (typeof t != "function") return { FAIL: "missing context start check." };
 			if (typeof n != "function") return { FAIL: "missing context end check." };
-			let r = new vs(e, t, n);
+			let r = new _s(e, t, n);
 			return this.registeredContexts[e] = r, this.contextCheckers.push(r), r;
-		}, Y.prototype.getRangeTokens = function(e) {
+		}, xs.prototype.getRangeTokens = function(e) {
 			let t = e.startIndex + e.endOffset;
 			return [].concat(this.tokens.slice(e.startIndex, t));
-		}, Y.prototype.getContextRanges = function(e) {
+		}, xs.prototype.getContextRanges = function(e) {
 			let t = this.getContext(e);
 			return t ? t.ranges : { FAIL: `context checker '${e}' is not registered.` };
-		}, Y.prototype.resetContextsRanges = function() {
+		}, xs.prototype.resetContextsRanges = function() {
 			let e = this.registeredContexts;
 			for (let t in e) if (Object.prototype.hasOwnProperty.call(e, t)) {
 				let n = e[t];
 				n.ranges = [];
 			}
-		}, Y.prototype.updateContextsRanges = function() {
+		}, xs.prototype.updateContextsRanges = function() {
 			this.resetContextsRanges();
 			let e = this.tokens.map((e) => e.char);
 			for (let t = 0; t < e.length; t++) {
-				let n = new ys(e, t);
+				let n = new vs(e, t);
 				this.runContextCheck(n);
 			}
 			this.dispatch("updateContextsRanges", [this.registeredContexts]);
-		}, Y.prototype.setEndOffset = function(e, t) {
-			let n = this.getContext(t).openRange.startIndex, r = new _s(n, e, t), i = this.getContext(t).ranges;
+		}, xs.prototype.setEndOffset = function(e, t) {
+			let n = this.getContext(t).openRange.startIndex, r = new gs(n, e, t), i = this.getContext(t).ranges;
 			return r.rangeId = `${t}.${i.length}`, i.push(r), this.getContext(t).openRange = null, r;
-		}, Y.prototype.runContextCheck = function(e) {
+		}, xs.prototype.runContextCheck = function(e) {
 			let t = e.index;
 			for (let n = 0; n < this.contextCheckers.length; n++) {
 				let r = this.contextCheckers[n], i = r.contextName, a = this.getContext(i).openRange;
-				if (!a && r.checkStart(e) && (a = new _s(t, null, i), this.getContext(i).openRange = a, this.dispatch("contextStart", [i, t])), a && r.checkEnd(e)) {
+				if (!a && r.checkStart(e) && (a = new gs(t, null, i), this.getContext(i).openRange = a, this.dispatch("contextStart", [i, t])), a && r.checkEnd(e)) {
 					let e = t - a.startIndex + 1, n = this.setEndOffset(e, i);
 					this.dispatch("contextEnd", [i, n]);
 				}
 			}
-		}, Y.prototype.tokenize = function(e) {
+		}, xs.prototype.tokenize = function(e) {
 			this.tokens = [], this.resetContextsRanges();
 			let t = Array.from(e);
 			this.dispatch("start");
 			for (let e = 0; e < t.length; e++) {
-				let n = t[e], r = new ys(t, e);
+				let n = t[e], r = new vs(t, e);
 				this.dispatch("next", [r]), this.runContextCheck(r);
-				let i = new gs(n);
+				let i = new hs(n);
 				this.tokens.push(i), this.dispatch("newToken", [i, r]);
 			}
 			return this.dispatch("end", [this.tokens]), this.tokens;
 		};
-		var Ss = Y;
+		var Ss = xs;
 		function Cs(e) {
 			return /[\u0600-\u065F\u066A-\u06D2\u06FA-\u06FF]/.test(e);
 		}
@@ -15409,10 +15409,10 @@ var Hd = {
 			if (e.lookahead.length < t.lookaheadCoverage.length) return [];
 			let a = e.lookahead.slice(i);
 			for (; a.length && X(a[0].char);) a.shift();
-			let o = new ys(a, 0), s = Ns(t.lookaheadCoverage, o), c = [].concat(e.backtrack);
+			let o = new vs(a, 0), s = Ns(t.lookaheadCoverage, o), c = [].concat(e.backtrack);
 			for (c.reverse(); c.length && X(c[0].char);) c.shift();
 			if (c.length < t.backtrackCoverage.length) return [];
-			let l = new ys(c, 0), u = Ns(t.backtrackCoverage, l), d = r.length === t.inputCoverage.length && s.length === t.lookaheadCoverage.length && u.length === t.backtrackCoverage.length, f = [];
+			let l = new vs(c, 0), u = Ns(t.backtrackCoverage, l), d = r.length === t.inputCoverage.length && s.length === t.lookaheadCoverage.length && u.length === t.backtrackCoverage.length, f = [];
 			if (d) for (let n = 0; n < t.lookupRecords.length; n++) {
 				let r = t.lookupRecords[n], i = r.lookupListIndex, a = this.getLookupByIndex(i);
 				for (let t = 0; t < a.subtables.length; t++) {
@@ -15599,7 +15599,7 @@ var Hd = {
 							}));
 							break;
 					}
-					t = new ys(a, n), !(Array.isArray(u) && !u.length) && (u = null);
+					t = new vs(a, n), !(Array.isArray(u) && !u.length) && (u = null);
 				}
 			}
 			return a.length ? a : null;
@@ -15713,7 +15713,7 @@ var Hd = {
 		function tc(e) {
 			let t = "arab", n = this.featuresTags[t], r = this.tokenizer.getRangeTokens(e);
 			if (r.length === 1) return;
-			let i = new ys(r.map((e) => e.getState("glyphIndex")), 0), a = new ys(r.map((e) => e.char), 0);
+			let i = new vs(r.map((e) => e.getState("glyphIndex")), 0), a = new vs(r.map((e) => e.char), 0);
 			for (let e = 0; e < r.length; e++) {
 				let o = r[e];
 				if (X(o.char)) continue;
@@ -15750,7 +15750,7 @@ var Hd = {
 		}
 		var nc = tc;
 		function rc(e, t) {
-			return new ys(e.map((e) => e.activeState.value), t || 0);
+			return new vs(e.map((e) => e.activeState.value), t || 0);
 		}
 		function ic(e) {
 			let t = this.tokenizer.getRangeTokens(e), n = rc(t);
@@ -15782,7 +15782,7 @@ var Hd = {
 			endCheck: sc
 		};
 		function lc(e, t) {
-			return new ys(e.map((e) => e.activeState.value), t || 0);
+			return new vs(e.map((e) => e.activeState.value), t || 0);
 		}
 		function uc(e) {
 			let t = "delf", n = "ccmp", r = this.tokenizer.getRangeTokens(e), i = lc(r);
@@ -15821,7 +15821,7 @@ var Hd = {
 			endCheck: pc
 		};
 		function hc(e, t) {
-			return new ys(e.map((e) => e.activeState.value), t || 0);
+			return new vs(e.map((e) => e.activeState.value), t || 0);
 		}
 		function gc(e) {
 			let t = this.tokenizer.getRangeTokens(e), n = hc(t);
@@ -15855,7 +15855,7 @@ var Hd = {
 			endCheck: yc
 		};
 		function xc(e, t) {
-			return new ys(e.map((e) => e.activeState.value), t || 0);
+			return new vs(e.map((e) => e.activeState.value), t || 0);
 		}
 		function Sc(e) {
 			let t = this.tokenizer.getRangeTokens(e), n = xc(t, 0);
@@ -15877,7 +15877,7 @@ var Hd = {
 		}
 		var Cc = Sc;
 		function wc(e, t) {
-			return new ys(e.map((e) => e.activeState.value), t || 0);
+			return new vs(e.map((e) => e.activeState.value), t || 0);
 		}
 		function Tc(e) {
 			let t = this.tokenizer.getRangeTokens(e), n = wc(t, 0);
@@ -15899,7 +15899,7 @@ var Hd = {
 		}
 		var Ec = Tc;
 		function Dc(e, t) {
-			return new ys(e.map((e) => e.activeState.value), t || 0);
+			return new vs(e.map((e) => e.activeState.value), t || 0);
 		}
 		function Oc(e) {
 			let t = this.tokenizer.getRangeTokens(e), n = Dc(t, 0);
@@ -16122,8 +16122,8 @@ var Hd = {
 					fsSelection: t
 				}, e.tables.os2) });
 			}
-			this.supported = !0, this.glyphs = new an.GlyphSet(this, e.glyphs || []), this.encoding = new jt(this), this.position = new Ti(this), this.substitution = new Fi(this), this.tables = this.tables || {}, this.tables = new Proxy(this.tables, { set: (e, t, n) => (e[t] = n, e.fvar && (e.gvar || e.cff2) && !this.variation && (this.variation = new ia(this)), !0) }), this.palettes = new Ii(this), this.layers = new Li(this), this.svgImages = new Ri(this), this._push = null, this._hmtxTableData = {}, Object.defineProperty(this, "hinting", { get: function() {
-				return this._hinting ? this._hinting : this.outlinesFormat === "truetype" ? this._hinting = new hs(this) : null;
+			this.supported = !0, this.glyphs = new rn.GlyphSet(this, e.glyphs || []), this.encoding = new At(this), this.position = new wi(this), this.substitution = new Pi(this), this.tables = this.tables || {}, this.tables = new Proxy(this.tables, { set: (e, t, n) => (e[t] = n, e.fvar && (e.gvar || e.cff2) && !this.variation && (this.variation = new ra(this)), !0) }), this.palettes = new Fi(this), this.layers = new Ii(this), this.svgImages = new Li(this), this._push = null, this._hmtxTableData = {}, Object.defineProperty(this, "hinting", { get: function() {
+				return this._hinting ? this._hinting : this.outlinesFormat === "truetype" ? this._hinting = new ms(this) : null;
 			} });
 		}
 		Z.prototype.hasChar = function(e) {
@@ -16205,8 +16205,8 @@ var Hd = {
 			return t;
 		}, Z.prototype.getPath = function(e, t, n, r, i) {
 			i = Object.assign({}, this.defaultRenderOptions, i);
-			let a = new ue();
-			if (a._layers = [], jn(this, a, r), a.stroke) {
+			let a = new le();
+			if (a._layers = [], An(this, a, r), a.stroke) {
 				let e = 1 / (a.unitsPerEm || 1e3) * r;
 				a.strokeWidth *= e;
 			}
@@ -16265,7 +16265,7 @@ var Hd = {
 			}
 			return e;
 		}, Z.prototype.toTables = function() {
-			return vi.fontToTable(this);
+			return _i.fontToTable(this);
 		}, Z.prototype.toBuffer = function() {
 			return console.warn("Font.toBuffer is deprecated. Use Font.toArrayBuffer instead."), this.toArrayBuffer();
 		}, Z.prototype.toArrayBuffer = function() {
@@ -16316,7 +16316,7 @@ var Hd = {
 		};
 		var Yc = Z;
 		function Xc(e, t) {
-			let n = new R.Parser(e, t), r = n.parseUShort(), i = n.parseUShort();
+			let n = new z.Parser(e, t), r = n.parseUShort(), i = n.parseUShort();
 			return r !== 1 && console.warn(`Unsupported hvar table version ${r}.${i}`), {
 				version: [r, i],
 				itemVariationStore: n.parsePointer32(function() {
@@ -16341,34 +16341,34 @@ var Hd = {
 			parse: Xc
 		}, $c = function() {
 			return {
-				coverage: this.parsePointer(L.coverage),
-				attachPoints: this.parseList(L.pointer(L.uShortList))
+				coverage: this.parsePointer(R.coverage),
+				attachPoints: this.parseList(R.pointer(R.uShortList))
 			};
 		}, el = function() {
 			var e = this.parseUShort();
-			if (j.argument(e === 1 || e === 2 || e === 3, "Unsupported CaretValue table version."), e === 1) return { coordinate: this.parseShort() };
+			if (M.argument(e === 1 || e === 2 || e === 3, "Unsupported CaretValue table version."), e === 1) return { coordinate: this.parseShort() };
 			if (e === 2) return { pointindex: this.parseShort() };
 			if (e === 3) return { coordinate: this.parseShort() };
 		}, tl = function() {
-			return this.parseList(L.pointer(el));
+			return this.parseList(R.pointer(el));
 		}, nl = function() {
 			return {
-				coverage: this.parsePointer(L.coverage),
-				ligGlyphs: this.parseList(L.pointer(tl))
+				coverage: this.parsePointer(R.coverage),
+				ligGlyphs: this.parseList(R.pointer(tl))
 			};
 		}, rl = function() {
-			return this.parseUShort(), this.parseList(L.pointer(L.coverage));
+			return this.parseUShort(), this.parseList(R.pointer(R.coverage));
 		};
 		function il(e, t) {
 			t ||= 0;
-			let n = new L(e, t), r = n.parseVersion(1);
-			j.argument(r === 1 || r === 1.2 || r === 1.3, "Unsupported GDEF table version.");
+			let n = new R(e, t), r = n.parseVersion(1);
+			M.argument(r === 1 || r === 1.2 || r === 1.3, "Unsupported GDEF table version.");
 			var i = {
 				version: r,
-				classDef: n.parsePointer(L.classDef),
+				classDef: n.parsePointer(R.classDef),
 				attachList: n.parsePointer($c),
 				ligCaretList: n.parsePointer(nl),
-				markAttachClassDef: n.parsePointer(L.classDef)
+				markAttachClassDef: n.parsePointer(R.classDef)
 			};
 			return r >= 1.2 && (i.markGlyphSets = n.parsePointer(rl)), i;
 		}
@@ -16377,25 +16377,25 @@ var Hd = {
 			let e = this.offset + this.relativeOffset, t = this.parseUShort();
 			if (t === 1) return {
 				posFormat: 1,
-				coverage: this.parsePointer(L.coverage),
+				coverage: this.parsePointer(R.coverage),
 				value: this.parseValueRecord()
 			};
 			if (t === 2) return {
 				posFormat: 2,
-				coverage: this.parsePointer(L.coverage),
+				coverage: this.parsePointer(R.coverage),
 				values: this.parseValueRecordList()
 			};
-			j.assert(!1, "0x" + e.toString(16) + ": GPOS lookup type 1 format must be 1 or 2.");
+			M.assert(!1, "0x" + e.toString(16) + ": GPOS lookup type 1 format must be 1 or 2.");
 		}, ol[2] = function() {
 			let e = this.offset + this.relativeOffset, t = this.parseUShort();
-			j.assert(t === 1 || t === 2, "0x" + e.toString(16) + ": GPOS lookup type 2 format must be 1 or 2.");
-			let n = this.parsePointer(L.coverage), r = this.parseUShort(), i = this.parseUShort();
+			M.assert(t === 1 || t === 2, "0x" + e.toString(16) + ": GPOS lookup type 2 format must be 1 or 2.");
+			let n = this.parsePointer(R.coverage), r = this.parseUShort(), i = this.parseUShort();
 			if (t === 1) return {
 				posFormat: t,
 				coverage: n,
 				valueFormat1: r,
 				valueFormat2: i,
-				pairSets: this.parseList(L.pointer(L.list(function() {
+				pairSets: this.parseList(R.pointer(R.list(function() {
 					return {
 						secondGlyph: this.parseUShort(),
 						value1: this.parseValueRecord(r),
@@ -16404,7 +16404,7 @@ var Hd = {
 				})))
 			};
 			if (t === 2) {
-				let e = this.parsePointer(L.classDef), a = this.parsePointer(L.classDef), o = this.parseUShort(), s = this.parseUShort();
+				let e = this.parsePointer(R.classDef), a = this.parsePointer(R.classDef), o = this.parseUShort(), s = this.parseUShort();
 				return {
 					posFormat: t,
 					coverage: n,
@@ -16414,7 +16414,7 @@ var Hd = {
 					classDef2: a,
 					class1Count: o,
 					class2Count: s,
-					classRecords: this.parseList(o, L.list(s, function() {
+					classRecords: this.parseList(o, R.list(s, function() {
 						return {
 							value1: this.parseValueRecord(r),
 							value2: this.parseValueRecord(i)
@@ -16439,8 +16439,8 @@ var Hd = {
 		};
 		function sl(e, t) {
 			t ||= 0;
-			let n = new L(e, t), r = n.parseVersion(1);
-			return j.argument(r === 1 || r === 1.1, "Unsupported GPOS table version " + r), r === 1 ? {
+			let n = new R(e, t), r = n.parseVersion(1);
+			return M.argument(r === 1 || r === 1.1, "Unsupported GPOS table version " + r), r === 1 ? {
 				version: r,
 				scripts: n.parseScriptList(),
 				features: n.parseFeatureList(),
@@ -16455,7 +16455,7 @@ var Hd = {
 		}
 		var cl = Array(10);
 		function ll(e) {
-			return new I.Table("GPOS", [
+			return new L.Table("GPOS", [
 				{
 					name: "version",
 					type: "ULONG",
@@ -16464,17 +16464,17 @@ var Hd = {
 				{
 					name: "scripts",
 					type: "TABLE",
-					value: new I.ScriptList(e.scripts)
+					value: new L.ScriptList(e.scripts)
 				},
 				{
 					name: "features",
 					type: "TABLE",
-					value: new I.FeatureList(e.features)
+					value: new L.FeatureList(e.features)
 				},
 				{
 					name: "lookups",
 					type: "TABLE",
-					value: new I.LookupList(e.lookups, cl)
+					value: new L.LookupList(e.lookups, cl)
 				}
 			]);
 		}
@@ -16486,7 +16486,7 @@ var Hd = {
 			let t = {};
 			e.skip("uShort");
 			let n = e.parseUShort();
-			j.argument(n === 0, "Unsupported kern sub-table version."), e.skip("uShort", 2);
+			M.argument(n === 0, "Unsupported kern sub-table version."), e.skip("uShort", 2);
 			let r = e.parseUShort();
 			e.skip("uShort", 3);
 			for (let n = 0; n < r; n += 1) {
@@ -16510,14 +16510,14 @@ var Hd = {
 			return t;
 		}
 		function pl(e, t) {
-			let n = new R.Parser(e, t), r = n.parseUShort();
+			let n = new z.Parser(e, t), r = n.parseUShort();
 			if (r === 0) return dl(n);
 			if (r === 1) return fl(n);
 			throw Error("Unsupported kern table version (" + r + ").");
 		}
 		var ml = { parse: pl };
 		function hl(e, t, n, r) {
-			let i = new R.Parser(e, t), a = r ? i.parseUShort : i.parseULong, o = [];
+			let i = new z.Parser(e, t), a = r ? i.parseUShort : i.parseULong, o = [];
 			for (let e = 0; e < n + 1; e += 1) {
 				let e = a.call(i);
 				r && (e *= 2), o.push(e);
@@ -16528,7 +16528,7 @@ var Hd = {
 		function _l(e, t) {
 			let n = [], r = 12;
 			for (let i = 0; i < t; i += 1) {
-				let t = R.getTag(e, r), i = R.getULong(e, r + 4), a = R.getULong(e, r + 8), o = R.getULong(e, r + 12);
+				let t = z.getTag(e, r), i = z.getULong(e, r + 4), a = z.getULong(e, r + 8), o = z.getULong(e, r + 12);
 				n.push({
 					tag: t,
 					checksum: i,
@@ -16542,7 +16542,7 @@ var Hd = {
 		function vl(e, t) {
 			let n = [], r = 44;
 			for (let i = 0; i < t; i += 1) {
-				let t = R.getTag(e, r), i = R.getULong(e, r + 4), a = R.getULong(e, r + 8), o = R.getULong(e, r + 12), s;
+				let t = z.getTag(e, r), i = z.getULong(e, r + 4), a = z.getULong(e, r + 8), o = z.getULong(e, r + 12), s;
 				s = a < o && "WOFF", n.push({
 					tag: t,
 					offset: i,
@@ -16569,15 +16569,15 @@ var Hd = {
 		function yl(e, t = {}) {
 			let n, r, i = new Yc({ empty: !0 });
 			e.constructor !== ArrayBuffer && (e = new Uint8Array(e).buffer);
-			let a = new DataView(e, 0), o, s = [], c = R.getTag(a, 0);
-			if (c === "\0\0\0" || c === "true" || c === "typ1") i.outlinesFormat = "truetype", o = R.getUShort(a, 4), s = _l(a, o);
-			else if (c === "OTTO") i.outlinesFormat = "cff", o = R.getUShort(a, 4), s = _l(a, o);
+			let a = new DataView(e, 0), o, s = [], c = z.getTag(a, 0);
+			if (c === "\0\0\0" || c === "true" || c === "typ1") i.outlinesFormat = "truetype", o = z.getUShort(a, 4), s = _l(a, o);
+			else if (c === "OTTO") i.outlinesFormat = "cff", o = z.getUShort(a, 4), s = _l(a, o);
 			else if (c === "wOFF") {
-				let e = R.getTag(a, 4);
+				let e = z.getTag(a, 4);
 				if (e === "\0\0\0") i.outlinesFormat = "truetype";
 				else if (e === "OTTO") i.outlinesFormat = "cff";
 				else throw Error("Unsupported OpenType flavor " + c);
-				o = R.getUShort(a, 12), s = vl(a, o);
+				o = z.getUShort(a, 12), s = vl(a, o);
 			} else if (c === "wOF2") throw Error("WOFF2 require an external decompressor library, see examples at: https://github.com/opentypejs/opentype.js/issues/183#issuecomment-1147228025");
 			else throw Error("Unsupported OpenType signature " + c);
 			let l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, ee, T;
@@ -16588,10 +16588,10 @@ var Hd = {
 						h = t;
 						break;
 					case "cmap":
-						o = Q(a, t), i.tables.cmap = Ct.parse(o.data, o.offset), i.encoding = new Mt(i.tables.cmap);
+						o = Q(a, t), i.tables.cmap = St.parse(o.data, o.offset), i.encoding = new jt(i.tables.cmap);
 						break;
 					case "cvt ":
-						o = Q(a, t), T = new R.Parser(o.data, o.offset), i.tables.cvt = T.parseShortList(t.length / 2);
+						o = Q(a, t), T = new z.Parser(o.data, o.offset), i.tables.cvt = T.parseShortList(t.length / 2);
 						break;
 					case "fvar":
 						d = t;
@@ -16606,13 +16606,13 @@ var Hd = {
 						m = t;
 						break;
 					case "fpgm":
-						o = Q(a, t), T = new R.Parser(o.data, o.offset), i.tables.fpgm = T.parseByteList(t.length);
+						o = Q(a, t), T = new z.Parser(o.data, o.offset), i.tables.fpgm = T.parseByteList(t.length);
 						break;
 					case "head":
-						o = Q(a, t), i.tables.head = Zn.parse(o.data, o.offset), i.unitsPerEm = i.tables.head.unitsPerEm, n = i.tables.head.indexToLocFormat;
+						o = Q(a, t), i.tables.head = Xn.parse(o.data, o.offset), i.unitsPerEm = i.tables.head.unitsPerEm, n = i.tables.head.indexToLocFormat;
 						break;
 					case "hhea":
-						o = Q(a, t), i.tables.hhea = er.parse(o.data, o.offset), i.ascender = i.tables.hhea.ascender, i.descender = i.tables.hhea.descender, i.numberOfHMetrics = i.tables.hhea.numberOfHMetrics;
+						o = Q(a, t), i.tables.hhea = $n.parse(o.data, o.offset), i.ascender = i.tables.hhea.ascender, i.descender = i.tables.hhea.descender, i.numberOfHMetrics = i.tables.hhea.numberOfHMetrics;
 						break;
 					case "HVAR":
 						x = t;
@@ -16621,28 +16621,28 @@ var Hd = {
 						b = t;
 						break;
 					case "ltag":
-						o = Q(a, t), r = cr.parse(o.data, o.offset);
+						o = Q(a, t), r = sr.parse(o.data, o.offset);
 						break;
 					case "COLR":
-						o = Q(a, t), i.tables.colr = jr.parse(o.data, o.offset);
+						o = Q(a, t), i.tables.colr = Ar.parse(o.data, o.offset);
 						break;
 					case "CPAL":
-						o = Q(a, t), i.tables.cpal = Xt.parse(o.data, o.offset);
+						o = Q(a, t), i.tables.cpal = Yt.parse(o.data, o.offset);
 						break;
 					case "maxp":
-						o = Q(a, t), i.tables.maxp = dr.parse(o.data, o.offset), i.numGlyphs = i.tables.maxp.numGlyphs;
+						o = Q(a, t), i.tables.maxp = ur.parse(o.data, o.offset), i.numGlyphs = i.tables.maxp.numGlyphs;
 						break;
 					case "name":
 						w = t;
 						break;
 					case "OS/2":
-						o = Q(a, t), i.tables.os2 = gr.parse(o.data, o.offset);
+						o = Q(a, t), i.tables.os2 = hr.parse(o.data, o.offset);
 						break;
 					case "post":
-						o = Q(a, t), i.tables.post = yr.parse(o.data, o.offset), i.glyphNames = new Pt(i.tables.post);
+						o = Q(a, t), i.tables.post = vr.parse(o.data, o.offset), i.glyphNames = new Nt(i.tables.post);
 						break;
 					case "prep":
-						o = Q(a, t), T = new R.Parser(o.data, o.offset), i.tables.prep = T.parseByteList(t.length);
+						o = Q(a, t), T = new z.Parser(o.data, o.offset), i.tables.prep = T.parseByteList(t.length);
 						break;
 					case "glyf":
 						g = t;
@@ -16673,30 +16673,30 @@ var Hd = {
 						break;
 					case "gasp":
 						try {
-							o = Q(a, t), i.tables.gasp = si.parse(o.data, o.offset);
+							o = Q(a, t), i.tables.gasp = oi.parse(o.data, o.offset);
 						} catch (e) {
 							console.warn("Failed to parse gasp table, skipping."), console.warn(e);
 						}
 						break;
 					case "SVG ":
-						o = Q(a, t), i.tables.svg = ui.parse(o.data, o.offset);
+						o = Q(a, t), i.tables.svg = li.parse(o.data, o.offset);
 						break;
 					default: break;
 				}
 			}
 			let E = Q(a, w);
-			if (i.tables.name = pt.parse(E.data, E.offset, r), i.names = i.tables.name, g && C) {
+			if (i.tables.name = ft.parse(E.data, E.offset, r), i.names = i.tables.name, g && C) {
 				let e = n === 0, r = Q(a, C), o = gl.parse(r.data, r.offset, i.numGlyphs, e), s = Q(a, g);
-				i.glyphs = na.parse(s.data, s.offset, o, i, t);
+				i.glyphs = ta.parse(s.data, s.offset, o, i, t);
 			} else if (l) {
 				let e = Q(a, l);
-				Jn.parse(e.data, e.offset, i, t);
+				qn.parse(e.data, e.offset, i, t);
 			} else if (u) {
 				let e = Q(a, u);
-				Jn.parse(e.data, e.offset, i, t);
+				qn.parse(e.data, e.offset, i, t);
 			} else throw Error("Font doesn't contain TrueType, CFF or CFF2 outlines.");
 			let D = Q(a, b);
-			if (ar.parse(i, D.data, D.offset, i.numberOfHMetrics, i.numGlyphs, i.glyphs, t), Lt(i, t), S) {
+			if (ir.parse(i, D.data, D.offset, i.numberOfHMetrics, i.numGlyphs, i.glyphs, t), It(i, t), S) {
 				let e = Q(a, S);
 				i.kerningPairs = ml.parse(e.data, e.offset);
 			} else i.kerningPairs = {};
@@ -16710,30 +16710,30 @@ var Hd = {
 			}
 			if (y) {
 				let e = Q(a, y);
-				i.tables.gsub = Tr.parse(e.data, e.offset);
+				i.tables.gsub = wr.parse(e.data, e.offset);
 			}
 			if (d) {
 				let e = Q(a, d);
-				i.tables.fvar = Rr.parse(e.data, e.offset, i.names);
+				i.tables.fvar = Lr.parse(e.data, e.offset, i.names);
 			}
 			if (f) {
 				let e = Q(a, f);
-				i.tables.stat = qr.parse(e.data, e.offset, i.tables.fvar);
+				i.tables.stat = Kr.parse(e.data, e.offset, i.tables.fvar);
 			}
 			if (p) {
 				d || console.warn("This font provides a gvar table, but no fvar table, which is required for variable fonts."), g || console.warn("This font provides a gvar table, but no glyf table. Glyph variation only works with TrueType outlines.");
 				let e = Q(a, p);
-				i.tables.gvar = ii.parse(e.data, e.offset, i.tables.fvar, i.glyphs);
+				i.tables.gvar = ri.parse(e.data, e.offset, i.tables.fvar, i.glyphs);
 			}
 			if (m) {
 				d || console.warn("This font provides a cvar table, but no fvar table, which is required for variable fonts."), i.tables.cvt || console.warn("This font provides a cvar table, but no cvt table which could be made variable."), g || console.warn("This font provides a gvar table, but no glyf table. Glyph variation only works with TrueType outlines.");
 				let e = Q(a, m);
-				i.tables.cvar = ti.parse(e.data, e.offset, i.tables.fvar, i.tables.cvt || []);
+				i.tables.cvar = ei.parse(e.data, e.offset, i.tables.fvar, i.tables.cvt || []);
 			}
 			if (h) {
 				d || console.warn("This font provides an avar table, but no fvar table, which is required for variable fonts.");
 				let e = Q(a, h);
-				i.tables.avar = Qr.parse(e.data, e.offset, i.tables.fvar);
+				i.tables.avar = Zr.parse(e.data, e.offset, i.tables.fvar);
 			}
 			if (x) {
 				d || console.warn("This font provides an HVAR table, but no fvar table, which is required for variable fonts."), b || console.warn("This font provides an HVAR table, but no hmtx table to vary.");
@@ -16742,9 +16742,9 @@ var Hd = {
 			}
 			if (ee) {
 				let e = Q(a, ee);
-				i.tables.meta = Or.parse(e.data, e.offset), i.metas = i.tables.meta;
+				i.tables.meta = Dr.parse(e.data, e.offset), i.metas = i.tables.meta;
 			}
-			return i.palettes = new Ii(i), i;
+			return i.palettes = new Fi(i), i;
 		}
 		function bl() {
 			console.error("DEPRECATED! migrate to: opentype.parse(buffer, opt) See: https://github.com/opentypejs/opentype.js/issues/675");
@@ -18776,11 +18776,11 @@ function Km(e, t, n) {
 	}
 }
 function qm({ onReady: e, reconcilerRef: t }) {
-	let n = c(null), r = Lu(), i = $((e) => e.stage != null);
+	let n = c(null), r = Lu(), i = $((e) => e.stage != null), [a, s] = l(0);
 	return o(() => {
-		let i = !1, a = new u(), o = new p(), s = new p(), c = null, l = null, d = null, f = null, m = null, h = null, g = 0, _ = [], v = null, b = null;
+		let i = !1, a = new u(), o = new p(), c = new p(), l = null, d = null, f = null, m = null, h = null, g = null, _ = 0, v = [], b = null, x = null, S = 0;
 		return (async () => {
-			let u = r.getState(), p = Nu(u) ?? u.document.pages[0], x = (e) => {
+			let u = r.getState(), p = Nu(u) ?? u.document.pages[0], C = (e) => {
 				if (r.getState().stage && n.current) return {
 					width: Math.max(1, n.current.clientWidth),
 					height: Math.max(1, n.current.clientHeight)
@@ -18790,43 +18790,47 @@ function qm({ onReady: e, reconcilerRef: t }) {
 					width: e.width * t,
 					height: e.height * t
 				};
-			}, S = x(p.size), C = Math.min(window.devicePixelRatio || 1, 2);
+			}, w = C(p.size), ee = Math.min(window.devicePixelRatio || 1, 2);
 			if (await a.init({
-				width: S.width,
-				height: S.height,
+				width: w.width,
+				height: w.height,
 				background: Um(p.background),
 				backgroundAlpha: 0,
 				antialias: !0,
-				resolution: C,
+				resolution: ee,
 				autoDensity: !0
 			}), i) {
 				a.destroy({ removeView: !0 });
 				return;
 			}
 			n.current?.appendChild(a.canvas), a.ticker.stop();
-			let w = () => {
-				g ||= requestAnimationFrame(() => {
-					g = 0, a.render();
+			let T = () => {
+				_ ||= requestAnimationFrame(() => {
+					_ = 0, a.render();
 				});
 			};
-			_ = [
-				r.subscribe(w),
-				sd(w),
-				af(w)
+			v = [
+				r.subscribe(T),
+				sd(T),
+				af(T)
 			];
-			let ee = a.canvas, T = () => {
-				document.visibilityState === "visible" && w();
+			let E = a.canvas, D = !1, O = () => s((e) => e + 1), te = (e) => {
+				e.preventDefault(), D = !0, clearTimeout(S), S = window.setTimeout(O, 1e3);
+			}, ne = () => {
+				D = !1, clearTimeout(S), T();
+			}, re = () => {
+				document.visibilityState === "visible" && (D ? O() : T());
 			};
-			ee.addEventListener("webglcontextrestored", w), document.addEventListener("visibilitychange", T), _.push(() => ee.removeEventListener("webglcontextrestored", w), () => document.removeEventListener("visibilitychange", T)), a.stage.addChild(s), a.stage.eventMode = "static", a.stage.hitArea = a.screen, b = Gm(s, o, () => {
-				O(), w();
+			E.addEventListener("webglcontextlost", te), E.addEventListener("webglcontextrestored", ne), document.addEventListener("visibilitychange", re), v.push(() => E.removeEventListener("webglcontextlost", te), () => E.removeEventListener("webglcontextrestored", ne), () => document.removeEventListener("visibilitychange", re)), a.stage.addChild(c), a.stage.eventMode = "static", a.stage.hitArea = a.screen, x = Gm(c, o, () => {
+				k(), T();
 			});
-			let E = () => {
+			let ie = () => {
 				let { camera: e } = r.getState();
-				s.scale.set(e.zoom), s.position.set(e.panX, e.panY);
-			}, D = () => {
-				let e = r.getState(), { width: t, height: n } = x((Nu(e) ?? e.document.pages[0]).size);
+				c.scale.set(e.zoom), c.position.set(e.panX, e.panY);
+			}, ae = () => {
+				let e = r.getState(), { width: t, height: n } = C((Nu(e) ?? e.document.pages[0]).size);
 				(a.renderer.width !== t || a.renderer.height !== n) && a.renderer.resize(t, n);
-			}, O = () => {
+			}, k = () => {
 				let e = r.getState();
 				if (!e.stage) return;
 				let t = Nu(e) ?? e.document.pages[0], n = {
@@ -18834,7 +18838,7 @@ function qm({ onReady: e, reconcilerRef: t }) {
 						width: a.screen.width,
 						height: a.screen.height
 					},
-					backdrop: b?.backdropRect() ?? {
+					backdrop: x?.backdropRect() ?? {
 						x: 0,
 						y: 0,
 						...t.size
@@ -18842,47 +18846,47 @@ function qm({ onReady: e, reconcilerRef: t }) {
 					inset: mu(e.stage.fitInset)
 				};
 				JSON.stringify(n) !== JSON.stringify(e.stageBounds) && e.setStageFit(_u(n.canvas, n.backdrop, n.inset), n);
-			}, te = () => {
+			}, A = () => {
 				let e = r.getState(), t = Nu(e) ?? e.document.pages[0];
-				a.renderer.background.alpha = e.stage ? 0 : Wm(t.background), a.canvas.style.display = e.stage ? "block" : "", b?.sync(e.stage, t), D(), O();
+				a.renderer.background.alpha = e.stage ? 0 : Wm(t.background), a.canvas.style.display = e.stage ? "block" : "", x?.sync(e.stage, t), ae(), k();
 			};
-			E(), d = r.subscribe((e, t) => {
-				e.camera !== t.camera && E(), e.viewScale !== t.viewScale && D(), e.stage !== t.stage && te();
-			}), n.current && (v = new ResizeObserver(() => {
-				r.getState().stage && (D(), O());
-			}), v.observe(n.current)), m = dm(a.canvas, r), h = fm(a.canvas, r), gm(a.stage, o, r), Hm(a.stage, r);
-			let ne = new y();
-			ne.eventMode = "none", f = r.subscribe((e, t) => {
-				e.grid !== t.grid && Km(ne, (Nu(e) ?? e.document.pages[0]).size, e.grid);
+			ie(), f = r.subscribe((e, t) => {
+				e.camera !== t.camera && ie(), e.viewScale !== t.viewScale && ae(), e.stage !== t.stage && A();
+			}), n.current && (b = new ResizeObserver(() => {
+				r.getState().stage && (ae(), k());
+			}), b.observe(n.current)), h = dm(a.canvas, r), g = fm(a.canvas, r), gm(a.stage, o, r), Hm(a.stage, r);
+			let oe = new y();
+			oe.eventMode = "none", m = r.subscribe((e, t) => {
+				e.grid !== t.grid && Km(oe, (Nu(e) ?? e.document.pages[0]).size, e.grid);
 			});
-			let re = (e, n) => {
-				c?.destroy(), o.removeChildren(), a.renderer.background.color = Um(e.background), te(), o.addChild(ne), Km(ne, e.size, r.getState().grid), c = new em(o, (e, t) => {
+			let se = (e, n) => {
+				l?.destroy(), o.removeChildren(), a.renderer.background.color = Um(e.background), A(), o.addChild(oe), Km(oe, e.size, r.getState().grid), l = new em(o, (e, t) => {
 					lm(e, t, r, a.stage, o);
-				}), c.mount(e, n), t && (t.current = c);
-			}, ie = r.getState();
-			re(Nu(ie) ?? ie.document.pages[0], ie.document), w(), l = r.subscribe((e, t) => {
+				}), l.mount(e, n), t && (t.current = l);
+			}, ce = r.getState();
+			se(Nu(ce) ?? ce.document.pages[0], ce.document), T(), d = r.subscribe((e, t) => {
 				if (e.document !== t.document && e.lastCommand === null) {
 					let t = Nu(e) ?? e.document.pages[0];
-					re(t, e.document);
+					se(t, e.document);
 					return;
 				}
 				if (e.activePageId !== t.activePageId) {
 					let t = Nu(e) ?? e.document.pages[0];
-					re(t, e.document);
+					se(t, e.document);
 					return;
 				}
 				let n = e.lastCommand;
-				if (n && n !== t.lastCommand && (c?.apply(n, e.document), n.type === "UpdateProps" && n.patch.locked !== void 0)) {
-					let e = c?.getDisplayObject(n.nodeId);
+				if (n && n !== t.lastCommand && (l?.apply(n, e.document), n.type === "UpdateProps" && n.patch.locked !== void 0)) {
+					let e = l?.getDisplayObject(n.nodeId);
 					e && cm(e, n.patch.locked);
 				}
 			}), e?.(a, o);
 		})(), () => {
-			i = !0, l?.(), d?.(), f?.(), m?.(), h?.(), v?.disconnect(), b?.destroy(), cancelAnimationFrame(g);
-			for (let e of _) e();
-			c?.destroy(), t && (t.current = null), a.renderer && a.destroy({ removeView: !0 });
+			i = !0, d?.(), f?.(), m?.(), h?.(), g?.(), b?.disconnect(), x?.destroy(), cancelAnimationFrame(_), clearTimeout(S);
+			for (let e of v) e();
+			l?.destroy(), t && (t.current = null), a.renderer && a.destroy({ removeView: !0 });
 		};
-	}, []), /* @__PURE__ */ D("div", {
+	}, [a]), /* @__PURE__ */ D("div", {
 		ref: n,
 		className: i ? "absolute inset-0 overflow-hidden" : "relative inline-block"
 	});
@@ -22498,7 +22502,7 @@ function cv(e) {
 }
 var lv = i(function(e, t) {
 	let [n] = l(() => {
-		let t = Mu(_s.parse(e.document));
+		let t = Mu(gs.parse(e.document));
 		return e.viewScale != null && t.getState().setViewScale(e.viewScale), e.stage && t.getState().setStage(e.stage), e.initialSelectedNodeIds?.length && Dm(t, e.initialSelectedNodeIds), t;
 	}), r = c({
 		app: null,
@@ -22522,7 +22526,7 @@ var lv = i(function(e, t) {
 	}), [n]), s(t, () => ({
 		getDocument: () => n.getState().document,
 		loadDocument: (e) => {
-			let t = _s.parse(e);
+			let t = gs.parse(e);
 			n.setState({
 				document: t,
 				activePageId: t.pages[0]?.id ?? "",
@@ -22553,7 +22557,7 @@ var lv = i(function(e, t) {
 		redo: () => n.getState().redo(),
 		canUndo: () => n.getState().past.length > 0,
 		canRedo: () => n.getState().future.length > 0,
-		addAsset: (e, t) => n.getState().addAssetRef(e, hs.parse(t)),
+		addAsset: (e, t) => n.getState().addAssetRef(e, ms.parse(t)),
 		addNode: (e, t) => n.getState().dispatch({
 			type: "AddNode",
 			pageId: t?.pageId ?? n.getState().activePageId,
@@ -22673,36 +22677,51 @@ var lv = i(function(e, t) {
 			})
 		})
 	});
-});
-//#endregion
-//#region src/services/headlessRender.ts
-async function uv(e, t, n) {
-	let r = new u();
-	await r.init({
-		width: e.size.width,
-		height: e.size.height,
-		background: Um(e.background),
-		backgroundAlpha: Wm(e.background),
-		antialias: !0
-	});
-	let i = new p();
-	r.stage.addChild(i);
-	let a = new em(i);
-	a.mount(e, t);
-	try {
-		return await n(r, i, a);
-	} finally {
-		a.destroy(), dv(r), r.destroy({ removeView: !0 });
-	}
+}), uv = null, dv = Promise.resolve();
+function fv() {
+	if (uv) return uv;
+	let e = (async () => {
+		let t = new u();
+		return await t.init({
+			width: 1,
+			height: 1,
+			backgroundAlpha: 0,
+			antialias: !0,
+			autoStart: !1
+		}), t.canvas.addEventListener("webglcontextlost", () => {
+			uv === e && (uv = null, dv = dv.then(() => {
+				mv(t), t.destroy({ removeView: !0 });
+			}).catch(() => void 0));
+		}), t;
+	})();
+	return uv = e, e.catch(() => {
+		uv === e && (uv = null);
+	}), e;
 }
-function dv(e) {
+function pv(e, t, n) {
+	let r = async () => {
+		let r = await fv();
+		r.renderer.resize(e.size.width, e.size.height), r.renderer.background.color = Um(e.background), r.renderer.background.alpha = Wm(e.background);
+		let i = new p();
+		r.stage.addChild(i);
+		let a = new em(i);
+		a.mount(e, t);
+		try {
+			return await n(r, i, a);
+		} finally {
+			a.destroy(), r.stage.removeChild(i), i.destroy();
+		}
+	}, i = dv.then(r, r);
+	return dv = i.catch(() => void 0), i;
+}
+function mv(e) {
 	(e.renderer?.filter)?._globalFilterBindGroup?.destroy();
 }
-function fv(e, t, n = 1) {
-	return uv(e, t, (t, r) => Z_(t, r, e.size, n));
+function hv(e, t, n = 1) {
+	return pv(e, t, (t, r) => Z_(t, r, e.size, n));
 }
-function pv(e, t) {
-	return uv(e, t, (n, r, i) => $_(n, e, t, i));
+function gv(e, t) {
+	return pv(e, t, (n, r, i) => $_(n, e, t, i));
 }
 //#endregion
-export { hs as AssetRefSchema, Qo as BaseNodeSchema, Zo as BaseNodeShape, Jo as BlendModeSchema, os as CircleParamsSchema, gs as DocumentMetaSchema, _s as DocumentSchema, lv as Editor, qo as EffectSchema, es as FillSchema, $o as GradientStopSchema, fs as GroupNodeSchema, ls as ImageNodeSchema, ps as NodeSchema, ms as PageBackgroundSchema, J as PageSchema, cs as ShapeNodeSchema, Xo as SizeSchema, ts as StrokeSchema, us as SvgNodeSchema, ds as TextNodeSchema, Yo as TransformSchema, rs as WarpAnchorSchema, is as WarpPathSchema, ss as WarpSchema, as as WarpTypeSchema, tf as getLoadedFont, of as loadFont, Rp as measureText, af as onFontLoaded, Qd as registerFont, $d as registeredFamilies, fv as renderPageToPng, pv as renderPageToSvg, vd as setImageSrcResolver };
+export { ms as AssetRefSchema, Zo as BaseNodeSchema, Xo as BaseNodeShape, qo as BlendModeSchema, as as CircleParamsSchema, hs as DocumentMetaSchema, gs as DocumentSchema, lv as Editor, Ko as EffectSchema, $o as FillSchema, Qo as GradientStopSchema, ds as GroupNodeSchema, cs as ImageNodeSchema, fs as NodeSchema, ps as PageBackgroundSchema, Y as PageSchema, ss as ShapeNodeSchema, Yo as SizeSchema, es as StrokeSchema, ls as SvgNodeSchema, us as TextNodeSchema, Jo as TransformSchema, ns as WarpAnchorSchema, rs as WarpPathSchema, os as WarpSchema, is as WarpTypeSchema, tf as getLoadedFont, of as loadFont, Rp as measureText, af as onFontLoaded, Qd as registerFont, $d as registeredFamilies, hv as renderPageToPng, gv as renderPageToSvg, vd as setImageSrcResolver };
