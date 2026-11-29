@@ -133,9 +133,10 @@ Tất cả method add/update/remove/reorder ở trên đi qua cùng hệ thống
 
 ### Khoá node (`locked: true`)
 
-- Trên canvas node khoá **không nhận hit**: tap/kéo/hover rơi xuống node bên dưới (hoặc vùng trống → bỏ chọn/marquee). Marquee cũng bỏ qua node khoá.
+- Tap/click node khoá trên canvas **chọn nó** (thay selection hiện tại, node trên cùng thắng như node thường) — hiện khung chọn, không có handle; host tự vẽ chip khoá cạnh khung (dùng `getSelectionRect`/`onSelectionRectChange`). Kéo trên node khoá không làm gì (không di chuyển, không pan, không marquee); pinch 2 ngón vẫn zoom. Double-click/double-tap không vào sửa text/crop.
+- Node khoá không vào multi-selection từ canvas: shift-click cũng chỉ chọn riêng nó, marquee bỏ qua nó (từ 0.2.3; trước đó node khoá không nhận hit).
 - Không bị di chuyển/resize/rotate/nudge bằng phím/xoá (`deleteSelection`, Delete, cut)/align/distribute/group. Khi nằm trong multi-selection thì chỉ node khoá bị bỏ qua, các node còn lại vẫn đổi bình thường.
-- Vẫn chọn được bằng code (`selectNode`) hoặc layers panel; khi được chọn chỉ hiện khung chọn, không có handle.
+- Cũng chọn được bằng code (`selectNode`) hoặc layers panel.
 - Mở khoá: `updateNodeProps(id, { locked: false })` (có undo như mọi lệnh). `locked` được lưu trong JSON như cũ.
 - Các method `EditorHandle` theo id (`removeNode`, `updateNodeTransform`...) **không** chặn node khoá — host gọi trực tiếp thì vẫn đổi.
 

@@ -245,7 +245,7 @@ export function CanvasHost({ onReady, reconcilerRef }: CanvasHostProps) {
         const cmd = state.lastCommand;
         if (cmd && cmd !== prevState.lastCommand) {
           reconciler?.apply(cmd, state.document);
-          // attachDrag runs only on mount, so a lock toggle re-syncs hit-testing here.
+          // attachDrag runs only on mount, so a lock toggle re-syncs the cursor here.
           if (cmd.type === 'UpdateProps' && cmd.patch.locked !== undefined) {
             const obj = reconciler?.getDisplayObject(cmd.nodeId);
             if (obj) setLockedInteraction(obj, cmd.patch.locked);

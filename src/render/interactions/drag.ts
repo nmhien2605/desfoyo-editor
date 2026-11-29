@@ -8,11 +8,11 @@ import { onPointerCancel } from './pointerGesture';
 
 const SNAP_THRESHOLD_PX = 6;
 
-// A locked node takes no canvas hits at all (eventMode 'none' also covers a
-// group's children), so a tap or drag falls through to what's underneath.
+// A locked node is hit-tested like any other (a tap selects it) but can't be
+// dragged, so it only loses the move cursor.
 export function setLockedInteraction(obj: Container, locked: boolean): void {
-  obj.eventMode = locked ? 'none' : 'static';
-  obj.cursor = 'move';
+  obj.eventMode = 'static';
+  obj.cursor = locked ? 'default' : 'move';
 }
 
 // Raw Pixi v8 pointer events — no @pixi/react. pointerdown resolves
@@ -36,6 +36,16 @@ export function attachDrag(
   obj.on('pointerdown', (event: FederatedPointerEvent) => {
     event.stopPropagation();
 
+    // Read lock state live: `node` is the snapshot from mount time.
+    const live = activePage(store.getState());
+    if (live && findNodeInTree(live.children, node.id)?.node.locked) {
+      // Tap on a locked node = single-select it (shift too: locked nodes never join a
+      // multi-selection, same as marquee). No drag, and stopPropagation above keeps the
+      // stage's marquee/pan from starting; a two-finger pinch still zooms (stageGestures).
+      store.getState().select(node.id, 'replace');
+      return;
+    }
+
     const currentSelection = store.getState().selectedNodeIds;
     if (event.shiftKey) {
       store.getState().select(node.id, 'toggle');
@@ -53,7 +63,7 @@ export function attachDrag(
     const startNodes: Node[] = page
       ? selectedIds.map((id) => findNodeInTree(page.children, id)?.node).filter((n): n is Node => !!n && !n.locked)
       : [];
-    // Only unlocked objects get pointerdown (setLockedInteraction), so `node` is draggable.
+    // Locked taps returned above, so `node` itself is draggable.
     if (startNodes.length === 0) startNodes.push(node);
 
     const startWorld = event.getLocalPosition(pageContainer);
