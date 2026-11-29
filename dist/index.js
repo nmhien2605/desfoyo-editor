@@ -18218,34 +18218,36 @@ function nm(e) {
 		e.max.y
 	];
 }
-function rm(e, t, n) {
-	let r = t.flatMap(tm), i = t.flatMap(nm), a = (e, t) => {
-		let r = null;
-		for (let i of e) for (let e of t) {
-			let t = Math.abs(e - i);
-			t <= n && (!r || t < r.dist) && (r = {
-				offset: e - i,
-				guide: e,
-				dist: t
+function rm(e, t, n, r) {
+	let i = (i) => {
+		let a = i(e), o = t.flatMap((e) => a.flatMap((t) => i(e).map((e) => [t, e])));
+		r && i(r).forEach((e, t) => o.push([a[t], e]));
+		let s = null;
+		for (let [e, t] of o) {
+			let r = Math.abs(t - e);
+			r <= n && (!s || r < s.dist) && (s = {
+				offset: t - e,
+				guide: t,
+				dist: r
 			});
 		}
-		return r ? {
-			offset: r.offset,
-			guide: r.guide
+		return s ? {
+			offset: s.offset,
+			guide: s.guide
 		} : null;
-	}, o = [], s = a(tm(e), r), c = a(nm(e), i);
-	return s && o.push({
+	}, a = [], o = i(tm), s = i(nm);
+	return o && a.push({
 		axis: "x",
-		value: s.guide
-	}), c && o.push({
+		value: o.guide
+	}), s && a.push({
 		axis: "y",
-		value: c.guide
+		value: s.guide
 	}), {
 		delta: {
-			x: s?.offset ?? 0,
-			y: c?.offset ?? 0
+			x: o?.offset ?? 0,
+			y: s?.offset ?? 0
 		},
-		guides: o
+		guides: a
 	};
 }
 //#endregion
@@ -18288,8 +18290,7 @@ function lm(e, t, n, r, i) {
 		e.shiftKey ? n.getState().select(t.id, "toggle") : o.has(t.id) || n.getState().select(t.id, "replace");
 		let s = n.getState(), c = s.activePageId, l = Nu(s), u = Array.from(n.getState().selectedNodeIds), d = l ? u.map((e) => Zc(l.children, e)?.node).filter((e) => !!e && !e.locked) : [];
 		d.length === 0 && d.push(t);
-		let f = e.getLocalPosition(i), p = new Set(d.map((e) => e.id)), m = (l?.children ?? []).filter((e) => !p.has(e.id)).map((e) => uu(e));
-		l && m.push({
+		let f = e.getLocalPosition(i), p = new Set(d.map((e) => e.id)), m = (l?.children ?? []).filter((e) => !p.has(e.id)).map((e) => uu(e)), h = l && {
 			min: {
 				x: 0,
 				y: 0
@@ -18302,14 +18303,15 @@ function lm(e, t, n, r, i) {
 				x: l.size.width / 2,
 				y: l.size.height / 2
 			}
-		}), n.getState().beginGesture(`drag:${t.id}`);
-		let h = (e) => {
+		};
+		n.getState().beginGesture(`drag:${t.id}`);
+		let g = (e) => {
 			let t = e.getLocalPosition(i), r = {
 				x: t.x - f.x,
 				y: t.y - f.y
 			}, a = lu(d);
 			a.min.x += r.x, a.max.x += r.x, a.pivot.x += r.x, a.min.y += r.y, a.max.y += r.y, a.pivot.y += r.y;
-			let o = sm / n.getState().camera.zoom, { delta: s, guides: l } = rm(a, m, o), u = {
+			let o = sm / n.getState().camera.zoom, { delta: s, guides: l } = rm(a, m, o, h), u = {
 				x: r.x + s.x,
 				y: r.y + s.y
 			}, p = n.getState().grid;
@@ -18320,10 +18322,10 @@ function lm(e, t, n, r, i) {
 				nodeId: e.nodeId,
 				patch: e.transform
 			});
-		}, g = () => {
-			_(), r.off("pointermove", h), r.off("pointerup", g), r.off("pointerupoutside", g), n.getState().setActiveGuides([]), n.getState().endGesture();
-		}, _ = om(e.pointerId, g);
-		r.on("pointermove", h), r.on("pointerup", g), r.on("pointerupoutside", g);
+		}, _ = () => {
+			v(), r.off("pointermove", g), r.off("pointerup", _), r.off("pointerupoutside", _), n.getState().setActiveGuides([]), n.getState().endGesture();
+		}, v = om(e.pointerId, _);
+		r.on("pointermove", g), r.on("pointerup", _), r.on("pointerupoutside", _);
 	});
 }
 //#endregion
