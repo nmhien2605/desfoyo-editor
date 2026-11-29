@@ -22406,11 +22406,13 @@ function Y_(e, t, n, r) {
 //#endregion
 //#region src/services/exportService.ts
 async function X_(e, t, n, r = 1) {
-	return await cd(), e.renderer.extract.canvas({
+	await cd();
+	let i = e.renderer.extract.canvas({
 		target: t,
 		frame: new x(0, 0, n.width, n.height),
 		resolution: r
 	});
+	return e.render(), i;
 }
 async function Z_(e, t, n, r = 1) {
 	let i = await X_(e, t, n, r);
