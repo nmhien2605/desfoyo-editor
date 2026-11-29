@@ -18274,51 +18274,56 @@ function om(e, t) {
 //#region src/render/interactions/drag.ts
 var sm = 6;
 function cm(e, t) {
-	e.eventMode = t ? "none" : "static", e.cursor = "move";
+	e.eventMode = "static", e.cursor = t ? "default" : "move";
 }
 function lm(e, t, n, r, i) {
 	cm(e, t.locked), e.on("pointerdown", (e) => {
 		e.stopPropagation();
-		let a = n.getState().selectedNodeIds;
-		e.shiftKey ? n.getState().select(t.id, "toggle") : a.has(t.id) || n.getState().select(t.id, "replace");
-		let o = n.getState(), s = o.activePageId, c = Nu(o), l = Array.from(n.getState().selectedNodeIds), u = c ? l.map((e) => Zc(c.children, e)?.node).filter((e) => !!e && !e.locked) : [];
-		u.length === 0 && u.push(t);
-		let d = e.getLocalPosition(i), f = new Set(u.map((e) => e.id)), p = (c?.children ?? []).filter((e) => !f.has(e.id)).map((e) => uu(e));
-		c && p.push({
+		let a = Nu(n.getState());
+		if (a && Zc(a.children, t.id)?.node.locked) {
+			n.getState().select(t.id, "replace");
+			return;
+		}
+		let o = n.getState().selectedNodeIds;
+		e.shiftKey ? n.getState().select(t.id, "toggle") : o.has(t.id) || n.getState().select(t.id, "replace");
+		let s = n.getState(), c = s.activePageId, l = Nu(s), u = Array.from(n.getState().selectedNodeIds), d = l ? u.map((e) => Zc(l.children, e)?.node).filter((e) => !!e && !e.locked) : [];
+		d.length === 0 && d.push(t);
+		let f = e.getLocalPosition(i), p = new Set(d.map((e) => e.id)), m = (l?.children ?? []).filter((e) => !p.has(e.id)).map((e) => uu(e));
+		l && m.push({
 			min: {
 				x: 0,
 				y: 0
 			},
 			max: {
-				x: c.size.width,
-				y: c.size.height
+				x: l.size.width,
+				y: l.size.height
 			},
 			pivot: {
-				x: c.size.width / 2,
-				y: c.size.height / 2
+				x: l.size.width / 2,
+				y: l.size.height / 2
 			}
 		}), n.getState().beginGesture(`drag:${t.id}`);
-		let m = (e) => {
+		let h = (e) => {
 			let t = e.getLocalPosition(i), r = {
-				x: t.x - d.x,
-				y: t.y - d.y
-			}, a = lu(u);
+				x: t.x - f.x,
+				y: t.y - f.y
+			}, a = lu(d);
 			a.min.x += r.x, a.max.x += r.x, a.pivot.x += r.x, a.min.y += r.y, a.max.y += r.y, a.pivot.y += r.y;
-			let o = sm / n.getState().camera.zoom, { delta: c, guides: l } = rm(a, p, o), f = {
-				x: r.x + c.x,
-				y: r.y + c.y
-			}, m = n.getState().grid;
-			m.enabled && m.snap && (c.x === 0 && (f.x += Math.round(a.min.x / m.size) * m.size - a.min.x), c.y === 0 && (f.y += Math.round(a.min.y / m.size) * m.size - a.min.y)), n.getState().setActiveGuides(l);
-			for (let e of fu(u, f)) n.getState().dispatch({
+			let o = sm / n.getState().camera.zoom, { delta: s, guides: l } = rm(a, m, o), u = {
+				x: r.x + s.x,
+				y: r.y + s.y
+			}, p = n.getState().grid;
+			p.enabled && p.snap && (s.x === 0 && (u.x += Math.round(a.min.x / p.size) * p.size - a.min.x), s.y === 0 && (u.y += Math.round(a.min.y / p.size) * p.size - a.min.y)), n.getState().setActiveGuides(l);
+			for (let e of fu(d, u)) n.getState().dispatch({
 				type: "UpdateTransform",
-				pageId: s,
+				pageId: c,
 				nodeId: e.nodeId,
 				patch: e.transform
 			});
-		}, h = () => {
-			g(), r.off("pointermove", m), r.off("pointerup", h), r.off("pointerupoutside", h), n.getState().setActiveGuides([]), n.getState().endGesture();
-		}, g = om(e.pointerId, h);
-		r.on("pointermove", m), r.on("pointerup", h), r.on("pointerupoutside", h);
+		}, g = () => {
+			_(), r.off("pointermove", h), r.off("pointerup", g), r.off("pointerupoutside", g), n.getState().setActiveGuides([]), n.getState().endGesture();
+		}, _ = om(e.pointerId, g);
+		r.on("pointermove", h), r.on("pointerup", g), r.on("pointerupoutside", g);
 	});
 }
 //#endregion
