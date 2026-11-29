@@ -39,3 +39,18 @@ describe('computeSnap', () => {
     expect(result.delta.y).toBeCloseTo(4);
   });
 });
+
+describe('computeSnap frame (page bounds)', () => {
+  const page = bounds(0, 0, 500, 700);
+
+  it('snaps like to like: centre to page centre, edge to page edge', () => {
+    expect(computeSnap(bounds(147, 300, 347, 400), [], 6, page).delta.x).toBeCloseTo(3); // centre 247 → 250
+    expect(computeSnap(bounds(-4, 300, 96, 400), [], 6, page).delta.x).toBeCloseTo(4); // left -4 → 0
+  });
+
+  it('does not snap an edge to the page centre or the centre to a page edge', () => {
+    // left edge 248 is 2 from page centre 250; centre 2 is 2 from page left 0
+    expect(computeSnap(bounds(248, 300, 348, 400), [], 6, page).guides.filter((g) => g.axis === 'x')).toEqual([]);
+    expect(computeSnap(bounds(-48, 300, 52, 400), [], 6, page).guides.filter((g) => g.axis === 'x')).toEqual([]);
+  });
+});

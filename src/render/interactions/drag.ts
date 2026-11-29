@@ -71,13 +71,11 @@ export function attachDrag(
     const siblingBounds = (page?.children ?? [])
       .filter((n) => !startNodeIds.has(n.id))
       .map((n) => nodeBounds(n));
-    if (page) {
-      siblingBounds.push({
-        min: { x: 0, y: 0 },
-        max: { x: page.size.width, y: page.size.height },
-        pivot: { x: page.size.width / 2, y: page.size.height / 2 },
-      });
-    }
+    const pageBounds = page && {
+      min: { x: 0, y: 0 },
+      max: { x: page.size.width, y: page.size.height },
+      pivot: { x: page.size.width / 2, y: page.size.height / 2 },
+    };
     store.getState().beginGesture(`drag:${node.id}`);
 
     const onMove = (moveEvent: FederatedPointerEvent) => {
@@ -92,7 +90,7 @@ export function attachDrag(
       movingBounds.pivot.y += rawDelta.y;
 
       const threshold = SNAP_THRESHOLD_PX / store.getState().camera.zoom;
-      const { delta: snapOffset, guides } = computeSnap(movingBounds, siblingBounds, threshold);
+      const { delta: snapOffset, guides } = computeSnap(movingBounds, siblingBounds, threshold, pageBounds);
       const delta = { x: rawDelta.x + snapOffset.x, y: rawDelta.y + snapOffset.y };
 
       // Object-snap takes priority; grid-snap only fills in an axis that
