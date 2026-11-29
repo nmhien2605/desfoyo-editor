@@ -19,11 +19,16 @@ export async function exportCanvas(app: Application, pageContainer: Container, p
   // tài liệu cho hai kết quả khác nhau tuỳ màn hình người dùng. `scale` là
   // lựa chọn tường minh của người dùng (1x/2x/3x/4x), không phải suy ra từ
   // màn hình đang mở — vẫn tất định.
-  return app.renderer.extract.canvas({
+  const canvas = app.renderer.extract.canvas({
     target: pageContainer,
     frame: new Rectangle(0, 0, pageSize.width, pageSize.height),
     resolution: scale,
   }) as HTMLCanvasElement;
+  // Extracting a render group (pageContainer) leaves its worldTransform in extract space, and the
+  // live canvas renders on demand: until the next render, hit-testing misses every node (a click
+  // on one reaches the stage and deselects). Re-render to put the live transforms back.
+  app.render();
+  return canvas;
 }
 
 export async function exportPng(app: Application, pageContainer: Container, pageSize: Size, scale = 1): Promise<Blob> {
