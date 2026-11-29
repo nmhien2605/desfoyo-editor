@@ -13,7 +13,7 @@ The v2 editor on a phone stays within a sane memory budget (no tab kill on iPhon
 - Testing on a real iPhone (no device here) — measured in Chrome mobile emulation; numbers for DPR 3 computed.
 
 ## Acceptance criteria
-1. Renderer resolution ≤ 2 and no MSAA on the main canvas when DPR ≥ 2 (A1).
+1. Renderer resolution ≤ 2 and no MSAA on the main canvas when DPR ≥ 2 (A1). *(tool3-4: MSAA back on at every DPR — text is glyph geometry and was stair-stepped on iOS; measured on iPhone 16e sim, 4 side canvases: WebContent peak +1%, GPU process peak +6%.)*
 2. Stage backdrop rasterised so its longest side ≤ 2048 px; one decode shared by editors with the same URL (A2).
 3. Image textures over 2048 px are downscaled for rendering (export at the web's scales unchanged in look); the texture cache frees sources nobody uses (B1).
 4. Drop-shadow/glow filters: resolution ≤ 2, antialias off, quality ≤ 6; old gradients destroyed / cached (B2, B3).

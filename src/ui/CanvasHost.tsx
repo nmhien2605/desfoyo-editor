@@ -76,8 +76,9 @@ export function CanvasHost({ onReady, reconcilerRef }: CanvasHostProps) {
       };
       const initialSize = scaledSize(page.size);
       // Capped at 2: DPR 3 phones would otherwise pay 2.25× the GPU memory per
-      // editor for no visible gain. MSAA only below DPR 2 — at ≥ 2 aliasing is
-      // invisible and the ×4 framebuffer is the biggest per-context cost.
+      // editor for no visible gain. MSAA stays on at every DPR: text is glyph
+      // geometry (textRenderer), so without it every edge is stair-stepped —
+      // badly on DPR-3 phones, where the res-2 canvas is upscaled 1.5×.
       const resolution = Math.min(window.devicePixelRatio || 1, 2);
 
       await app.init({
@@ -87,7 +88,7 @@ export function CanvasHost({ onReady, reconcilerRef }: CanvasHostProps) {
         // Always init transparent-capable, then set the real alpha per page —
         // Pixi can't switch an opaque-initialised canvas to transparent later.
         backgroundAlpha: 0,
-        antialias: resolution < 2,
+        antialias: true,
         // Thiếu hai dòng này thì backing store chỉ bằng số CSS pixel: trên màn
         // retina (devicePixelRatio = 2) mọi thứ được vẽ ở nửa độ phân giải rồi
         // để trình duyệt phóng to — đó là nguồn gốc chữ bị mờ. autoDensity giữ

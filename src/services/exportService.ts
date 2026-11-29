@@ -23,6 +23,8 @@ export async function exportCanvas(app: Application, pageContainer: Container, p
     target: pageContainer,
     frame: new Rectangle(0, 0, pageSize.width, pageSize.height),
     resolution: scale,
+    // Text is glyph geometry: without MSAA the export (and the 3D atlas built from it) is stair-stepped.
+    antialias: true,
   }) as HTMLCanvasElement;
   // Extracting a render group (pageContainer) leaves its worldTransform in extract space, and the
   // live canvas renders on demand: until the next render, hit-testing misses every node (a click
